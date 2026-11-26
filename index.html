@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel de dezembro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04110F;--bg2:#0A1F1C;--card:#0F2A26;--linha:#1C3D38;--txt:#EAF6F3;--muted:#9DB8B2;--teal:#1BCCAE;--teal2:#5BDEC5;--ambar:#F2B84B;--verm:#F0726A;--azul:#6FB6F5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Manrope',sans-serif;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+[hidden]{display:none!important}
+
+/* senha */
+#porta{min-height:100vh;display:grid;place-items:center;padding:16px}
+.caixa{width:100%;max-width:360px;background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:28px}
+.caixa h1{font-size:22px}
+.caixa p{color:var(--muted);margin:6px 0 20px}
+.caixa input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--linha);background:var(--bg2);color:var(--txt);font:inherit;font-size:16px}
+.caixa input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.caixa button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:10px;background:var(--teal);color:#04110F;font:inherit;font-weight:700;cursor:pointer}
+.caixa button:disabled{opacity:.6;cursor:wait}
+#erro{color:var(--verm);min-height:22px;margin-top:10px;font-size:14px}
+
+/* topo */
+.topo{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.topo h1{font-size:clamp(24px,4vw,34px);font-weight:800}
+.topo .sub{color:var(--muted);margin-top:4px}
+.vivo{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;white-space:nowrap}
+.ponto{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(27,204,174,.6);animation:pulso 2s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 8px rgba(27,204,174,0)}100%{box-shadow:0 0 0 0 rgba(27,204,174,0)}}
+@media (prefers-reduced-motion:reduce){.ponto{animation:none}}
+
+.grade{display:grid;gap:14px}
+.resumo{grid-template-columns:repeat(4,1fr)}
+.cartao{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:16px}
+.num{font-family:'Manrope';font-weight:800;font-size:30px;line-height:1.1}
+.rot{color:var(--muted);font-size:13px;margin-top:2px}
+.barra{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-top:12px;display:flex}
+.barra i{display:block;height:100%}
+.b-feito{background:var(--teal)}.b-fazendo{background:var(--azul)}.b-travado{background:var(--verm)}
+
+h2{font-size:18px;margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+h2 small{font-family:'Inter';font-weight:500;font-size:13px;color:var(--muted)}
+
+/* apoio */
+.apoio{grid-template-columns:1fr 1fr}
+.apoio .cartao{border-color:#2B5A52}
+.apoio h3{font-size:15px;margin-bottom:10px}
+.apoio ul{margin:0;padding:0;list-style:none}
+.apoio li{padding:9px 0;border-top:1px solid var(--linha);display:flex;gap:10px;align-items:flex-start}
+.apoio li:first-child{border-top:0;padding-top:0}
+.marc{flex:none;width:8px;height:8px;border-radius:50%;margin-top:7px;background:var(--ambar)}
+.marc.ok{background:var(--teal)}.marc.trav{background:var(--verm)}
+.apoio .mini{display:block;color:var(--muted);font-size:13px}
+.vazio{color:var(--muted)}
+
+/* fluxo */
+.fluxo{display:grid;gap:10px}
+.trilho{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.no{background:var(--bg2);border:1px solid var(--linha);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:500}
+.no.fim{border-color:var(--teal);color:var(--teal2)}
+.seta{color:var(--muted)}
+.trilho b{font-family:'Manrope';font-size:13px;color:var(--muted);min-width:64px}
+
+/* filtros */
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filtros button{background:transparent;color:var(--muted);border:1px solid var(--linha);border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--teal);color:#04110F;border-color:var(--teal);font-weight:700}
+
+/* fases */
+.fase{background:var(--card);border:1px solid var(--linha);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.fase header{padding:16px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center}
+.fase h3{font-size:17px}
+.fase .res{color:var(--muted);font-size:14px;grid-column:1}
+.fase .cont{font-family:'Manrope';font-weight:800;font-size:20px;grid-row:1/3;grid-column:2;text-align:right}
+.fase .cont small{display:block;font-family:'Inter';font-weight:400;font-size:12px;color:var(--muted)}
+.fase .barra{grid-column:1/-1;margin-top:8px}
+.tarefa{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;padding:12px 16px;border-top:1px solid var(--linha);align-items:start}
+.tarefa .id{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;padding-top:3px;min-width:20px}
+.tarefa .tit{font-weight:500}
+.tarefa.feito .tit{color:var(--muted);text-decoration:line-through}
+.tarefa .meta{grid-column:2;color:var(--muted);font-size:13px}
+.tarefa .meta b{color:var(--txt);font-weight:500}
+.tarefa .nota{grid-column:2;color:var(--muted);font-size:13px}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap;border:1px solid}
+.s-a-fazer{color:var(--muted);border-color:var(--linha)}
+.s-fazendo{color:var(--azul);border-color:var(--azul)}
+.s-feito{color:#04110F;background:var(--teal);border-color:var(--teal)}
+.s-travado{color:var(--verm);border-color:var(--verm)}
+
+.registro{list-style:none;margin:0;padding:0}
+.registro li{padding:10px 0;border-top:1px solid var(--linha);display:grid;grid-template-columns:120px 1fr;gap:12px}
+.registro li:first-child{border-top:0}
+.registro time{color:var(--muted);font-size:13px}
+.rodape{color:var(--muted);font-size:13px;margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rodape button{background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+
+@media (max-width:760px){
+  .resumo{grid-template-columns:1fr 1fr}.apoio{grid-template-columns:1fr}
+  .registro li{grid-template-columns:1fr;gap:2px}
+  .tarefa{grid-template-columns:auto 1fr}.tarefa .chip{grid-column:2;justify-self:start}
+}
+</style>
+</head>
+<body>
+
+<div id="porta">
+  <form class="caixa" id="form">
+    <h1>Painel de dezembro</h1>
+    <p>Acesso restrito. Digite a senha para abrir.</p>
+    <input id="senha" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha" autofocus>
+    <button id="entrar" type="submit">Entrar</button>
+    <div id="erro" role="alert"></div>
+  </form>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <div class="topo">
+    <div><h1 id="titulo"></h1><div class="sub" id="subtitulo"></div></div>
+    <div class="vivo"><span class="ponto"></span><span id="atualizado"></span></div>
+  </div>
+
+  <div class="grade resumo" id="resumo"></div>
+
+  <h2><span id="apoioTit"></span> <small id="apoioCont"></small></h2>
+  <div class="grade apoio">
+    <div class="cartao"><h3 id="apoioTarTit"></h3><ul id="apoioTarefas"></ul></div>
+    <div class="cartao"><h3>Decisões em aberto</h3><ul id="apoioDecisoes"></ul></div>
+  </div>
+
+  <h2 id="fluxoTit"></h2>
+  <div class="cartao fluxo" id="fluxo"></div>
+
+  <h2>Tarefas por fase</h2>
+  <div class="filtros" id="filtros"></div>
+  <div id="fases"></div>
+
+  <h2>Últimas atualizações</h2>
+  <div class="cartao"><ul class="registro" id="registro"></ul></div>
+
+  <div class="rodape"><span>A página confere novidades sozinha a cada minuto.</span><button id="sair" type="button">Sair</button></div>
+</div>
+
+<script>
+const ROT = {'a-fazer':'A fazer','fazendo':'Fazendo','feito':'Feito','travado':'Travado'};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let senhaAtual = null, filtro = 'Todos', ultimo = '';
+
+async function abrir(senha) {
+  const r = await fetch('dados.enc.json?t=' + Date.now(), {cache: 'no-store'});
+  if (!r.ok) throw new Error('rede');
+  const p = await r.json();
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha.trim().toLowerCase()), 'PBKDF2', false, ['deriveKey']);
+  const chave = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(p.salt), iterations: p.iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  let claro;
+  try { claro = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(p.iv)}, chave, b64(p.ct)); }
+  catch { throw new Error('senha'); }
+  return {dados: JSON.parse(new TextDecoder().decode(claro)), marca: p.ct.slice(0, 40)};
+}
+
+function quando(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString('pt-BR', {day: '2-digit', month: '2-digit'}) + ' às ' + d.toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
+}
+function barra(l) {
+  const n = l.length || 1, c = s => l.filter(t => t.status === s).length / n * 100;
+  return `<div class="barra"><i class="b-feito" style="width:${c('feito')}%"></i><i class="b-fazendo" style="width:${c('fazendo')}%"></i><i class="b-travado" style="width:${c('travado')}%"></i></div>`;
+}
+
+function desenhar(d) {
+  const T = d.tarefas, cont = s => T.filter(t => t.status === s).length;
+  $('titulo').textContent = d.titulo; $('subtitulo').textContent = d.subtitulo;
+  $('atualizado').textContent = 'Atualizado em ' + quando(d.atualizadoEm);
+  $('resumo').innerHTML =
+    `<div class="cartao"><div class="num">${cont('feito')}<span style="color:var(--muted);font-size:18px"> de ${T.length}</span></div><div class="rot">tarefas concluídas</div>${barra(T)}</div>` +
+    `<div class="cartao"><div class="num" style="color:var(--azul)">${cont('fazendo')}</div><div class="rot">em andamento</div></div>` +
+    `<div class="cartao"><div class="num" style="color:var(--verm)">${cont('travado')}</div><div class="rot">travadas</div></div>` +
+    `<div class="cartao"><div class="num">${cont('a-fazer')}</div><div class="rot">a fazer</div></div>`;
+
+  $('apoioTit').textContent = 'Onde o ' + d.apoiador + ' pode apoiar'; $('apoioTarTit').textContent = 'Tarefas com o ' + d.apoiador;
+  $('fluxoTit').textContent = d.fluxoTitulo;
+  $('fluxo').innerHTML = d.fluxos.map(f => '<div class="trilho"><b>' + esc(f.nome) + '</b>' + f.passos.map(p => '<span class="no">' + esc(p) + '</span><span class="seta">→</span>').join('') + '<span class="no fim">' + esc(f.fim) + '</span></div>').join('');
+  const doGab = T.filter(t => t.status !== 'feito' && (t.resp === d.apoiador || t.status === 'travado'));
+  const abertas = d.decisoes.filter(x => !x.resolvida);
+  $('apoioCont').textContent = (doGab.length + abertas.length) + ' pontos';
+  $('apoioTarefas').innerHTML = doGab.length ? doGab.map(t =>
+    `<li><span class="marc ${t.status === 'travado' ? 'trav' : ''}"></span><span>${esc(t.titulo)}<span class="mini">${ROT[t.status]} · ${esc(t.prazo)}${t.resp !== d.apoiador ? ' · com ' + esc(t.resp) : ''}${t.nota ? ' · ' + esc(t.nota) : ''}</span></span></li>`).join('')
+    : '<li class="vazio">Nada pendente.</li>';
+  $('apoioDecisoes').innerHTML = d.decisoes.map(x =>
+    `<li><span class="marc ${x.resolvida ? 'ok' : ''}"></span><span>${esc(x.texto)}${x.resolvida ? `<span class="mini">Fechada: ${esc(x.resposta)}</span>` : ''}</span></li>`).join('');
+
+  const nomes = ['Todos', ...new Set(T.map(t => t.resp))];
+  if (!nomes.includes(filtro)) filtro = 'Todos';
+  $('filtros').innerHTML = nomes.map(n => `<button type="button" aria-pressed="${n === filtro}" data-n="${esc(n)}">${esc(n)}</button>`).join('');
+  $('fases').innerHTML = d.fases.map(f => {
+    const todas = T.filter(t => t.fase === f.id), vis = todas.filter(t => filtro === 'Todos' || t.resp === filtro);
+    if (!vis.length) return '';
+    return `<section class="fase"><header><h3>${esc(f.nome)}</h3><div class="res">${esc(f.resumo)} · ${esc(f.meta)}</div>
+      <div class="cont">${todas.filter(t => t.status === 'feito').length}/${todas.length}<small>concluídas</small></div>${barra(todas)}</header>` +
+      vis.map(t => `<div class="tarefa ${t.status}"><span class="id">${t.id}</span><span class="tit">${esc(t.titulo)}</span><span class="chip s-${t.status}">${ROT[t.status]}</span>
+        <span class="meta"><b>${esc(t.resp)}</b> · ${esc(t.prazo)}</span>${t.nota ? `<span class="nota">${esc(t.nota)}</span>` : ''}</div>`).join('') + '</section>';
+  }).join('');
+  $('registro').innerHTML = d.registro.slice(0, 12).map(r => `<li><time>${quando(r.quando)}</time><span>${esc(r.texto)}</span></li>`).join('');
+}
+
+let dadosAtuais = null;
+async function carregar(senha, silencioso) {
+  const {dados, marca} = await abrir(senha);
+  if (marca !== ultimo || !silencioso) { ultimo = marca; dadosAtuais = dados; desenhar(dados); }
+}
+$('filtros').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { filtro = b.dataset.n; desenhar(dadosAtuais); } });
+
+async function entrar(senha) {
+  $('entrar').disabled = true; $('erro').textContent = '';
+  try {
+    await carregar(senha);
+    senhaAtual = senha;
+    try { sessionStorage.setItem('painel', senha); } catch {}
+    $('porta').hidden = true; $('app').hidden = false;
+  } catch (e) {
+    try { sessionStorage.removeItem('painel'); } catch {}
+    $('erro').textContent = e.message === 'senha' ? 'Senha incorreta.' : 'Não consegui carregar os dados. Tente de novo.';
+  }
+  $('entrar').disabled = false;
+}
+$('form').addEventListener('submit', e => { e.preventDefault(); if ($('senha').value) entrar($('senha').value); });
+$('sair').addEventListener('click', () => { try { sessionStorage.removeItem('painel'); } catch {} location.reload(); });
+setInterval(() => { if (senhaAtual && !document.hidden) carregar(senhaAtual, true).catch(() => {}); }, 60000);
+document.addEventListener('visibilitychange', () => { if (senhaAtual && !document.hidden) carregar(senhaAtual, true).catch(() => {}); });
+try { const s = sessionStorage.getItem('painel'); if (s) entrar(s); } catch {}
+</script>
+</body>
+</html>
