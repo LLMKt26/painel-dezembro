@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>[VSL] Número Virtual LigueLead | Outro número para o WhatsApp, sem chip</title>
+<meta name="description" content="Número virtual com o DDD que você escolher. O código de verificação chega no painel da LigueLead, sem comprar chip. A partir de R$ 20,94 por mês no plano anual." />
+<meta name="theme-color" content="#F3F3F3" />
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/png" href="icone-ll.png" />
+<style>
+  @font-face{font-family:'Crack';src:url('fonts/crack-grotesk-light.woff') format('woff');font-weight:300;font-display:swap}
+  @font-face{font-family:'Crack';src:url('fonts/crack-grotesk-medium.woff') format('woff');font-weight:500;font-display:swap}
+  @font-face{font-family:'Crack';src:url('fonts/crack-grotesk-bold.woff') format('woff');font-weight:700;font-display:swap}
+  :root{--bg:#F3F3F3;--card:#FFFFFF;--navy:#262655;--text:#333333;--muted:#6B6B76;--line:#E3E3E8;--teal:#1BCCAE;--teal-soft:#F1FCF9;--teal-ink:#077E70;--purple:#5828CE;--purple-hover:#4A1FB0}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Crack',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:300;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{color:var(--navy);font-weight:300;line-height:1.12;margin:0;letter-spacing:-.01em}
+  h1 b,h2 b,h3 b{font-weight:700}
+  h1{font-size:clamp(34px,5.4vw,58px)}
+  h2{font-size:clamp(27px,3.6vw,40px)}
+  p{margin:0}
+  b,strong{font-weight:700}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  section{padding:72px 0}
+  .wrap > .label,.hero .label,[style*="text-align:center"] > .label{margin-bottom:18px}
+  .tag{display:inline-block;font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-ink);background:var(--teal-soft);border:1px solid #CFF3EB;border-radius:99px;padding:6px 14px;margin-bottom:18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--purple);color:#fff;font:inherit;font-weight:700;font-size:17px;text-decoration:none;border:0;border-radius:12px;padding:16px 28px;cursor:pointer;transition:background .15s}
+  .btn:hover{background:var(--purple-hover)}
+  .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .sub{color:var(--muted);font-size:14px;margin-top:12px}
+
+  header{padding:18px 0}
+  header .wrap{display:flex;justify-content:space-between;align-items:center}
+  header a.link{color:var(--navy);font-weight:500;font-size:15px;text-decoration:none}
+
+  /* dobra 1 */
+  .hero{padding:36px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .hero p.lead{font-size:20px;margin:20px 0 28px;max-width:520px}
+  .painel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 60px -30px rgba(38,38,85,.35)}
+  .painel .cab{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+  .painel .num{font-weight:700;color:var(--navy);font-size:clamp(26px,3.4vw,34px);margin:8px 0 16px;font-variant-numeric:tabular-nums}
+  .painel .ddd{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .painel .ddd span{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:500;color:var(--muted)}
+  .painel .ddd span.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .cod{display:flex;gap:14px;align-items:center;background:var(--teal-soft);border:1px solid #CFF3EB;border-radius:16px;padding:16px}
+  .cod .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--teal);display:grid;place-items:center}
+  .cod small{display:block;color:var(--teal-ink);font-weight:500;font-size:13px}
+  .cod strong{display:block;color:var(--navy);font-size:24px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  .cod em{font-style:normal;margin-left:auto;font-size:13px;font-weight:500;color:var(--teal-ink);border:1px solid var(--teal);border-radius:8px;padding:6px 10px;white-space:nowrap}
+
+  /* cena do topo: celular + cartões do painel */
+  .cena{position:relative;border-radius:32px;padding:44px 0 44px 4%;min-height:600px;overflow:hidden;
+    background:radial-gradient(120% 90% at 85% 10%,#E4FAF5 0%,rgba(228,250,245,0) 55%),linear-gradient(160deg,#ECECF3 0%,#E3E4EE 100%)}
+  .cena::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(38,38,85,.16) 1px,transparent 1.2px);background-size:18px 18px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+  .fone{position:relative;width:268px;aspect-ratio:9/18.7;border-radius:48px;padding:9px;
+    background:linear-gradient(150deg,#55565F 0%,#17171C 22%,#0B0B0F 60%,#3C3D45 100%);
+    box-shadow:0 0 0 1px #6C6D77,inset 0 0 0 1.5px #000,0 50px 80px -34px rgba(20,20,45,.6),0 18px 30px -18px rgba(20,20,45,.35)}
+  .fone::before,.fone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#2B2C33}
+  .fone::before{left:-3px;top:112px;height:54px;box-shadow:0 68px 0 #2B2C33}
+  .fone::after{right:-3px;top:150px;height:78px}
+  .vidro{position:relative;height:100%;border-radius:40px;background:#fff;overflow:hidden;display:flex;flex-direction:column;font-family:-apple-system,'SF Pro Text','Segoe UI',system-ui,sans-serif;font-weight:400}
+  .ilha{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:86px;height:25px;border-radius:99px;background:#000}
+  .barra{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 0;font-size:13px;font-weight:600;color:#0B0B0F}
+  .barra span{display:flex;gap:5px;align-items:center}
+  .miolo{padding:34px 22px 0;text-align:center}
+  .miolo .app{width:54px;height:54px;border-radius:15px;background:linear-gradient(160deg,#2FE0C2,#12B598);display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 10px 18px -8px rgba(18,181,152,.7)}
+  .miolo h3{font-family:inherit;font-size:19px;font-weight:700;color:#0B0B0F;letter-spacing:-.02em}
+  .miolo p{font-size:12.5px;line-height:1.4;color:#70717C;margin:7px 0 18px}
+  .digitos{display:flex;justify-content:center;gap:6px}
+  .digitos span{width:28px;height:38px;border-radius:9px;background:#F1FCF9;border:1.5px solid #9FE8D9;display:grid;place-items:center;font-weight:700;font-size:18px;color:#0B0B0F}
+  .digitos span:nth-child(4){margin-left:9px}
+  .miolo .ok{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:13px;font-weight:600;color:#077E70;background:#E7FAF5;border-radius:99px;padding:6px 12px}
+  .teclado{margin-top:auto;background:#D9DBE1;padding:8px 6px 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .teclado b{background:#fff;border-radius:7px;height:36px;display:grid;place-items:center;font-size:19px;font-weight:400;color:#0B0B0F;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+  .teclado b.v{background:transparent;box-shadow:none}
+  .home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:108px;height:4.5px;border-radius:9px;background:#0B0B0F}
+
+  .flut{position:absolute;z-index:2;right:3%;top:196px;width:232px;background:#fff;border-radius:22px;padding:18px;border:1px solid #E6E7EE;
+    box-shadow:0 40px 70px -30px rgba(20,20,45,.55),0 12px 24px -14px rgba(20,20,45,.25)}
+  .flut .topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .flut .ativo{font-size:11.5px;font-weight:700;color:#077E70;background:#E7FAF5;border-radius:99px;padding:4px 9px;display:inline-flex;align-items:center;gap:5px}
+  .flut .ativo::before{content:"";width:6px;height:6px;border-radius:50%;background:#1BCCAE}
+  .flut .t{font-size:12px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .flut .n{font-size:21px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;margin-top:2px}
+  .flut .cx{margin-top:14px;background:#F4F4F8;border-radius:14px;padding:13px 14px}
+  .flut .cx small{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:5px}
+  .flut .cx div{display:flex;justify-content:space-between;align-items:center}
+  .flut .cx strong{font-size:24px;letter-spacing:.07em;color:#0B0B0F;font-variant-numeric:tabular-nums;line-height:1}
+  .flut .cx em{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--purple);border-radius:8px;padding:6px 10px}
+  .aviso-sms{position:absolute;z-index:2;right:6%;top:96px;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:16px;padding:10px 14px 10px 10px;box-shadow:0 18px 34px -18px rgba(20,20,45,.45)}
+  .aviso-sms i{width:32px;height:32px;border-radius:10px;background:var(--navy);display:grid;place-items:center}
+  .aviso-sms b{display:block;font-size:13px;color:#0B0B0F;line-height:1.2}
+  .aviso-sms span{font-size:12px;color:var(--muted)}
+  .pilula{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:99px;padding:9px 16px;font-size:13.5px;font-weight:500;color:#0B0B0F;box-shadow:0 14px 28px -14px rgba(20,20,45,.45)}
+  .pilula.a{right:4%;top:452px}
+
+  /* notebook com a tela do painel redesenhada */
+  .mac{max-width:960px;margin:46px auto 0;padding:0 7%}
+  .mac .tampa{position:relative;background:#0B0B0F;border-radius:22px 22px 6px 6px;padding:13px 13px 17px;box-shadow:0 0 0 1.5px #74757F,inset 0 0 0 1px #2C2D35}
+  .mac .tampa::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:13%;height:13px;background:#0B0B0F;border-radius:0 0 9px 9px;z-index:2}
+  .mac .tela{container-type:inline-size;aspect-ratio:16/10;border-radius:7px;overflow:hidden;background:#F4F5F8}
+  .mac .corpo{position:relative;height:20px;margin:0 -8.2%;border-radius:3px 3px 22px 22px;background:linear-gradient(180deg,#F3F4F7 0%,#DADBE1 45%,#A9ABB4 100%);box-shadow:inset 0 1px 0 #fff,0 34px 40px -22px rgba(20,20,45,.5)}
+  .mac .corpo::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:14%;height:8px;background:linear-gradient(180deg,#B9BBC4,#D4D5DC);border-radius:0 0 10px 10px}
+  .legenda{text-align:center;color:var(--muted);font-size:13.5px;margin-top:22px}
+  .ui{display:grid;grid-template-columns:18.5% 1fr;height:100%;font-family:-apple-system,'Segoe UI',system-ui,sans-serif;font-weight:400;font-size:1.32cqw;line-height:1.3;color:#1F2430;text-align:left}
+  .ui aside{background:#07171B;color:#DCE7E7;padding:2.2cqw 1.3cqw;display:flex;flex-direction:column;gap:.5cqw}
+  .ui aside img{width:9.5cqw;height:auto;filter:brightness(0) invert(1);margin:0 0 1.8cqw .6cqw}
+  .ui aside span{display:flex;align-items:center;gap:.9cqw;padding:.95cqw .9cqw;border-radius:.8cqw;font-weight:500}
+  .ui aside span::before{content:"";width:1.15cqw;height:1.15cqw;border-radius:.3cqw;border:.16cqw solid currentColor;opacity:.75}
+  .ui aside span.on{background:#0E3B3A;color:#3FE3C6}
+  .ui main{padding:2cqw 2.6cqw;display:flex;flex-direction:column;gap:1.4cqw;overflow:hidden}
+  .ui .cartao{background:#fff;border-radius:1.2cqw;box-shadow:0 .1cqw .5cqw rgba(20,20,45,.08)}
+  .ui .cab{padding:1.6cqw 1.8cqw}
+  .ui .cab b{display:block;font-size:2.25cqw;font-weight:700;color:#1F2430;letter-spacing:-.02em}
+  .ui .cab small{color:#8B90A0;font-size:1.15cqw}
+  .ui .corpo-ui{padding:1.8cqw;flex:1;display:flex;flex-direction:column}
+  .ui .etapas{display:grid;grid-template-columns:repeat(8,1fr);position:relative;margin-bottom:2cqw}
+  .ui .etapas::before{content:"";position:absolute;left:6.25%;right:6.25%;top:1.25cqw;height:.14cqw;background:#E3E5EC}
+  .ui .etapas div{text-align:center;position:relative;font-size:1.05cqw;font-weight:600;color:#7B8192}
+  .ui .etapas div::before{content:attr(data-n);display:grid;place-items:center;width:2.5cqw;height:2.5cqw;margin:0 auto .6cqw;border-radius:50%;background:#fff;border:.16cqw solid #E3E5EC;color:#B3B7C4;font-size:1cqw}
+  .ui .etapas div.on{color:#12B598}
+  .ui .etapas div.on::before{content:"";background:#1BCCAE;border-color:#1BCCAE;box-shadow:0 0 0 .5cqw #D6F7F0}
+  .ui .tit{text-align:center;font-size:1.75cqw;font-weight:700;margin-bottom:.3cqw}
+  .ui .subt{text-align:center;color:#8B90A0;font-size:1.1cqw;margin-bottom:1.5cqw}
+  .ui .grade{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2cqw}
+  .ui .grade div{border:.14cqw solid #E3E5EC;border-radius:1cqw;padding:2.1cqw .6cqw 1.8cqw;text-align:center;font-weight:600;font-size:1.2cqw}
+  .ui .grade div.sel{border-color:#1BCCAE;background:#F1FCF9;box-shadow:0 0 0 .3cqw #D6F7F0}
+  .ui .grade i{display:grid;place-items:center;width:4cqw;height:4cqw;border-radius:1.1cqw;margin:0 auto 1cqw;color:#fff;font-style:normal;font-weight:700;font-size:1.25cqw}
+  .ui .acoes{display:flex;justify-content:space-between;margin-top:auto;padding-top:1.4cqw;border-top:.14cqw solid #EEF0F4}
+  .ui .acoes span{border-radius:.7cqw;padding:.85cqw 1.7cqw;font-weight:700;color:#fff;font-size:1.1cqw}
+
+  /* ícones dos usos e apps */
+  .usos .ic{width:44px;height:44px;border-radius:13px;background:var(--teal-soft);border:1px solid #CFF3EB;display:grid;place-items:center}
+  .apps{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .apps span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:500;color:var(--navy)}
+
+  /* dobra 2 */
+  .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .passo .n{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center;margin-bottom:16px}
+  .passo h3{font-size:21px;font-weight:700;margin-bottom:8px}
+
+  /* dobra 3 */
+  .alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .usos{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}
+  .usos li{display:grid;grid-template-columns:auto 1fr;gap:14px}
+  .usos .m{width:10px;height:10px;border-radius:50%;background:var(--teal);margin-top:9px}
+  .usos b{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:15.5px}
+  th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:0}
+  th{font-weight:500;color:var(--muted);font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+  th.nv{color:var(--teal-ink)}
+  td:first-child{font-weight:500;color:var(--navy);width:28%}
+  td.nv{background:var(--teal-soft);font-weight:500;color:var(--navy)}
+
+  /* dobra 3: usos, comparação em grade e esteira de aplicativos */
+  .usos3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+  .uso{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 40px -32px rgba(38,38,85,.4)}
+  .uso .ic{width:60px;height:60px;border-radius:18px;background:var(--teal-soft);border:1px solid #CFF3EB;display:grid;place-items:center;margin-bottom:16px}
+  .uso h3{font-size:20px;font-weight:700;margin-bottom:6px}
+  .uso p{font-size:16px}
+  .comp{margin-top:28px;background:var(--card);border:1px solid #D6D7E0;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(38,38,85,.35)}
+  .comp .lin{display:grid;grid-template-columns:.8fr 1fr 1fr}
+  .comp .lin + .lin{border-top:1px solid #D6D7E0}
+  .comp .lin > div{padding:14px 22px;display:flex;gap:12px;align-items:center}
+  .comp .lin > div + div{border-left:1px solid #D6D7E0}
+  .comp .rot{font-weight:700;color:var(--navy)}
+  .comp svg{flex:none}
+  .comp .ri{color:var(--navy);margin-right:8px}
+  .sub-sec{font-size:19px;color:var(--muted);margin-top:12px;max-width:760px}
+  .comp .ruim{background:#FDF1F0;color:#A3261C}
+  .comp .ruim svg{color:#D8392C}
+  .comp .bom{background:var(--teal-soft);color:var(--navy);font-weight:500}
+  .comp .bom svg{color:#0FA88E}
+  .comp .cabec > div{font-weight:700;font-size:18px;align-items:center;padding-top:18px;padding-bottom:18px}
+  .comp .cabec .ruim{background:#F9DAD7;color:#8E1F16}
+  .comp .cabec .bom{background:#C9F3EA;color:#06695D}
+  .comp .bom{box-shadow:inset 3px 0 0 #1BCCAE}
+  .comp .cabec svg{margin-top:0}
+  /* bloco de aplicativos no padrão da seção de integrações do site */
+  .label{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:99px;background:#E6E6EA;color:var(--navy);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .label svg{width:16px;height:16px;color:var(--teal)}
+  .eco{position:relative;margin-top:44px;display:grid;grid-template-columns:1.08fr .92fr;gap:24px 36px;align-items:center;background:#07090C;color:#F3F3F3;border-radius:24px;padding:40px 44px 40px 48px;overflow:hidden}
+  .eco::before{content:"";position:absolute;right:-8%;top:50%;width:62%;aspect-ratio:1;transform:translateY(-50%);background:radial-gradient(circle,rgba(27,204,174,.26) 0%,rgba(27,204,174,.08) 40%,rgba(27,204,174,0) 66%);pointer-events:none}
+  .eco-copy{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+  .eco-selos{display:flex;align-items:center;gap:16px}
+  .eco-copy .label{background:#10161A;color:#F3F3F3;border:1px solid #1D2A2E}
+  .eco-sub{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A8F9B;padding-left:16px;border-left:1px solid #2B3138;line-height:2.2;white-space:nowrap}
+  .eco-copy h3{font-size:clamp(28px,3.4vw,40px);line-height:1.08;font-weight:700;color:#fff;letter-spacing:-.02em}
+  .eco-copy h3 span{color:var(--teal)}
+  .eco-copy p{font-size:17.5px;color:#A3A7B3;max-width:400px}
+  .eco-copy .btn{margin-top:6px}
+  .eco-copy .eco-nota{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:#7E838F;max-width:330px}
+  .eco-nota svg{flex:none;margin-top:1px}
+  .eco-viz{position:relative;container-type:inline-size;width:100%;max-width:360px;margin:0 auto;padding:2cqw 0 0}
+  .eco-viz::before,.eco-viz::after{content:"";position:absolute;left:50%;top:40%;width:118%;height:62%;border:1px solid rgba(27,204,174,.32);border-radius:50%;transform:translate(-50%,-50%) rotate(-16deg);pointer-events:none}
+  .eco-viz::after{width:132%;height:44%;transform:translate(-50%,-50%) rotate(14deg);border-color:rgba(27,204,174,.16)}
+  .mural{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:6.5cqw 7cqw;width:78%;margin:0 auto}
+  .mural .app-t{aspect-ratio:1;border-radius:27%;display:grid;place-items:center;font-size:8cqw;background:var(--bg);transform:rotate(var(--g));
+    box-shadow:0 1.7cqw 0 var(--lado),0 5cqw 7cqw -1cqw rgba(0,0,0,.7),inset 0 .5cqw 0 rgba(255,255,255,.28)}
+  .mural .app-t:nth-child(3n+2){translate:0 2.4cqw}
+  .mural .app-t img{width:58%;height:58%}
+  .mural .app-t b{font-weight:700;letter-spacing:-.03em}
+  .chegou{position:relative;display:flex;align-items:center;gap:3.6cqw;margin:9cqw -4% 0;background:#fff;color:#0B0B0F;border-radius:6cqw;padding:4cqw 4.4cqw;transform:rotate(2.5deg);
+    box-shadow:0 1.3cqw 0 #C9CBD3,0 0 0 1.6cqw rgba(27,204,174,.14),0 7cqw 12cqw -2cqw rgba(27,204,174,.35)}
+  .chegou .pl{width:15cqw;height:15cqw;border-radius:50%;background:#25D366;display:grid;place-items:center;flex:none}
+  .chegou .pl img{width:60%;height:60%}
+  .chegou .tx{flex:1}
+  .chegou small{display:block;font-size:4.2cqw;color:#5E626D;font-weight:500;line-height:1.2}
+  .chegou b{display:block;font-size:9cqw;letter-spacing:.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .chegou em{display:inline-flex;align-items:center;gap:1.6cqw;font-style:normal;font-size:4.2cqw;font-weight:700;color:#077E70;background:#DDF8F1;border-radius:99px;padding:2.6cqw 4cqw}
+  .chegou em svg{width:4.4cqw;height:4.4cqw;background:#12B598;color:#fff;border-radius:50%;padding:.7cqw}
+  .chegou .raios{position:absolute;right:-5cqw;top:-11cqw;width:11cqw;height:11cqw;transform:rotate(-8deg)}
+  @media (max-width:860px){
+    .eco{grid-template-columns:1fr;gap:34px;padding:30px 20px 38px;margin-top:32px}
+    .eco::before{right:-20%;top:auto;bottom:-10%;width:120%;transform:none}
+    .eco-copy .btn{width:100%;text-align:center;padding:16px 18px}
+    .eco-selos{gap:12px}.eco-sub{padding-left:12px;font-size:12px}.eco-copy .label{padding:8px 14px}
+    .eco-viz{max-width:300px}
+  }
+
+  @media (max-width:860px){
+    .usos3{grid-template-columns:1fr}
+    .uso{display:grid;grid-template-columns:auto 1fr;column-gap:16px;padding:18px}
+    .uso .ic{grid-row:1/3;margin:0;width:52px;height:52px}
+    .uso h3{font-size:18px}
+    .comp{display:none}
+    .comp-m{display:grid !important}
+  }
+
+  /* comparação no celular: dois cartões, antes e depois */
+  .comp-m{display:none;margin-top:26px;gap:0;position:relative}
+  .cm{border-radius:20px;padding:20px 18px 22px}
+  .cm h3{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;margin-bottom:14px}
+  .cm h3 i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
+  .cm ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+  .cm li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:16px;line-height:1.35;align-items:start}
+  .cm li svg{margin-top:3px}
+  .cm.ruim{background:#FDF1F0;border:1px solid #F3CFCB;color:#8E2A21}
+  .cm.ruim h3{color:#8E1F16}.cm.ruim h3 i{background:#D8392C;color:#fff}.cm.ruim li svg{color:#D8392C}
+  .cm.ruim li span{text-decoration:line-through;text-decoration-color:rgba(216,57,44,.45)}
+  .cm.bom{background:#fff;border:2px solid var(--teal);color:var(--navy);box-shadow:0 22px 40px -26px rgba(27,204,174,.75)}
+  .cm.bom h3{color:var(--navy)}.cm.bom h3 i{background:var(--teal);color:#04332C}.cm.bom li{font-weight:500}.cm.bom li svg{color:#0FA88E}
+  .cm.bom h3{white-space:nowrap;font-size:18px}
+  .cm.bom h3 em{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#06695D;background:#D6F7F0;border-radius:99px;padding:5px 9px}
+  .vs{justify-self:center;width:44px;height:44px;margin:-10px 0;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:13px;letter-spacing:.04em;display:grid;place-items:center;position:relative;z-index:1;border:4px solid var(--bg)}
+
+  /* dobra 4 */
+  .compra{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:36px}
+  .planos{display:grid;gap:14px}
+  .plano{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;cursor:pointer}
+  .plano:has(input:checked){border-color:var(--purple)}
+  .plano input{width:20px;height:20px;accent-color:var(--purple);margin:0}
+  .plano .nome{font-weight:700;color:var(--navy);font-size:19px}
+  .plano .det{color:var(--muted);font-size:14.5px}
+  .plano .preco{text-align:right;color:var(--navy);font-weight:700;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .plano .preco small{display:block;font-weight:300;font-size:13px;color:var(--muted)}
+  .selo{display:inline-block;background:var(--teal);color:#04332C;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+  .inclui{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;font-size:15.5px}
+  .inclui li{padding-left:26px;position:relative}
+  .inclui li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border-left:2.5px solid var(--teal-ink);border-bottom:2.5px solid var(--teal-ink);transform:rotate(-45deg);transform-origin:left bottom;margin-top:-4px}
+  form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+  form h3{font-size:22px;font-weight:700;margin-bottom:4px}
+  label{display:block;font-weight:500;font-size:14.5px;color:var(--navy);margin:16px 0 6px}
+  input[type=text],input[type=tel],input[type=email],select{width:100%;font:inherit;font-weight:300;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+  form .btn{width:100%;margin-top:22px}
+  #aviso{margin-top:12px;font-size:14.5px;font-weight:500;color:#B3261E;min-height:20px}
+
+  /* dobra 5 */
+  .faq{max-width:780px;margin:32px auto 0}
+  details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;color:var(--navy);padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-weight:300;font-size:24px;line-height:1;color:var(--teal-ink)}
+  details[open] summary::after{content:"\2212"}
+  details p{padding:0 0 20px}
+  .fecho{text-align:center;margin-top:44px}
+  footer{padding:28px 0 96px;color:var(--muted);font-size:13.5px;text-align:center}
+
+  .fixa{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 16px;display:none;z-index:5}
+  .fixa .btn{width:100%;padding:14px}
+
+  @media (max-width:860px){
+    section{padding:52px 0}
+    .hero .wrap,.duas,.compra{grid-template-columns:1fr;gap:32px}
+    .passos{grid-template-columns:1fr}
+    .hero .btn{width:100%}
+    .fixa.on{display:block}
+    .cena{min-height:0;padding:30px 0 176px;border-radius:26px}
+    .fone{margin:0 auto;width:248px}
+    .flut{right:50%;transform:translateX(50%);top:auto;bottom:24px;width:min(290px,88%);padding:14px 16px}
+    .flut .topo{margin-bottom:8px}.flut .t{display:none}.flut .n{font-size:17px}
+    .flut .cx{margin-top:10px;padding:10px 12px}
+    .aviso-sms{right:10px;top:14px;padding:8px 12px 8px 8px}
+    .pilula.a{display:none}
+    .mac{padding:0 6%;margin-top:32px}
+    .mac .tampa{padding:7px 7px 9px;border-radius:13px 13px 4px 4px}
+    .mac .tampa::before{height:7px}
+    .mac .corpo{height:12px;border-radius:2px 2px 14px 14px}
+    td:first-child{width:auto}
+    th,td{padding:12px 10px;font-size:14.5px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  /* variante com VSL */
+  .vsl{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:radial-gradient(120% 120% at 80% 0%,#1E3B3F 0%,#0B0B0F 70%);box-shadow:0 30px 60px -28px rgba(20,20,45,.55)}
+  .vsl iframe,.vsl video{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vsl .pos{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:20px}
+  .vsl .play{width:84px;height:84px;border-radius:50%;background:var(--teal);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(27,204,174,.18)}
+  .vsl .pos small{font-size:14px;color:#A3A7B3}
+</style>
+</head>
+<body><div style="background:#FFF7E0;color:#7A5A00;font:600 12.5px Inter,system-ui,sans-serif;text-align:center;padding:6px 12px;border-bottom:1px solid #F1E0A8">Prévia para revisão interna. Não é a página publicada.</div>
+
+<header>
+  <div class="wrap">
+    <img src="assets/logo-ll.webp" alt="LigueLead" width="112" height="36">
+    <a class="link" href="#contratar">Ver preços</a>
+  </div>
+</header>
+
+<main>
+<!-- DOBRA 1: promessa -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Número Virtual LigueLead</span>
+      <h1>Outro número para o WhatsApp, <b>sem comprar chip.</b></h1>
+      <p class="lead">Você escolhe o DDD, o número é só seu e o código de verificação chega no painel da LigueLead. É copiar e colar.</p>
+      <a class="btn" href="#contratar" data-cta="topo">Contratar meu número</a>
+      <p class="sub">A partir de <b>R$ 20,94 por mês</b> no plano anual. Sem taxa de ativação.</p>
+    </div>
+    <div class="vsl" id="vsl"><div class="pos"><span class="play"><svg width="34" height="34" viewBox="0 0 24 24" fill="#04332C"><path d="M8 5v14l11-7z"/></svg></span><b>Assista antes de contratar</b><small>Vídeo em gravação</small></div></div>
+  </div>
+</section>
+
+<!-- DOBRA 2: como funciona -->
+<section class="alt">
+  <div class="wrap">
+    <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Como funciona</span>
+    <h2>Poucos passos e o número <b>já está em uso.</b></h2>
+    <div class="mac" role="img" aria-label="Painel da LigueLead na tela de Número Virtual: escolha do aplicativo entre WhatsApp, Telegram, Instagram, Uber, iFood, 99, Daki, Zé Delivery, Tinder e outros">
+      <div class="tampa"><div class="tela"><div class="ui" aria-hidden="true">
+        <aside><img src="assets/logo-ll.webp" alt=""><span>Visão geral</span><span>Campanhas</span><span>Gestão de Leads</span><span>Envios</span><span>Flows</span><span>Links encurtados</span><span class="on">Número Virtual</span><span>Créditos</span><span>Integrações</span><span>RCS</span></aside>
+        <main>
+          <div class="cartao cab"><b>Número Virtual (Para apps)</b><small>Ative um número virtual brasileiro para receber SMS e códigos de verificação nos seus aplicativos.</small></div>
+          <div class="cartao corpo-ui">
+            <div class="etapas"><div data-n="1" class="on">App</div><div data-n="2">Número</div><div data-n="3">Plano</div><div data-n="4">Resumo</div><div data-n="5">Dados</div><div data-n="6">Pagamento</div><div data-n="7">Aprovação</div><div data-n="8">Ativação</div></div>
+            <div class="tit">Número Virtual para Aplicativos</div>
+            <div class="subt">Escolha o aplicativo que deseja ativar com um número virtual brasileiro</div>
+            <div class="grade"><div class="sel"><i style="background:#25D366">W</i>WhatsApp</div><div><i style="background:#2AABEE">T</i>Telegram</div><div><i style="background:#E1306C">I</i>Instagram</div><div><i style="background:#111111">U</i>Uber</div><div><i style="background:#EA1D2C">iF</i>iFood</div><div><i style="background:#F5B800">99</i>99</div><div><i style="background:#2F54EB">D</i>Daki</div><div><i style="background:#F2B705">Zé</i>Zé Delivery</div><div><i style="background:#FD3A73">Ti</i>Tinder</div><div><i style="background:#4B5563">?</i>Outro</div></div>
+            <div class="acoes"><span style="background:#7C4DE8">← Voltar</span><span style="background:#1BCCAE;color:#04332C">Continuar →</span></div>
+          </div>
+        </main>
+      </div></div></div>
+      <div class="corpo"></div>
+    </div>
+    <p class="legenda">Painel da LigueLead, na etapa de escolha do aplicativo.</p>
+    <div class="passos">
+      <div class="passo"><div class="n">1</div><h3>Escolha o DDD</h3><p>Você contrata pelo site e escolhe o DDD do seu número.</p></div>
+      <div class="passo"><div class="n">2</div><h3>Cadastre no aplicativo</h3><p>Digite o número novo no WhatsApp ou no aplicativo em que quer se cadastrar.</p></div>
+      <div class="passo"><div class="n">3</div><h3>Pegue o código no painel</h3><p>O SMS de verificação chega direto no seu painel da LigueLead. Você copia, cola e pronto.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOBRA 3: para quem é, comparação e aplicativos -->
+<section>
+  <div class="wrap">
+    <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Para que serve</span>
+    <h2>Um número a mais, <b>sem mexer no seu.</b></h2>
+    <p class="sub-sec">Receba códigos de verificação e use os principais aplicativos sem depender de chip.</p>
+    <div class="usos3">
+      <div class="uso"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#077E70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/><path d="M9.3 8.600c-.3 2.800 2.3 5.600 5.200 5.9l1-1.3-1.700-1-.8.700c-.9-.400-1.600-1.100-2-2l.700-.800-1-1.700z" fill="#077E70" stroke="none"/></svg></span><h3>Segundo WhatsApp para vender</h3><p>Empresa em um número, você em outro. No mesmo celular.</p></div>
+      <div class="uso"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#077E70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><h3>Número novo para voltar a atender</h3><p>Ficou sem o número? Contrate outro sem esperar chip chegar.</p></div>
+      <div class="uso"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#077E70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg></span><h3>Cadastro em aplicativos</h3><p>Receba o SMS sem expor o seu número pessoal.</p></div>
+    </div>
+
+    <div class="comp" role="table" aria-label="Comparação entre chip físico e Número Virtual">
+      <div class="lin cabec" role="row"><div role="columnheader"></div><div class="ruim" role="columnheader"><svg class="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Chip físico</div><div class="bom" role="columnheader"><svg class="v" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Número Virtual</div></div>
+      <div class="lin" role="row"><div class="rot" role="rowheader"><svg class="ri" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.8z"/></svg><span>Para ter</span></div><div class="ruim" role="cell"><svg class="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Comprar o chip e ter onde encaixar</span></div><div class="bom" role="cell"><svg class="v" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Contrata pelo site, sem chip</span></div></div>
+      <div class="lin" role="row"><div class="rot" role="rowheader"><svg class="ri" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.6v5.6c0 4.4-2.9 8-7 9.8-4.1-1.8-7-5.4-7-9.8V5.6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg><span>Código de verificação</span></div><div class="ruim" role="cell"><svg class="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Só chega no aparelho onde o chip está</span></div><div class="bom" role="cell"><svg class="v" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Chega no painel, é copiar e colar</span></div></div>
+      <div class="lin" role="row"><div class="rot" role="rowheader"><svg class="ri" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg><span>Trocar de celular</span></div><div class="ruim" role="cell"><svg class="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Tirar o chip e encaixar no outro</span></div><div class="bom" role="cell"><svg class="v" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Nada muda: o código segue no painel</span></div></div>
+      <div class="lin" role="row"><div class="rot" role="rowheader"><svg class="ri" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.500c.8-3.800 3.9-6 7.5-6s6.700 2.200 7.5 6"/></svg><span>Seu número pessoal</span></div><div class="ruim" role="cell"><svg class="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Acaba indo no cadastro quando falta chip</span></div><div class="bom" role="cell"><svg class="v" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Fica fora do cadastro</span></div></div>
+    </div>
+    <div class="comp-m">
+      <div class="cm ruim"><h3><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></i>Chip físico</h3><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Precisa comprar o chip e ter onde encaixar</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>O código só chega no aparelho onde o chip está</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Trocou de celular, tem que trocar o chip</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Seu número pessoal acaba indo no cadastro</span></li></ul></div>
+      <span class="vs">VS</span>
+      <div class="cm bom"><h3><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Número Virtual<em>Recomendado</em></h3><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Contrata pelo site, sem chip</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>O código chega no painel, é copiar e colar</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Trocou de celular, nada muda</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Seu número pessoal fica fora do cadastro</span></li></ul></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="eco">
+      <div class="eco-copy">
+        <div class="eco-selos"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aplicativos</span><span class="eco-sub">Número Virtual</span></div>
+        <h3>Seu número virtual para os <span>aplicativos</span> que você utiliza.</h3>
+        <p>Receba seus códigos de verificação com facilidade, em um só lugar.</p>
+        <a class="btn" href="#contratar" data-cta="apps">Quero meu número virtual<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="eco-nota"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>A disponibilidade e a aceitação dependem das regras de cada aplicativo.</p>
+      </div>
+      <div class="eco-viz" role="img" aria-label="Aplicativos: WhatsApp, Telegram, Instagram, iFood, Uber, Tinder, 99, Daki e Zé Delivery. Exemplo de código do WhatsApp recebido">
+        <div class="mural"><span class="app-t" style="--bg:#25D366;--lado:#128C3F;--g:-5deg"><img src="assets/apps/whatsapp-branco.svg" alt=""></span><span class="app-t" style="--bg:#26A5E4;--lado:#1577AD;--g:3deg"><img src="assets/apps/telegram-branco.svg" alt=""></span><span class="app-t" style="--bg:linear-gradient(45deg,#F9CE34,#EE2A7B 50%,#6228D7);--lado:#8A2A8E;--g:7deg"><img src="assets/apps/instagram-branco.svg" alt=""></span><span class="app-t" style="--bg:#EA1D2C;--lado:#A30F1B;--g:-3deg"><img src="assets/apps/ifood-branco.svg" alt=""></span><span class="app-t" style="--bg:#FFFFFF;--lado:#C9CBD3;--g:2deg"><img src="assets/apps/uber.svg" alt=""></span><span class="app-t" style="--bg:#FF4458;--lado:#B92A3A;--g:6deg"><img src="assets/apps/tinder-branco.svg" alt=""></span><span class="app-t" style="--bg:#FFDD00;--lado:#B89E00;--g:-4deg"><b style="color:#111">99</b></span><span class="app-t" style="--bg:#2F54EB;--lado:#1E3AAE;--g:1deg"><b style="color:#fff;font-size:.8em">daki</b></span><span class="app-t" style="--bg:#FFC400;--lado:#B88D00;--g:5deg"><b style="color:#111">Zé</b></span></div>
+        <div class="chegou"><span class="pl"><img src="assets/apps/whatsapp-branco.svg" alt=""></span><span class="tx"><small>Código de WhatsApp</small><b>482-913</b></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Recebido</em>
+          <svg class="raios" viewBox="0 0 40 40" fill="none" stroke="#1BCCAE" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M8 4l-3 13M22 9l-9 12M36 23l-13 4"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOBRA 4: preço e formulário -->
+<section class="alt" id="contratar">
+  <div class="wrap">
+    <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Planos</span>
+    <h2>Escolha como pagar. <b>O número é o mesmo.</b></h2>
+    <div class="compra">
+      <div>
+        <div class="planos" role="radiogroup" aria-label="Plano">
+          <label class="plano" style="margin:0">
+            <input type="radio" name="plano" value="anual" checked>
+            <span><span class="nome">Anual <span class="selo">Mais econômico</span></span><br><span class="det">R$ 251,28 à vista</span></span>
+            <span class="preco">R$ 20,94<small>por mês</small></span>
+          </label>
+          <label class="plano" style="margin:0">
+            <input type="radio" name="plano" value="mensal">
+            <span><span class="nome">Mensal</span><br><span class="det">Cobrança todo mês</span></span>
+            <span class="preco">R$ 34,90<small>por mês</small></span>
+          </label>
+        </div>
+        <ul class="inclui" style="margin-top:22px">
+          <li>Número com o DDD que você escolher</li>
+          <li>Código de verificação direto no painel</li>
+          <li>Número só seu, não é compartilhado</li>
+          <li>Sem taxa de ativação</li>
+        </ul>
+      </div>
+      <form id="form" novalidate>
+        <h3>Falta pouco para ter o seu número</h3>
+        <p style="color:var(--muted);font-size:15px">Preencha e siga para o pagamento.</p>
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" type="text" autocomplete="name" required>
+        <label for="whats">WhatsApp</label>
+        <input id="whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required>
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="qtd">Quantos números você precisa?</label>
+        <select id="qtd" name="quantidade" required>
+          <option value="1">1 número</option>
+          <option value="2-5">De 2 a 5 números</option>
+          <option value="6-20">De 6 a 20 números</option>
+          <option value="21+">Mais de 20 números</option>
+        </select>
+        <button class="btn" type="submit">Ir para o pagamento</button>
+        <div id="aviso" role="alert"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- DOBRA 5: dúvidas e fechamento -->
+<section>
+  <div class="wrap">
+    <div style="text-align:center"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Dúvidas</span><h2>Antes de <b>contratar.</b></h2></div>
+    <div class="faq">
+      <details><summary>Preciso comprar um chip?</summary><p>Não. O número é virtual: o código de verificação chega no seu painel da LigueLead, e não em um chip.</p></details>
+      <details><summary>O número é compartilhado com outras pessoas?</summary><p>Não. O número é só seu. Ele não é descartável nem compartilhado.</p></details>
+      <details><summary>Funciona em qualquer aplicativo?</summary><p>O aceite do número segue as regras de cada aplicativo. O Número Virtual recebe o SMS de verificação e entrega o código no seu painel.</p></details>
+      <details><summary>Tem taxa de ativação?</summary><p>Não. Você paga só o plano: R$ 34,90 no mensal ou R$ 251,28 à vista no anual.</p></details>
+    </div>
+    <div class="fecho">
+      <a class="btn" href="#contratar" data-cta="fim">Contratar meu número</a>
+      <p class="sub">A partir de R$ 20,94 por mês no plano anual.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">LigueLead. WhatsApp é uma marca de terceiros, citada apenas para explicar o uso do número.</div></footer>
+
+<div class="fixa" id="fixa"><a class="btn" href="#contratar" data-cta="barra">Contratar meu número</a></div>
+
+<script>
+/* ===== CONFIGURAÇÃO (pendente de confirmação) =====
+   CHECKOUT: link de pagamento de cada plano. Enquanto estiver vazio, o formulário só mostra um aviso.
+   CRM_ENDPOINT: para onde o formulário envia o lead antes de ir ao checkout. Vazio = não envia. */
+/* LINKS PROVISÓRIOS (27/11): achados no painel e na LP antiga da ALÔ. Quem não está logado cai no login/cadastro da área do cliente. Confirmar com o Gabriel o link de compra direta e se o cupom LL20 ainda vale. */
+var CHECKOUT = { anual: "../checkout/checkout-numero-virtual.html", mensal: "../checkout/checkout-numero-virtual.html" };
+/* CRM_ENDPOINT: criar no CRM o formulário "fase1-dezembro" (ver dezembro-entregas/decisoes/INTEGRACAO-CRM-FASE1.md) e colar aqui: https://crm.thamerromero.com/api/v1/public/forms/fase1-dezembro/submit */
+var CRM_ENDPOINT = "";
+
+(function(){
+  var form = document.getElementById('form'), aviso = document.getElementById('aviso'), fixa = document.getElementById('fixa');
+  var whats = document.getElementById('whats');
+  whats.addEventListener('input', function(){
+    var d = whats.value.replace(/\D/g,'').slice(0,11), o = '';
+    if (d.length > 0) o = '(' + d.slice(0,2);
+    if (d.length >= 3) o += ') ' + d.slice(2, d.length > 10 ? 7 : 6);
+    if (d.length >= 7) o += '-' + d.slice(d.length > 10 ? 7 : 6);
+    whats.value = o;
+  });
+  // barra fixa no celular some quando a seção de compra está na tela
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(e){ fixa.classList.toggle('on', !e[0].isIntersecting); }, {threshold: .15}).observe(document.getElementById('contratar'));
+  }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault(); aviso.textContent = '';
+    var nome = form.nome.value.trim(), tel = whats.value.replace(/\D/g,''), email = form.email.value.trim();
+    if (nome.length < 2) { aviso.textContent = 'Digite o seu nome.'; form.nome.focus(); return; }
+    if (tel.length < 10) { aviso.textContent = 'Digite o WhatsApp com DDD.'; whats.focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { aviso.textContent = 'Digite um e-mail válido.'; form.email.focus(); return; }
+    var plano = document.querySelector('input[name=plano]:checked').value;
+    var destino = CHECKOUT[plano];
+    var q = new URLSearchParams(location.search), utm = {};
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ if (q.get(k)) utm[k] = q.get(k); });
+    var lead = { nome: nome, whatsapp: tel, email: email, quantidade: form.quantidade.value, plano: plano, produto: 'numero-virtual', landing_url: location.origin + location.pathname, utm: utm };
+    if (window.fbq) fbq('track', 'Lead', {content_name: 'numero-virtual', content_category: plano});
+    var ir = function(){ if (destino) { if (window.fbq) fbq('track','InitiateCheckout',{content_name:'numero-virtual'}); location.href = destino; return; } else aviso.textContent = 'V1 de revisão: falta configurar o link do checkout.'; };
+    if (CRM_ENDPOINT) {
+      fetch(CRM_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(crmPayload(lead)), keepalive: true}).then(ir, ir);
+    } else ir();
+  });
+})();
+
+/* Formato do CRM (o mesmo da LP da Black): data com as respostas, utmParams com UTMs, cookies do Meta e página. */
+function crmPayload(lead){
+  var q=new URLSearchParams(location.search), ck=function(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):'';};
+  var data={}; Object.keys(lead).forEach(function(k){ if(k==='utm'||k==='contato'||k==='respostas') return; data[k]=typeof lead[k]==='object'?JSON.stringify(lead[k]):String(lead[k]); });
+  if(lead.contato){ data.nome=lead.contato.nome; data.email=lead.contato.email; data.whatsapp=lead.contato.whatsapp; }
+  if(lead.respostas){ Object.keys(lead.respostas).forEach(function(k){ data['resp_'+k]=lead.respostas[k]; }); }
+  return { data:data, utmParams:{ utm_source:q.get('utm_source')||'', utm_medium:q.get('utm_medium')||'', utm_campaign:q.get('utm_campaign')||'', utm_content:q.get('utm_content')||'', utm_term:q.get('utm_term')||'', fbclid:q.get('fbclid')||'', gclid:q.get('gclid')||'', _fbc:ck('_fbc'), _fbp:ck('_fbp'), landing_url:location.href, referrer:document.referrer }, consentGiven:true };
+}
+</script>
+
+<script>
+/* VSL_URL: link do vídeo (YouTube, Vimeo ou .mp4). Vazio = mostra a capa "Vídeo em gravação". */
+var VSL_URL = "";
+(function(){ if(!VSL_URL) return; var b=document.getElementById("vsl"); var yt=VSL_URL.match(/(?:youtu.be/|v=)([w-]{11})/); if(/.mp4(?|$)/.test(VSL_URL)) b.innerHTML="<video controls playsinline preload=\"metadata\" src=\""+VSL_URL+"\"></video>"; else b.innerHTML="<iframe allow=\"autoplay; fullscreen\" allowfullscreen src=\""+(yt?"https://www.youtube.com/embed/"+yt[1]+"?rel=0":VSL_URL)+"\"></iframe>"; })();
+</script>
+</body>
+</html>
