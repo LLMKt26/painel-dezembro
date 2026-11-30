@@ -105,6 +105,12 @@ button{font:inherit;cursor:pointer}
 .no .est{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 8px;margin:5px 0 6px;color:#04110F;background:var(--c)}
 .no p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.4}
 .no p.f{color:#FFE0A3;margin-top:4px}
+.abrir{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:12.5px;font-weight:700;color:#04110F;background:var(--teal);border-radius:8px;padding:5px 10px;text-decoration:none}
+.abrir.sec{background:transparent;color:var(--teal2);border:1px solid var(--linha);margin-left:4px}
+.atalhos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.atalhos a{color:var(--txt);background:var(--card);border:1px solid var(--linha);border-radius:99px;padding:7px 14px;font-size:13.5px;font-weight:600;text-decoration:none}
+.atalhos a:hover{border-color:var(--teal)}
+.atalhos span{color:var(--muted);font-size:13px;align-self:center;margin-right:4px}
 .seta{align-self:center;color:var(--cinza);font-weight:700}
 .saida{grid-row:1/3;grid-column:3;align-self:stretch;display:flex;align-items:center;gap:8px}
 .saida .no{min-width:170px;max-width:240px}
@@ -112,6 +118,16 @@ button{font:inherit;cursor:pointer}
 .legf span{display:inline-flex;align-items:center;gap:6px}
 .legf i{width:10px;height:10px;border-radius:3px}
 @media (max-width:980px){.trilhos{grid-template-columns:1fr}.saida{grid-row:auto;grid-column:auto}.rot{margin-top:4px}.seta{display:none}}
+
+/* self checkout embutido */
+.embed{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:16px 18px;margin-bottom:22px}
+.embed h3{font-size:17px;margin-bottom:4px}
+.embed p{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.embed .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.embed .tabs button{background:transparent;color:var(--muted);border:1px solid var(--linha);border-radius:99px;padding:7px 14px;font-size:13.5px}
+.embed .tabs button[aria-pressed=true]{background:var(--teal);color:#04110F;border-color:var(--teal);font-weight:700}
+.embed iframe{display:block;width:100%;height:880px;border:0;border-radius:12px;background:#F4F6F8}
+@media (max-width:980px){.embed iframe{height:1100px}}
 
 /* decisões e registro */
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
@@ -220,17 +236,20 @@ function card(d, t) {
 }
 
 const EST = no => no.noar && no.feito === true ? ['No ar', 'var(--teal)'] : no.noar ? ['No ar, provisório', 'var(--azul)'] : no.feito === true ? ['Pronto, fora do ar', 'var(--ambar)'] : no.feito ? ['Em parte', 'var(--ambar)'] : ['Falta fazer', 'var(--verm)'];
-function noHtml(no) { const [rot, cor] = EST(no); return '<div class="no" style="--c:' + cor + '"><b>' + esc(no.nome) + '</b><span class="est">' + rot + '</span>' + (no.tem ? '<p>' + esc(no.tem) + '</p>' : '') + (no.falta ? '<p class="f">Falta: ' + esc(no.falta) + '</p>' : '') + '</div>'; }
+function noHtml(no) { const [rot, cor] = EST(no); return '<div class="no" style="--c:' + cor + '"><b>' + esc(no.nome) + '</b><span class="est">' + rot + '</span>' + (no.tem ? '<p>' + esc(no.tem) + '</p>' : '') + (no.falta ? '<p class="f">Falta: ' + esc(no.falta) + '</p>' : '') + (no.link ? '<a class="abrir" href="' + esc(no.link) + '" target="_blank" rel="noopener">Abrir</a>' : '') + (no.extra && no.extra.link ? '<a class="abrir sec" href="' + esc(no.extra.link) + '" target="_blank" rel="noopener">' + esc(no.extra.rot) + '</a>' : '') + '</div>'; }
 function funis(d) {
   if (!d.funis || faseSel !== 1) return '';
   const seta = '<span class="seta" aria-hidden="true">›</span>';
   const leg = [['No ar', 'var(--teal)'], ['No ar, provisório', 'var(--azul)'], ['Pronto, fora do ar', 'var(--ambar)'], ['Falta fazer', 'var(--verm)']].map(([t, c]) => '<span><i style="background:' + c + '"></i>' + t + '</span>').join('');
-  return '<div class="legf">' + leg + '</div><div class="funis">' + d.funis.map(f => { const e = f.etapas;
+  const at = (d.links || []).length ? '<div class="atalhos"><span>Abrir:</span>' + d.links.map(l => '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + '</a>').join('') + '</div>' : '';
+  const ck = (d.checkouts || []);
+  const emb = ck.length ? '<section class="embed"><h3>Self checkout, um por produto</h3><p>Protótipo para o time de tech. Valores simbólicos. Dá para clicar e seguir até o fim.</p><div class="tabs" id="ckTabs">' + ck.map((c, i) => '<button type="button" data-src="' + esc(c[1]) + '" aria-pressed="' + (i === 0) + '">' + esc(c[0]) + '</button>').join('') + '<a class="abrir sec" id="ckNova" href="' + esc(ck[0][1]) + '" target="_blank" rel="noopener">Abrir em tela cheia</a></div><iframe id="ckFrame" src="' + esc(ck[0][1]) + '" title="Self checkout" loading="lazy"></iframe></section>' : '';
+  return at + '<div class="legf">' + leg + '</div><div class="funis">' + d.funis.map(f => { const e = f.etapas;
     return '<section class="funil"><h3>' + esc(f.produto) + '<small>Não comprou e está aquecido: vai para o comercial</small></h3><div class="trilhos">' +
       '<span class="rot">Com LP</span><div class="trilho">' + [e.anuncio, e.lp, e.form, e.checkout].map(noHtml).join(seta) + '</div>' +
       '<div class="saida">' + seta + noHtml(e.comercial) + '</div>' +
       '<span class="rot">Com quiz</span><div class="trilho">' + [e.anuncio, e.quiz, e.checkout].map(noHtml).join(seta) + '</div>' +
-      '</div></section>'; }).join('') + '</div>';
+      '</div></section>'; }).join('') + '</div>' + emb;
 }
 
 function desenhar(d) {
@@ -271,6 +290,7 @@ function desenhar(d) {
   $('registro').innerHTML = d.registro.slice(0, 8).map(r => `<li><time>${quando(r.quando)}</time>${esc(r.texto)}</li>`).join('');
 }
 
+document.addEventListener('click', e => { const b = e.target.closest('#ckTabs button[data-src]'); if (!b) return; document.querySelectorAll('#ckTabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('ckFrame').src = b.dataset.src; $('ckNova').href = b.dataset.src; });
 $('abasFase').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return; faseSel = +b.dataset.f; quemFiltro = null; desenhar(dadosAtuais); });
 $('quem').addEventListener('click', e => {
   const b = e.target.closest('button[data-p]'); if (!b) return;
