@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>meta batida 100K+ | liguelead</title>
+<meta name="robots" content="noindex">
+<style>
+  html, body { margin: 0; height: 100%; background: #01322F; overflow: hidden; }
+  video { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: contain; background: #01322F; }
+  body.idle { cursor: none; }
+</style>
+</head>
+<body>
+<video id="v" src="meta-100k.mp4?v=2" poster="poster.jpg?v=2" autoplay muted loop playsinline preload="auto"></video>
+<script>
+  const v = document.getElementById("v");
+  // alguns navegadores de TV ignoram o autoplay: tenta de novo e no primeiro toque
+  const tocar = () => v.play().catch(() => {});
+  tocar();
+  v.addEventListener("pause", tocar);
+  document.addEventListener("click", () => {
+    tocar();
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  });
+  let t;
+  const acordar = () => {
+    document.body.classList.remove("idle");
+    clearTimeout(t);
+    t = setTimeout(() => document.body.classList.add("idle"), 2000);
+  };
+  document.addEventListener("mousemove", acordar);
+  acordar();
+</script>
+</body>
+</html>
