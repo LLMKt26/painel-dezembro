@@ -239,10 +239,10 @@ var Q = {
   },
   'rcs': {
     cor: ['#1BCCAE', '#5BDEC5', '#E8FAF6'], produto: 'RCS LigueLead', tag: 'Diagnóstico de mensagens',
-    h1: 'A sua mensagem chega como <em>número desconhecido?</em>',
+    h1: 'A sua mensagem está sendo <em>vista ou só entregue?</em>',
     sub: 'Em 7 perguntas, você descobre quantas mensagens suas o cliente ignora antes de ler.',
-    lista: [['olho', 'Se o cliente sabe quem está mandando'], ['imagem', 'Se a mensagem chama atenção'], ['tres', 'Quanto do seu volume está sendo desperdiçado']],
-    bolhas: [['msg', 'Número desconhecido', 'top:24px;left:7%'], ['texto', 'Só texto, sem botão', 'top:94px;right:6%'], ['x', 'Ignorada', 'bottom:22px;left:12%']],
+    lista: [['olho', 'Se a sua marca aparece na mensagem'], ['imagem', 'Se a mensagem chama atenção'], ['tres', 'Quanto do seu volume está sendo desperdiçado']],
+    bolhas: [['msg', 'Perdida nas notificações', 'top:24px;left:7%'], ['texto', 'Só texto, sem botão', 'top:94px;right:6%'], ['x', 'Ignorada', 'bottom:22px;left:12%']],
     perguntas: [
       { id: 'seg', tipo: 'cards', g2: 1, q: 'Qual é o seu tipo de negócio?', ops: [
         ['grad', 'Infoproduto', 'Lançamento e perpétuo', 3], ['carrinho', 'E-commerce', 'Loja virtual', 3], ['dinheiro', 'Cobrança', 'Lembretes e boletos', 3],
@@ -258,7 +258,7 @@ var Q = {
         ['alerta', 'Sim, mais de uma vez', '', 3, 'Já teve bloqueio mais de uma vez: a comunicação inteira fica em risco.'], ['alerta', 'Sim, uma vez', '', 2, 'Já perdeu um número por bloqueio.'],
         ['check', 'Nunca', '', 0] ] },
       { id: 'remetente', tipo: 'cards', q: 'Quando a sua mensagem chega, o cliente vê o quê como remetente?', ops: [
-        ['interroga', 'Um número desconhecido', '', 3, 'O cliente vê um número desconhecido e não sabe que é você.'], ['pessoa', 'O nome da empresa, às vezes', '', 2, 'Nem sempre o cliente sabe quem está mandando.'],
+        ['interroga', 'Só o número de envio', '', 3, 'O cliente vê só o número de envio, sem o nome e o logo da sua marca.'], ['pessoa', 'O nome da empresa, às vezes', '', 2, 'Nem sempre a sua marca aparece na mensagem.'],
         ['lupa', 'Não sei', '', 3, 'Você não sabe como a sua mensagem aparece para o cliente.'], ['check', 'Sempre o nome e o logo', '', 0] ] },
       { id: 'visual', tipo: 'cards', q: 'As suas mensagens têm imagem e botão?', ops: [
         ['texto', 'Não, só texto', 'Com um link para copiar', 3, 'A mensagem é só texto, com um link solto no meio.'], ['imagem', 'Às vezes', '', 2, 'Só parte das mensagens tem imagem ou botão.'],
@@ -269,13 +269,13 @@ var Q = {
     ],
     calc: function (r) {
       var M = r.volume, s = [];
-      if (r._p.remetente >= 2) s.push([num(M), 'mensagens por mês chegam sem o cliente saber, de cara, que são da sua marca']);
+      if (r._p.remetente >= 2) s.push([num(M), 'mensagens por mês chegam sem o nome e o logo da sua marca']);
       if (r._p.visual >= 2) s.push([num(r._p.visual === 3 ? M : M / 2), 'mensagens por mês sem imagem nem botão para o cliente agir']);
       if (r._p.leitura >= 2) s.push([num(r._p.leitura === 3 ? M : M / 2), 'mensagens por mês sem saber quem leu']);
       if (!s.length) s.push([num(M), 'mensagens por mês que podem ganhar imagem, botão e marca verificada']);
       return { stats: s };
     },
-    vs: [['Chega como número desconhecido', 'Chega com o nome e o logo da sua marca, verificados'], ['Só texto e um link solto', 'Imagem, vídeo, texto e botão'], ['Você não sabe quem leu', 'Confirmação de leitura'], ['Tudo depende do WhatsApp', 'Mais um canal, no app de mensagens nativo']],
+    vs: [['Chega sem o nome e o logo da sua marca', 'Chega com o nome e o logo da sua marca, verificados'], ['Só texto e um link solto', 'Imagem, vídeo, texto e botão'], ['Você não sabe quem leu', 'Confirmação de leitura'], ['Tudo depende do WhatsApp', 'Mais um canal, no app de mensagens nativo']],
     oferta: ['Leve a sua marca para o RCS', 'Imagem, vídeo, texto e botão, com o nome e o logo da sua empresa, direto no aplicativo de mensagens do cliente.']
   },
   'numero-virtual': {
