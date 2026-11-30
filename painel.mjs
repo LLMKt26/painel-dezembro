@@ -2,6 +2,7 @@
 // Uso:
 //   node painel.mjs gerar                          -> recifra o tarefas.json atual
 //   node painel.mjs status <id> <status> [nota]    -> a-fazer | fazendo | feito | travado
+//   node painel.mjs aguarda <id> <quem> <o que falta> -> marca como aguardando alguém
 //   node painel.mjs nota <id> <texto>              -> troca a nota da tarefa
 //   node painel.mjs log <texto>                    -> registra uma atualização no histórico
 //   node painel.mjs decisao <id> <resposta>        -> marca uma decisão como resolvida
@@ -16,7 +17,7 @@ const AQUI = dirname(fileURLToPath(import.meta.url));
 const FONTE = join(AQUI, 'tarefas.json');
 const SAIDA = join(AQUI, 'dados.enc.json');
 const ITER = 600000;
-const STATUS = ['a-fazer', 'fazendo', 'feito', 'travado'];
+const STATUS = ['a-fazer', 'fazendo', 'aguardando', 'feito', 'travado'];
 
 function senha() {
   const arq = join(AQUI, '.senha');
@@ -51,9 +52,10 @@ else if (cmd === 'status') {
   if (!STATUS.includes(b)) { console.error('Status válidos: ' + STATUS.join(', ')); process.exit(1); }
   const t = tarefa(d, a); t.status = b;
   if (resto.length) t.nota = resto.join(' ');
-  const rot = { 'a-fazer': 'voltou para a fazer', fazendo: 'em andamento', feito: 'concluída', travado: 'travada' }[b];
+  const rot = { 'a-fazer': 'voltou para não começou', fazendo: 'em andamento', aguardando: 'aguardando', feito: 'concluída', travado: 'travada' }[b];
   gravar(d, `${t.titulo}: ${rot}.` + (resto.length ? ' ' + resto.join(' ') : ''));
-} else if (cmd === 'nota') { const t = tarefa(d, a); t.nota = [b, ...resto].join(' '); gravar(d); }
+} else if (cmd === 'aguarda') { const t = tarefa(d, a); t.status = 'aguardando'; t.aguarda = b; t.falta = resto.join(' '); gravar(d, t.titulo + ': aguardando ' + b + '.'); }
+  else if (cmd === 'nota') { const t = tarefa(d, a); t.nota = [b, ...resto].join(' '); gravar(d); }
 else if (cmd === 'log') gravar(d, [a, b, ...resto].filter(Boolean).join(' '));
 else if (cmd === 'decisao') {
   const x = d.decisoes.find(y => y.id === a);
