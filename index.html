@@ -27,16 +27,24 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .topo{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .topo h1{font-size:clamp(22px,4vw,28px);font-weight:800}
 .vivo{color:var(--muted);font-size:13px}
-.fases{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
-.fases button{background:transparent;color:var(--muted);border:1px solid var(--linha);border-radius:99px;padding:8px 15px;font-size:14px}
-.fases button[aria-pressed=true]{background:var(--teal);color:#04110F;border-color:var(--teal);font-weight:700}
-.resumo{background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:20px 22px;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center}
-.resumo .pct{grid-row:1/3;font-family:'Manrope';font-weight:800;font-size:52px;line-height:1}
-.resumo h2{font-size:19px}
-.resumo .barra{grid-column:1/-1;height:10px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:12px}
+.menu{position:sticky;top:0;z-index:10;background:rgba(4,17,15,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.menu .in{max-width:1080px;margin:0 auto;padding:0 16px;display:flex;align-items:stretch;gap:4px;overflow-x:auto}
+.menu button{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:14px 14px 11px;text-align:left;font-size:14.5px;font-weight:700;line-height:1.25}
+.menu button small{display:block;font-weight:500;font-size:12px;color:var(--muted);opacity:.8;margin-top:2px}
+.menu button:hover{color:var(--txt)}
+.menu button[aria-current=page]{color:var(--txt);border-bottom-color:var(--teal)}
+.menu button[aria-current=page] small{color:var(--teal2);opacity:1}
+.menu .sep{flex:none;width:1px;background:var(--linha);margin:12px 6px}
+.etiqueta{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--teal2);margin-bottom:6px}
+.resumo{background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:22px 24px}
+.resumo h2{font-size:clamp(22px,3.6vw,28px);margin-bottom:6px}
+.resumo .sub{color:var(--muted);max-width:760px}
+.resumo .linha{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.resumo .num{font-family:Manrope;font-weight:800;font-size:15px;white-space:nowrap}
+.resumo .quando{font-size:13px;font-weight:700;color:var(--muted);border:1px solid var(--linha);border-radius:99px;padding:4px 11px}
+.resumo .barra{flex:1;min-width:160px;height:10px;border-radius:99px;background:var(--bg2);overflow:hidden}
 .resumo .barra i{display:block;height:100%;background:var(--teal);border-radius:99px}
-.resumo .sub{color:var(--muted)}
-.prox{grid-column:1/-1;margin-top:14px;background:#2A2412;border:1px solid #5A4A20;border-radius:12px;padding:12px 14px;color:#FFE0A3}
+.prox{margin-top:16px;background:#2A2412;border:1px solid #5A4A20;border-radius:12px;padding:12px 14px;color:#FFE0A3}
 .prox b{color:var(--ambar)}
 .bloco{margin-top:30px}
 .bloco > h2{font-size:18px;margin-bottom:4px}
@@ -86,7 +94,6 @@ details .corpo{padding:0 16px 16px}
 .rodape{color:var(--muted);font-size:13px;margin-top:26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .rodape button{background:none;border:0;color:var(--muted);text-decoration:underline;padding:0}
 @media (max-width:760px){
-  .resumo{grid-template-columns:1fr}.resumo .pct{grid-row:auto;font-size:42px}
   .falta li{grid-template-columns:auto 1fr}.quem{grid-row:auto;grid-column:2;justify-self:start;margin-top:6px}
   .tabwrap{overflow-x:auto}.tab{min-width:720px}
   .ck iframe{height:1100px}
@@ -105,14 +112,15 @@ details .corpo{padding:0 16px 16px}
   </form>
 </div>
 
-<div class="wrap" id="app" hidden>
+<div id="app" hidden>
+<nav class="menu" aria-label="Fases"><div class="in" id="fases"></div></nav>
+<div class="wrap">
   <div class="topo"><h1 id="titulo"></h1><span class="vivo" id="atualizado"></span></div>
-  <nav class="fases" id="fases" aria-label="Fases"></nav>
 
   <section class="resumo" id="resumo"></section>
 
   <section class="bloco">
-    <h2>O que falta para ir ao ar</h2>
+    <h2 id="tFalta">O que falta</h2>
     <p>Na ordem. Cada item diz quem precisa agir.</p>
     <ol class="falta" id="falta"></ol>
   </section>
@@ -133,6 +141,7 @@ details .corpo{padding:0 16px 16px}
   </section>
 
   <div class="rodape"><span>A página confere novidades sozinha a cada minuto.</span><button id="sair" type="button">Sair</button></div>
+</div>
 </div>
 
 <script>
@@ -160,7 +169,7 @@ const pos = t => { const i = ORDEM.indexOf(quemDe(t)); return i < 0 ? 99 : i; };
 function desenhar(d) {
   $('titulo').textContent = d.titulo;
   $('atualizado').textContent = 'Atualizado em ' + quando(d.atualizadoEm);
-  $('fases').innerHTML = d.fases.map(f => { const l = d.tarefas.filter(t => t.fase === f.id); return '<button type="button" data-f="' + f.id + '" aria-pressed="' + (f.id === faseSel) + '">' + esc(f.nome) + ' · ' + l.filter(t => t.status === 'feito').length + '/' + l.length + '</button>'; }).join('');
+  $('fases').innerHTML = d.fases.map(f => { const l = d.tarefas.filter(t => t.fase === f.id); return (f.id === 6 ? '<span class="sep" aria-hidden="true"></span>' : '') + '<button type="button" data-f="' + f.id + '"' + (f.id === faseSel ? ' aria-current="page"' : '') + '>' + esc(f.nome) + '<small>' + l.filter(t => t.status === 'feito').length + ' de ' + l.length + ' prontas</small></button>'; }).join('');
 
   const fase = d.fases.find(f => f.id === faseSel) || d.fases[0];
   const T = d.tarefas.filter(t => t.fase === fase.id);
@@ -168,8 +177,8 @@ function desenhar(d) {
   const pend = T.filter(t => t.status !== 'feito').sort((a, b) => pos(a) - pos(b));
   const pct = Math.round(feitos.length / (T.length || 1) * 100);
   const prox = pend[0];
-  $('resumo').innerHTML = '<span class="pct">' + pct + '%</span><h2>' + esc(fase.nome) + ': ' + feitos.length + ' de ' + T.length + ' prontas</h2><span class="sub">' + esc(fase.resumo) + '</span>' +
-    '<div class="barra"><i style="width:' + pct + '%"></i></div>' +
+  $('resumo').innerHTML = '<span class="etiqueta">' + esc(fase.nome) + '</span><h2>' + esc(fase.titulo || fase.nome) + '</h2><p class="sub">' + esc(fase.resumo) + '</p>' +
+    '<div class="linha"><span class="num">' + feitos.length + ' de ' + T.length + ' prontas (' + pct + '%)</span><div class="barra"><i style="width:' + pct + '%"></i></div>' + (fase.quando ? '<span class="quando">' + esc(fase.quando) + '</span>' : '') + '</div>' +
     (prox ? '<div class="prox"><b>Próximo passo:</b> ' + esc(prox.falta || prox.titulo) + ' <b>(' + esc(quemDe(prox)) + ')</b></div>' : '<div class="prox"><b>Tudo pronto nesta fase.</b></div>');
 
   $('falta').innerHTML = pend.length ? pend.map(t => '<li><span class="o">' + esc(t.falta || t.titulo) + '</span><span class="quem">' + esc(quemDe(t)) + '</span><span class="d">' + esc(t.titulo) + (t.nota ? '. ' + esc(t.nota) : '') + '</span></li>').join('') : '<li style="display:block"><span class="vazio">Nada pendente nesta fase.</span></li>';
@@ -197,7 +206,7 @@ function desenhar(d) {
   $('registro').innerHTML = d.registro.slice(0, 10).map(r => '<li><time>' + quando(r.quando) + '</time>' + esc(r.texto) + '</li>').join('');
 }
 
-$('fases').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return; faseSel = +b.dataset.f; history.replaceState(null, '', '#fase-' + faseSel); desenhar(dadosAtuais); });
+$('fases').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return; faseSel = +b.dataset.f; history.replaceState(null, '', '#fase-' + faseSel); desenhar(dadosAtuais); window.scrollTo(0, 0); });
 $('dCk').addEventListener('toggle', () => { if ($('dCk').open && !$('ckFrame').getAttribute('src')) { const b = $('ckTabs').querySelector('button'); if (b) $('ckFrame').src = b.dataset.src; } });
 $('ckTabs').addEventListener('click', e => { const b = e.target.closest('button[data-src]'); if (!b) return; $('ckTabs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('ckFrame').src = b.dataset.src; });
 window.addEventListener('hashchange', () => { const m = location.hash.match(/fase-([0-9]+)/); faseSel = m ? +m[1] : 1; if (dadosAtuais) desenhar(dadosAtuais); });
