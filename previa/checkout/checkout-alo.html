@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Checkout | ALÔ, ligação com IA</title>
+<link rel="icon" type="image/png" href="assets/icone-ll.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6F8;--card:#FFFFFF;--txt:#1F2430;--muted:#6B7280;--line:#E3E6EC;--teal:#12B598;--teal-l:#1BCCAE;--teal-soft:#E8FAF6;--teal-ink:#077E70;--roxo:#7C4DE8;--erro:#D93A2E;--escuro:#0B1620}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.proto{background:#FFF7E0;color:#7A5A00;font-size:12.5px;font-weight:600;text-align:center;padding:6px 12px;border-bottom:1px solid #F1E0A8}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .w{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+header.top img{height:28px;width:auto}
+.seguro{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:500}
+.passos{max-width:1100px;margin:22px auto 0;padding:0 20px;display:flex;gap:8px;align-items:center}
+.passo{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--muted);flex:1}
+.passo i{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;background:#fff}
+.passo::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px}
+.passo:last-child::after{display:none}
+.passo.on{color:var(--txt)}.passo.on i{border-color:var(--teal);color:var(--teal)}
+.passo.ok i{background:var(--teal);border-color:var(--teal);color:#fff}
+.passo.ok::after{background:var(--teal)}
+main{max-width:1100px;margin:20px auto 60px;padding:0 20px;display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px}
+h2{font-size:15px;margin:22px 0 10px}
+.ops{display:grid;gap:10px}
+.ops.dois{grid-template-columns:1fr 1fr}
+.op{position:relative;display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--txt)}
+.op:hover{border-color:#9FE5D6}
+.op.sel{border-color:var(--teal);background:var(--teal-soft)}
+.op .r{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #C4CAD4}
+.op.sel .r{border:5px solid var(--teal)}
+.op b{display:block}
+.op small{display:block;color:var(--muted);font-size:13px}
+.op .p{margin-left:auto;text-align:right;font-weight:700;white-space:nowrap}
+.op .p small{font-weight:400}
+.selo{position:absolute;top:-10px;right:12px;background:var(--teal);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px}
+label{display:block;font-weight:600;font-size:13.5px;margin:14px 0 6px}
+input,select{width:100%;font:inherit;font-size:15px;padding:12px 13px;border:1px solid #CFD5DE;border-radius:10px;background:#fff;color:var(--txt)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--teal-l);outline-offset:1px}
+.linha2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dica{font-size:12.5px;color:var(--muted);margin-top:4px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:10px;background:var(--teal);color:#fff;font-weight:700;font-size:16px;padding:15px;margin-top:22px}
+.btn:hover{background:#0FA387}
+.btn.sec{background:#fff;color:var(--txt);border:1px solid var(--line);margin-top:10px;font-weight:600}
+.link{background:none;border:0;color:var(--teal-ink);font-weight:600;padding:0;text-decoration:underline}
+.erro{color:var(--erro);font-weight:600;font-size:13.5px;min-height:18px;margin-top:8px}
+/* resumo */
+.resumo{position:sticky;top:20px}
+.resumo h3{margin:0 0 14px;font-size:15px}
+.item{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0}
+.item span:first-child{color:var(--muted)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.tot b{font-size:24px}
+.garantias{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;font-size:13px;color:var(--muted)}
+.garantias li{display:flex;gap:8px;align-items:flex-start}
+.garantias svg{flex:none;margin-top:2px;color:var(--teal)}
+.prod{display:flex;gap:12px;align-items:center;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.prod i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--teal-soft);display:grid;place-items:center;color:var(--teal-ink)}
+.prod b{display:block}.prod small{color:var(--muted)}
+/* pagamento */
+.abas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pix{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center;margin-top:18px;background:#F8FAFB;border:1px solid var(--line);border-radius:12px;padding:16px}
+.qr{width:180px;height:180px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.copia{display:flex;gap:8px;margin-top:10px}
+.copia input{font-size:12px;color:var(--muted)}
+.copia button{flex:none;border:1px solid var(--teal);background:#fff;color:var(--teal-ink);font-weight:700;border-radius:10px;padding:0 14px}
+.espera{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13.5px;color:var(--muted)}
+.espera i{width:10px;height:10px;border-radius:50%;background:var(--teal-l);animation:pul 1.4s infinite}
+@keyframes pul{50%{opacity:.25}}
+/* pronto */
+.ok{text-align:center;padding:10px 0}
+.ok .sel2{width:72px;height:72px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center;margin:0 auto 14px;color:var(--teal)}
+.prox{display:grid;gap:10px;margin-top:20px;text-align:left}
+.prox div{display:flex;gap:12px;align-items:flex-start;background:#F8FAFB;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.prox b{display:block}.prox span{font-size:13.5px;color:var(--muted)}
+.prox em{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.troca{max-width:1100px;margin:14px auto 0;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center}
+.troca button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:13px}
+.troca button[aria-pressed=true]{border-color:var(--teal);color:var(--teal-ink);font-weight:700}
+@media (max-width:880px){
+  main{grid-template-columns:1fr}
+  .resumo{position:static;order:-1}
+  .passo span{display:none}
+  .ops.dois,.linha2,.abas{grid-template-columns:1fr}
+  .pix{grid-template-columns:1fr;justify-items:center;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){.espera i{animation:none}}
+</style>
+</head>
+<body>
+<div class="proto">Protótipo para o time de tech. Valores simbólicos: RCS a R$ 0,18 por mensagem e ALÔ a R$ 2,50 por minuto. Nada aqui cobra de verdade.</div>
+<header class="top"><div class="w"><img src="assets/logo-ll.webp" alt="LigueLead"><span class="seguro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pagamento seguro</span></div></header>
+
+<nav class="passos" id="passos" aria-label="Etapas"></nav>
+<main>
+  <section class="card" id="tela" aria-live="polite"></section>
+  <aside class="card resumo" id="resumo"></aside>
+</main>
+
+<script>
+/* ============ CATÁLOGO (o tech troca pelos dados reais da plataforma) ============ */
+var PRODUTOS = {
+  'numero-virtual': {
+    nome: 'Número Virtual', desc: 'Código de verificação direto no painel, sem chip',
+    icone: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/>',
+    escolhas: [
+      { id: 'ddd', tipo: 'select', titulo: 'DDD do número', ops: ['11', '19', '21', '31', '41', '47', '48', '51', '61', '62', '71', '81', '85'] },
+      { id: 'plano', tipo: 'radio', titulo: 'Plano', ops: [
+        { id: 'anual', nome: 'Anual', det: 'R$ 251,28 à vista', valor: 251.28, mostra: 'R$ 20,94', sufixo: '/mês', selo: 'Mais econômico' },
+        { id: 'mensal', nome: 'Mensal', det: 'Cobrança todo mês', valor: 34.90, mostra: 'R$ 34,90', sufixo: '/mês' } ] },
+      { id: 'qtd', tipo: 'qtd', titulo: 'Quantidade de números', min: 1, max: 20 } ],
+    total: function (e) { var p = this.escolhas[1].ops.find(function (o) { return o.id === e.plano; }); return p.valor * (e.qtd || 1); },
+    linhas: function (e) { var p = this.escolhas[1].ops.find(function (o) { return o.id === e.plano; }); return [['Plano', p.nome], ['DDD', e.ddd], ['Números', String(e.qtd || 1)]]; },
+    proximos: [['Valide o titular', 'Documento e selfie, uma vez só (exigência da Anatel).'], ['Pegue o número no painel', 'Ele aparece em Número Virtual, com o DDD escolhido.'], ['Cadastre no aplicativo', 'O código de verificação chega no painel. É copiar e colar.']]
+  },
+  'ligacao-ia': {
+    nome: 'ALÔ, ligação com IA', desc: 'Agente de voz que liga, qualifica e passa o lead pronto',
+    icone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    escolhas: [
+      { id: 'plano', tipo: 'radio', titulo: 'Plano', ops: [
+        { id: 'starter', nome: 'Starter', det: 'Até 10 ligações ao mesmo tempo', valor: 0, mostra: 'Isento', sufixo: '', selo: 'Condição de lançamento' } ] },
+      { id: 'min', tipo: 'volume', titulo: 'Minutos de ligação', unidade: 'minutos', um: 'minuto', preco: 2.50, faixas: [100, 300, 500, 1000, 2000, 5000], padrao: 300, min: 40 } ],
+    total: function (e) { return e.min * 2.50; },
+    linhas: function (e) { return [['Plano', 'Starter (isento)'], ['Minutos', e.min.toLocaleString('pt-BR')], ['Valor do minuto', 'R$ 2,50']]; },
+    proximos: [['Suba os seus contatos', 'Importe a lista e organize por tags.'], ['Crie o agente', 'Escolha a voz e escreva o roteiro, com ajuda da IA.'], ['Lance a campanha', 'Os minutos já estão na sua conta.']]
+  },
+  'rcs': {
+    nome: 'RCS LigueLead', desc: 'Sua marca com imagem e botão no app de mensagens',
+    icone: '<path d="M4 5h16v11H9l-5 4z"/>',
+    escolhas: [
+      { id: 'qtd', tipo: 'volume', titulo: 'Quantidade de mensagens RCS', unidade: 'mensagens', um: 'mensagem', preco: 0.18, faixas: [1000, 5000, 10000, 20000, 50000, 100000], padrao: 5000, min: 556 } ],
+    total: function (e) { return e.qtd * 0.18; },
+    linhas: function (e) { return [['Habilitação da marca', 'Sem custo'], ['Mensagens', e.qtd.toLocaleString('pt-BR')], ['Valor por mensagem', 'R$ 0,18']]; },
+    proximos: [['Solicite o agente RCS', 'Nome, logo e descrição da sua marca, no painel.'], ['Google e Anatel aprovam', 'A verificação da marca leva alguns dias.'], ['Envie a primeira mensagem', 'Monte o card com imagem e botão e dispare pelo painel.']]
+  }
+};
+var PASSOS = ['Escolha', 'Seus dados', 'Pagamento', 'Pronto'];
+/* ================================================================================ */
+
+var q = new URLSearchParams(location.search);
+var chave = 'ligacao-ia';
+var estado = { passo: 0, escolha: {}, dados: {}, pag: 'pix' };
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+var brl = function (v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+var V = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function ev(nome, extra) { if (window.fbq) fbq('track', nome, extra || {}); console.log('[evento]', nome, extra || ''); }
+
+function padroes() {
+  var P = PRODUTOS[chave]; estado.escolha = {};
+  P.escolhas.forEach(function (e) {
+    if (e.tipo === 'select') estado.escolha[e.id] = e.ops[0];
+    if (e.tipo === 'radio') estado.escolha[e.id] = (e.ops.find(function (o) { return o.selo && o.selo !== 'Condição de lançamento'; }) || e.ops[0]).id;
+    if (e.tipo === 'qtd') estado.escolha[e.id] = e.min;
+    if (e.tipo === 'volume') estado.escolha[e.id] = e.padrao;
+  });
+}
+function troca() { return;
+  $('troca').innerHTML = 'Ver o protótipo de:' + Object.keys(PRODUTOS).map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === chave) + '">' + esc(PRODUTOS[k].nome) + '</button>'; }).join('');
+}
+function passos() {
+  $('passos').innerHTML = PASSOS.map(function (p, i) { return '<div class="passo' + (i < estado.passo ? ' ok' : i === estado.passo ? ' on' : '') + '"><i>' + (i < estado.passo ? V : i + 1) + '</i><span>' + p + '</span></div>'; }).join('');
+}
+function resumo() {
+  var P = PRODUTOS[chave], e = estado.escolha;
+  $('resumo').innerHTML = '<h3>Resumo do pedido</h3><div class="prod"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + P.icone + '</svg></i><div><b>' + esc(P.nome) + '</b><small>' + esc(P.desc) + '</small></div></div>' +
+    P.linhas(e).map(function (l) { return '<div class="item"><span>' + esc(l[0]) + '</span><span>' + esc(l[1]) + '</span></div>'; }).join('') +
+    '<div class="tot"><span>Total</span><b>' + brl(P.total(e)) + '</b></div>' +
+    '<ul class="garantias"><li>' + V + 'Sua conta é criada junto com o pagamento</li><li>' + V + 'Pix ou cartão de crédito</li><li>' + V + 'Nota fiscal enviada por e-mail</li></ul>';
+}
+function telaEscolha() {
+  var P = PRODUTOS[chave], e = estado.escolha;
+  var html = '<h1>Monte o seu pedido</h1><p class="sub">Escolha o que precisa. A conta você cria só na hora de pagar.</p>';
+  P.escolhas.forEach(function (c) {
+    html += '<h2>' + esc(c.titulo) + '</h2>';
+    if (c.tipo === 'select') html += '<select data-c="' + c.id + '">' + c.ops.map(function (o) { return '<option' + (o === e[c.id] ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select>';
+    if (c.tipo === 'radio') html += '<div class="ops' + (c.duas ? ' dois' : '') + '">' + c.ops.map(function (o) { return '<button type="button" class="op' + (o.id === e[c.id] ? ' sel' : '') + '" data-c="' + c.id + '" data-v="' + o.id + '">' + (o.selo ? '<span class="selo">' + esc(o.selo) + '</span>' : '') + '<span class="r"></span><span><b>' + esc(o.nome) + '</b><small>' + esc(o.det) + '</small></span><span class="p">' + esc(o.mostra) + (o.sufixo ? '<small>' + o.sufixo + '</small>' : '') + '</span></button>'; }).join('') + '</div>';
+    if (c.tipo === 'volume') { var outro = c.faixas.indexOf(e[c.id]) < 0;
+      html += '<div class="ops dois">' + c.faixas.map(function (f) { return '<button type="button" class="op' + (f === e[c.id] ? ' sel' : '') + '" data-vol="' + c.id + '" data-n="' + f + '"><span class="r"></span><span><b>' + f.toLocaleString('pt-BR') + ' ' + c.unidade + '</b><small>' + brl(c.preco) + ' cada</small></span><span class="p">' + brl(f * c.preco) + '</span></button>'; }).join('') + '</div>' +
+        '<label for="vol-' + c.id + '">Ou digite a quantidade</label><input id="vol-' + c.id + '" data-volin="' + c.id + '" type="number" inputmode="numeric" min="' + c.min + '" step="1" value="' + (outro ? e[c.id] : '') + '" placeholder="Ex.: ' + (c.faixas[1] * 3).toLocaleString('pt-BR') + '"><p class="dica">Mínimo de ' + c.min.toLocaleString('pt-BR') + ' ' + c.unidade + ' (compra mínima de R$ 100). ' + brl(c.preco) + ' por ' + c.um + '.</p>'; }
+    if (c.tipo === 'qtd') html += '<div class="linha2"><select data-c="' + c.id + '">' + Array.from({ length: c.max }, function (_, i) { return '<option' + (i + 1 === e[c.id] ? ' selected' : '') + '>' + (i + 1) + '</option>'; }).join('') + '</select><p class="dica" style="align-self:center">Mais de 20 números? <button type="button" class="link" id="consultor">Fale com um consultor</button></p></div>';
+  });
+  html += '<button class="btn" id="seguir" type="button">Continuar</button>';
+  $('tela').innerHTML = html;
+  $('tela').querySelectorAll('.op').forEach(function (b) { b.onclick = function () { estado.escolha[b.dataset.c] = b.dataset.v; render(); }; });
+  $('tela').querySelectorAll('[data-vol]').forEach(function (b) { b.onclick = function () { estado.escolha[b.dataset.vol] = +b.dataset.n; render(); }; });
+  $('tela').querySelectorAll('[data-volin]').forEach(function (i) { i.oninput = function () { var c = PRODUTOS[chave].escolhas.find(function (x) { return x.id === i.dataset.volin; }); var n = Math.floor(+i.value || 0); if (n >= c.min) { estado.escolha[c.id] = n; $('tela').querySelectorAll('[data-vol]').forEach(function (b) { b.classList.toggle('sel', +b.dataset.n === n); }); resumo(); } }; });
+  $('tela').querySelectorAll('select').forEach(function (s) { s.onchange = function () { estado.escolha[s.dataset.c] = s.dataset.c === 'qtd' ? +s.value : s.value; resumo(); }; });
+  var c = $('consultor'); if (c) c.onclick = function () { alert('No sistema real: abre conversa com o comercial e o lead entra no CRM como alto volume.'); };
+  $('seguir').onclick = function () { ev('InitiateCheckout', { content_name: chave, value: PRODUTOS[chave].total(estado.escolha), currency: 'BRL' }); estado.passo = 1; render(); };
+}
+function telaDados() {
+  var d = estado.dados;
+  $('tela').innerHTML = '<h1>Crie a sua conta</h1><p class="sub">Só o essencial agora. O resto você completa no primeiro acesso.</p>' +
+    '<label for="nome">Nome completo</label><input id="nome" autocomplete="name" value="' + esc(d.nome || '') + '">' +
+    '<div class="linha2"><div><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" value="' + esc(d.email || '') + '"></div>' +
+    '<div><label for="tel">WhatsApp</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" value="' + esc(d.tel || '') + '"></div></div>' +
+    '<div class="linha2"><div><label for="doc">CPF ou CNPJ</label><input id="doc" inputmode="numeric" value="' + esc(d.doc || '') + '"><p class="dica">Para a nota fiscal.</p></div>' +
+    '<div><label for="senha">Crie uma senha</label><input id="senha" type="password" autocomplete="new-password"><p class="dica">Mínimo de 8 caracteres.</p></div></div>' +
+    '<p class="dica" style="margin-top:14px">Já tem conta na LigueLead? <button type="button" class="link" id="entrar">Entrar</button></p>' +
+    '<button class="btn" id="seguir" type="button">Ir para o pagamento</button><button class="btn sec" id="voltar" type="button">Voltar</button><div class="erro" id="erro" role="alert"></div>';
+  var tel = $('tel'); tel.oninput = function () { var x = tel.value.replace(/\D/g, '').slice(0, 11), o = ''; if (x.length) o = '(' + x.slice(0, 2); if (x.length >= 3) o += ') ' + x.slice(2, x.length > 10 ? 7 : 6); if (x.length >= 7) o += '-' + x.slice(x.length > 10 ? 7 : 6); tel.value = o; };
+  $('entrar').onclick = function () { alert('No sistema real: login rápido nesta mesma tela, sem sair do checkout.'); };
+  $('voltar').onclick = function () { estado.passo = 0; render(); };
+  $('seguir').onclick = function () {
+    var n = $('nome').value.trim(), m = $('email').value.trim(), t = tel.value.replace(/\D/g, ''), doc = $('doc').value.replace(/\D/g, ''), s = $('senha').value;
+    var er = n.split(' ').length < 2 ? 'Digite nome e sobrenome.' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m) ? 'Digite um e-mail válido.' : t.length < 10 ? 'Digite o WhatsApp com DDD.' : (doc.length !== 11 && doc.length !== 14) ? 'Digite um CPF ou CNPJ válido.' : s.length < 8 ? 'A senha precisa de 8 caracteres.' : '';
+    if (er) { $('erro').textContent = er; return; }
+    estado.dados = { nome: n, email: m, tel: tel.value, doc: $('doc').value };
+    ev('Lead', { content_name: 'checkout-' + chave });
+    estado.passo = 2; render();
+  };
+}
+function telaPagamento() {
+  var P = PRODUTOS[chave], tot = P.total(estado.escolha);
+  var pix = '<div class="pix"><div class="qr" aria-label="QR Code do Pix (ilustrativo)"><svg width="150" height="150" viewBox="0 0 29 29" shape-rendering="crispEdges">' + qr() + '</svg></div><div><b>Pague com Pix: ' + brl(tot) + '</b><p class="dica">Abra o app do banco, escolha Pix e leia o QR Code. Ou copie o código.</p><div class="copia"><input readonly value="00020126580014br.gov.bcb.pix0136ligue-lead-prototipo..."><button type="button" id="copiar">Copiar</button></div><div class="espera"><i></i>Aguardando o pagamento. A tela muda sozinha.</div></div></div>';
+  var cartao = '<label for="cn">Número do cartão</label><input id="cn" inputmode="numeric" placeholder="0000 0000 0000 0000"><div class="linha2"><div><label for="cv">Validade</label><input id="cv" placeholder="MM/AA"></div><div><label for="cc">CVV</label><input id="cc" inputmode="numeric" placeholder="123"></div></div><label for="cp">Parcelas</label><select id="cp"><option>1x de ' + brl(tot) + '</option><option>2x de ' + brl(tot / 2) + '</option><option>3x de ' + brl(tot / 3) + '</option></select>';
+  $('tela').innerHTML = '<h1>Pagamento</h1><p class="sub">Conta de ' + esc(estado.dados.email) + '</p><div class="abas"><button type="button" class="op' + (estado.pag === 'pix' ? ' sel' : '') + '" data-pg="pix"><span class="r"></span><span><b>Pix</b><small>Aprovação na hora</small></span></button><button type="button" class="op' + (estado.pag === 'cartao' ? ' sel' : '') + '" data-pg="cartao"><span class="r"></span><span><b>Cartão de crédito</b><small>Em até 3x</small></span></button></div>' +
+    (estado.pag === 'pix' ? pix : cartao) +
+    '<button class="btn" id="pagar" type="button">' + (estado.pag === 'pix' ? 'Simular Pix pago' : 'Pagar ' + brl(tot)) + '</button><button class="btn sec" id="voltar" type="button">Voltar</button>';
+  $('tela').querySelectorAll('[data-pg]').forEach(function (b) { b.onclick = function () { estado.pag = b.dataset.pg; ev('AddPaymentInfo', { content_name: chave, payment: estado.pag }); render(); }; });
+  var cp = $('copiar'); if (cp) cp.onclick = function () { cp.textContent = 'Copiado'; };
+  $('voltar').onclick = function () { estado.passo = 1; render(); };
+  $('pagar').onclick = function () { ev('Purchase', { content_name: chave, value: tot, currency: 'BRL' }); estado.passo = 3; render(); };
+}
+function telaPronto() {
+  var P = PRODUTOS[chave], pn = estado.dados.nome.split(' ')[0];
+  $('tela').innerHTML = '<div class="ok"><div class="sel2"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>Pagamento aprovado, ' + esc(pn) + '.</h1><p class="sub">A sua conta na LigueLead já está criada e o ' + esc(P.nome) + ' está liberado.</p></div>' +
+    '<div class="prox">' + P.proximos.map(function (p, i) { return '<div><em>' + (i + 1) + '</em><span><b>' + esc(p[0]) + '</b>' + esc(p[1]) + '</span></div>'; }).join('') + '</div>' +
+    '<button class="btn" type="button" id="ir">Ir para a plataforma</button><p class="dica" style="text-align:center;margin-top:10px">Enviamos o acesso para ' + esc(estado.dados.email) + '.</p>';
+  $('ir').onclick = function () { alert('No sistema real: entra logado na área do cliente, já na tela do produto comprado.'); };
+}
+function qr() { var s = '', x = 7, y; for (y = 0; y < 29; y++) for (var c = 0; c < 29; c++) { x = (x * 1103515245 + 12345) & 0x7fffffff; var fin = (c < 7 && y < 7) || (c > 21 && y < 7) || (c < 7 && y > 21); var on = fin ? (c % 6 === 0 || y % 6 === 0 || (c > 21 ? (c - 22) % 6 === 0 : false) || ((c % 22 >= 2 && c % 22 <= 4) && (y % 22 >= 2 && y % 22 <= 4))) : (x >> 16) % 2 === 0; if (fin) { var cx = c > 21 ? c - 22 : c, cy = y > 21 ? y - 22 : y; on = cx === 0 || cx === 6 || cy === 0 || cy === 6 || (cx >= 2 && cx <= 4 && cy >= 2 && cy <= 4); } if (on) s += '<rect x="' + c + '" y="' + y + '" width="1" height="1"/>'; } return '<g fill="#1F2430">' + s + '</g>'; }
+function render() { troca(); passos(); resumo(); [telaEscolha, telaDados, telaPagamento, telaPronto][estado.passo](); window.scrollTo(0, 0); }
+padroes(); render();
+</script>
+</body>
+</html>
