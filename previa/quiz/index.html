@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Diagnóstico rápido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7FB;--card:#FFFFFF;--txt:#151827;--muted:#666B7E;--line:#E3E5EE;--ac:#3B5BFD;--ac-soft:#EEF1FF;--ok:#12A26B;--warn:#E0702B}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+.topo{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.voltar{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none}
+.voltar[hidden]{visibility:hidden;display:grid}
+.barra{flex:1;height:8px;border-radius:99px;background:#E4E6F0;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--ac);border-radius:99px;transition:width .35s ease}
+.passo-n{font-size:13px;font-weight:600;color:var(--muted);min-width:42px;text-align:right}
+h1{font-size:clamp(24px,6vw,30px);line-height:1.18;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+.apoio{color:var(--muted);margin:0 0 22px}
+.ops{display:grid;gap:10px}
+.op{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:15px 16px;font:inherit;font-weight:600;color:var(--txt);cursor:pointer;transition:border-color .15s,transform .15s}
+.op:hover{border-color:#B9C3FF}
+.op:active{transform:scale(.99)}
+.op.sel{border-color:var(--ac);background:var(--ac-soft)}
+.op .em{width:42px;height:42px;border-radius:12px;background:#F1F2F7;display:grid;place-items:center;font-size:22px;flex:none}
+.op small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.op:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.campo{margin-bottom:14px}
+.campo label{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
+.campo input{width:100%;font:inherit;font-size:16px;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--txt)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;background:var(--ac);color:#fff;font:inherit;font-weight:700;font-size:17px;padding:17px;cursor:pointer;text-decoration:none}
+.btn.sec{background:var(--card);color:var(--txt);border:2px solid var(--line);margin-top:10px}
+.aviso{color:#C02B2B;font-weight:600;font-size:14.5px;min-height:20px;margin-top:10px}
+.priv{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+/* resultado */
+.res-topo{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.anel{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center}
+.anel b{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:28px;font-weight:800}
+.res-topo small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.res-topo strong{display:block;font-size:21px;line-height:1.2;margin-top:2px}
+.achados{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 20px;margin-bottom:16px}
+.achado{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.achado:first-child{border-top:0}
+.achado i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;color:#fff}
+.achado b{display:block}
+.achado span{color:var(--muted);font-size:15px}
+.reco{background:var(--ac-soft);border:1px solid #CBD4FF;border-radius:20px;padding:18px 20px;margin-bottom:16px}
+.reco small{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ac)}
+.reco b{display:block;font-size:19px;margin:2px 0 4px}
+.reco p{margin:0;color:#3B3F55;font-size:15.5px}
+.tela{animation:entra .28s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tela{animation:none}.barra i{transition:none}}
+</style>
+</head>
+<body><div style="background:#FFF7E0;color:#7A5A00;font:600 12.5px Inter,system-ui,sans-serif;text-align:center;padding:6px 12px;border-bottom:1px solid #F1E0A8">Prévia para revisão interna. Não é a página publicada.</div>
+<div class="wrap">
+  <div class="topo">
+    <button class="voltar" id="voltar" type="button" aria-label="Voltar" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="barra" aria-hidden="true"><i id="prog"></i></div>
+    <span class="passo-n" id="passoN"></span>
+  </div>
+  <main id="tela" class="tela" aria-live="polite"></main>
+</div>
+
+<script>
+/* ===== CONFIGURAÇÃO (pendente de confirmação) =====
+   CHECKOUT: link de pagamento ou cadastro de cada produto. Vazio = mostra aviso.
+   CRM_ENDPOINT: para onde o resultado do quiz vai (o comercial recebe as respostas). Vazio = não envia.
+   CORTE: nota mínima (0 a 100) para o lead ser marcado como qualificado e ir ao comercial se não comprar. */
+/* LINKS PROVISÓRIOS (27/11): achados no painel e na LP antiga da ALÔ. Quem não está logado cai no login/cadastro da área do cliente. Confirmar com o Gabriel o link de compra direta e se o cupom LL20 ainda vale. */
+var CHECKOUT = { 'numero-virtual': '../checkout/checkout-numero-virtual.html', 'ligacao-ia': '../checkout/checkout-alo.html', 'rcs': '../checkout/checkout-rcs.html' };
+/* CRM_ENDPOINT: criar no CRM o formulário "fase1-dezembro" (ver dezembro-entregas/decisoes/INTEGRACAO-CRM-FASE1.md) e colar aqui: https://crm.thamerromero.com/api/v1/public/forms/fase1-dezembro/submit */
+var CRM_ENDPOINT = '';
+var CORTE = 60;
+
+var QUIZZES = {
+  'numero-virtual': {
+    titulo: 'Descubra o número ideal para o seu WhatsApp',
+    intro: 'Responda 5 perguntas rápidas e veja qual número faz sentido para você.',
+    perguntas: [
+      { id: 'uso', q: 'Para que você precisa de um número novo?', ops: [
+        ['💼', 'Segundo WhatsApp para vender', 'Separar trabalho do pessoal', 3, 'Você quer separar o número da empresa do seu número pessoal.'],
+        ['🎧', 'Atendimento da empresa', 'Um número para o time atender', 3, 'Você precisa de um número para o atendimento da empresa.'],
+        ['📲', 'Cadastro em aplicativos', 'Receber código sem expor meu número', 2, 'Você quer receber códigos sem expor o seu número pessoal.'],
+        ['🔁', 'Perdi o número que eu usava', 'Preciso voltar a atender', 3, 'Você ficou sem o número e precisa voltar a atender rápido.'] ] },
+      { id: 'perdeu', q: 'Você já perdeu um número de WhatsApp?', ops: [
+        ['😣', 'Sim, mais de uma vez', '', 3, 'Já perdeu número mais de uma vez: ter um reserva evita parar de novo.'],
+        ['😕', 'Sim, uma vez', '', 2, 'Já perdeu um número uma vez.'],
+        ['🙂', 'Nunca perdi', '', 1, ''] ] },
+      { id: 'qtd', q: 'Quantos números você precisa?', ops: [
+        ['1️⃣', '1 número', '', 1, ''],
+        ['👥', 'De 2 a 5', '', 2, 'Você precisa de mais de um número.'],
+        ['🏢', 'De 6 a 20', '', 3, 'Volume de 6 a 20 números.'],
+        ['🚀', 'Mais de 20', '', 3, 'Volume acima de 20 números: vale falar com um consultor.'] ] },
+      { id: 'hoje', q: 'Como você resolve isso hoje?', ops: [
+        ['📦', 'Compro chip físico', '', 3, 'Hoje você depende de chip físico.'],
+        ['🙋', 'Uso o meu número pessoal', '', 3, 'Hoje o seu número pessoal está exposto.'],
+        ['🔄', 'Uso outro serviço de número', '', 2, 'Já usa outro serviço de número.'],
+        ['🤷', 'Ainda não resolvi', '', 2, ''] ] },
+      { id: 'quando', q: 'Quando você precisa do número?', ops: [
+        ['⚡', 'Hoje', '', 3, 'Precisa do número hoje.'],
+        ['📅', 'Nesta semana', '', 2, ''],
+        ['🗓️', 'Neste mês', '', 1, ''],
+        ['🔎', 'Só estou pesquisando', '', 0, ''] ] } ],
+    reco: function (r) {
+      if (r.qtd >= 3 && r.qtdLabel === 'Mais de 20') return ['Fale com um consultor', 'Para mais de 20 números, o melhor caminho é montar o projeto com o nosso time.'];
+      return ['Número Virtual, plano anual', 'O código chega no painel, sem chip, com o DDD que você escolher. O plano anual sai mais barato por mês.'];
+    }
+  },
+  'ligacao-ia': {
+    titulo: 'Quanto a sua operação perde por não ligar a tempo?',
+    intro: 'Responda 6 perguntas e receba um diagnóstico do seu atendimento.',
+    perguntas: [
+      { id: 'negocio', q: 'Qual é o seu tipo de negócio?', ops: [
+        ['🎓', 'Infoproduto ou lançamento', '', 3, ''],
+        ['🦷', 'Clínica', '', 3, ''],
+        ['💳', 'Cobrança', '', 3, ''],
+        ['🛍️', 'E-commerce', '', 2, ''],
+        ['🧩', 'Serviços ou agência', '', 2, ''],
+        ['✨', 'Outro', '', 1, ''] ] },
+      { id: 'leads', q: 'Quantos leads entram por mês?', ops: [
+        ['🌱', 'Até 500', '', 1, ''],
+        ['📈', 'De 500 a 2.000', '', 2, 'Volume de 500 a 2.000 leads por mês.'],
+        ['🔥', 'De 2.000 a 10.000', '', 3, 'Volume de 2.000 a 10.000 leads por mês: impossível ligar para todos na mão.'],
+        ['🚀', 'Mais de 10.000', '', 3, 'Mais de 10.000 leads por mês: só um agente de voz dá conta.'] ] },
+      { id: 'tempo', q: 'Quanto tempo o lead espera pelo primeiro contato?', ops: [
+        ['⏱️', 'Poucos minutos', '', 1, ''],
+        ['⌛', 'Algumas horas', '', 2, 'O lead espera horas pelo primeiro contato e esfria nesse tempo.'],
+        ['📆', 'Um dia ou mais', '', 3, 'O lead espera um dia ou mais: a maioria já esqueceu de você.'],
+        ['🙈', 'Às vezes ninguém liga', '', 3, 'Tem lead que nunca recebe ligação: é venda deixada na mesa.'] ] },
+      { id: 'script', q: 'O seu time segue o roteiro do jeito que você gostaria?', ops: [
+        ['✅', 'Sempre', '', 0, ''],
+        ['🤏', 'Às vezes', '', 2, 'O roteiro muda de pessoa para pessoa.'],
+        ['❌', 'Quase nunca', '', 3, 'O time quase nunca segue o roteiro.'],
+        ['🙅', 'Não tenho time de ligação', '', 3, 'Não há time de ligação hoje.'] ] },
+      { id: 'trava', q: 'O que mais trava as vendas hoje?', ops: [
+        ['🥶', 'O lead esfria antes do contato', '', 3, 'O lead esfria antes do contato.'],
+        ['👥', 'Time pequeno para o volume', '', 3, 'O time é pequeno para o volume de leads.'],
+        ['🔕', 'Follow-up esquecido', '', 3, 'O follow-up é esquecido.'],
+        ['🤔', 'Não sei quem está pronto para comprar', '', 3, 'Falta saber quem está pronto para comprar.'] ] },
+      { id: 'quando', q: 'Quando você quer resolver isso?', ops: [
+        ['⚡', 'Agora', '', 3, ''],
+        ['📅', 'Neste mês', '', 2, ''],
+        ['🗓️', 'Nos próximos meses', '', 1, ''],
+        ['🔎', 'Só estou pesquisando', '', 0, ''] ] } ],
+    reco: function () { return ['Agente de voz com IA', 'Um agente que liga na hora em que o lead entra, segue o roteiro sempre, dá uma nota para cada lead e passa para o seu time quem está pronto.']; }
+  },
+  'rcs': {
+    titulo: 'A sua mensagem está sendo vista?',
+    intro: 'Responda 6 perguntas e veja se o RCS faz sentido para a sua comunicação.',
+    perguntas: [
+      { id: 'canal', q: 'Por onde você mais fala com os clientes hoje?', ops: [
+        ['💬', 'WhatsApp', '', 3, 'Hoje a comunicação depende do WhatsApp.'],
+        ['✉️', 'SMS', '', 3, 'Já usa SMS: o RCS chega no mesmo lugar, com imagem e botão.'],
+        ['📧', 'E-mail', '', 2, 'Hoje a comunicação depende do e-mail.'],
+        ['📞', 'Ligação', '', 2, ''] ] },
+      { id: 'volume', q: 'Quantas mensagens você envia por mês?', ops: [
+        ['🌱', 'Até 5.000', '', 1, ''],
+        ['📈', 'De 5.000 a 50.000', '', 2, ''],
+        ['🔥', 'De 50.000 a 500.000', '', 3, 'Volume de 50 mil a 500 mil mensagens por mês.'],
+        ['🚀', 'Mais de 500.000', '', 3, 'Mais de 500 mil mensagens por mês.'] ] },
+      { id: 'tipo', q: 'O que você mais envia?', ops: [
+        ['🎥', 'Lembrete de aula ou evento', '', 3, 'Lembrete com a capa da aula e botão para entrar converte melhor que link solto.'],
+        ['🏷️', 'Ofertas e promoções', '', 3, 'Oferta com imagem do produto e botão de compra.'],
+        ['💳', 'Cobrança', '', 2, 'Cobrança com botão para pagar e marca verificada.'],
+        ['📅', 'Confirmação de agendamento', '', 2, 'Confirmação com botão de confirmar ou remarcar.'] ] },
+      { id: 'bloqueio', q: 'Você já teve número bloqueado ou banido no WhatsApp?', ops: [
+        ['😣', 'Sim, mais de uma vez', '', 3, 'Já teve bloqueio mais de uma vez: depender só do WhatsApp é um risco.'],
+        ['😕', 'Sim, uma vez', '', 2, 'Já teve um bloqueio no WhatsApp.'],
+        ['🙂', 'Nunca', '', 1, ''] ] },
+      { id: 'visual', q: 'As suas mensagens têm imagem e botão hoje?', ops: [
+        ['📝', 'Não, só texto', '', 3, 'Hoje as mensagens são só texto.'],
+        ['🖼️', 'Às vezes', '', 2, ''],
+        ['✅', 'Sim, sempre', '', 1, ''] ] },
+      { id: 'quando', q: 'Quando você quer começar?', ops: [
+        ['⚡', 'Agora', '', 3, ''],
+        ['📅', 'Neste mês', '', 2, ''],
+        ['🗓️', 'Nos próximos meses', '', 1, ''],
+        ['🔎', 'Só estou pesquisando', '', 0, ''] ] } ],
+    reco: function () { return ['RCS LigueLead', 'A sua marca verificada, com imagem, vídeo, texto e botão, no aplicativo de mensagens do cliente. A habilitação é feita na sua conta.']; }
+  }
+};
+
+var params = new URLSearchParams(location.search);
+var chave = QUIZZES[params.get('p')] ? params.get('p') : 'numero-virtual';
+var Q = QUIZZES[chave];
+var estado = { i: -1, resp: {}, pontos: {}, labels: {}, achados: {} };
+var tela = document.getElementById('tela'), prog = document.getElementById('prog'), passoN = document.getElementById('passoN'), voltar = document.getElementById('voltar');
+var total = Q.perguntas.length + 1;
+var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+function render() {
+  tela.classList.remove('tela'); void tela.offsetWidth; tela.classList.add('tela');
+  voltar.hidden = estado.i < 0 || estado.i > Q.perguntas.length;
+  var feitos = Math.max(0, Math.min(estado.i, total));
+  prog.style.width = (feitos / total * 100) + '%';
+  passoN.textContent = estado.i >= 0 && estado.i <= Q.perguntas.length ? (Math.min(estado.i + 1, total) + '/' + total) : '';
+  if (estado.i < 0) return intro();
+  if (estado.i < Q.perguntas.length) return pergunta(Q.perguntas[estado.i]);
+  if (estado.i === Q.perguntas.length) return contato();
+  return resultado();
+}
+function intro() {
+  tela.innerHTML = '<h1>' + esc(Q.titulo) + '</h1><p class="apoio">' + esc(Q.intro) + '</p><button class="btn" id="go" type="button">Começar</button><p class="priv">Leva menos de 1 minuto.</p>';
+  document.getElementById('go').onclick = function () { estado.i = 0; render(); };
+}
+function pergunta(p) {
+  tela.innerHTML = '<h1>' + esc(p.q) + '</h1><div class="ops">' + p.ops.map(function (o, k) {
+    return '<button class="op' + (estado.labels[p.id] === o[1] ? ' sel' : '') + '" type="button" data-k="' + k + '"><span class="em" aria-hidden="true">' + o[0] + '</span><span>' + esc(o[1]) + (o[2] ? '<small>' + esc(o[2]) + '</small>' : '') + '</span></button>';
+  }).join('') + '</div>';
+  tela.querySelectorAll('.op').forEach(function (b) {
+    b.onclick = function () {
+      var o = p.ops[+b.dataset.k];
+      estado.labels[p.id] = o[1]; estado.pontos[p.id] = o[3]; estado.achados[p.id] = o[4];
+      b.classList.add('sel');
+      if (window.fbq) fbq('trackCustom', 'QuizResposta', { quiz: chave, pergunta: p.id });
+      setTimeout(function () { estado.i++; render(); }, 180);
+    };
+  });
+}
+function contato() {
+  tela.innerHTML = '<h1>Seu resultado está pronto.</h1><p class="apoio">Para onde enviamos o seu diagnóstico?</p>' +
+    '<div class="campo"><label for="nome">Nome</label><input id="nome" autocomplete="name"></div>' +
+    '<div class="campo"><label for="whats">WhatsApp</label><input id="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999"></div>' +
+    '<div class="campo"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email"></div>' +
+    '<button class="btn" id="ver" type="button">Ver meu resultado</button><div class="aviso" id="aviso" role="alert"></div><p class="priv">Seus dados ficam só com a gente.</p>';
+  var w = document.getElementById('whats');
+  w.addEventListener('input', function () {
+    var d = w.value.replace(/\D/g, '').slice(0, 11), o = '';
+    if (d.length > 0) o = '(' + d.slice(0, 2);
+    if (d.length >= 3) o += ') ' + d.slice(2, d.length > 10 ? 7 : 6);
+    if (d.length >= 7) o += '-' + d.slice(d.length > 10 ? 7 : 6);
+    w.value = o;
+  });
+  document.getElementById('ver').onclick = function () {
+    var av = document.getElementById('aviso'), nome = document.getElementById('nome').value.trim(), tel = w.value.replace(/\D/g, ''), email = document.getElementById('email').value.trim();
+    if (nome.length < 2) { av.textContent = 'Digite o seu nome.'; return; }
+    if (tel.length < 10) { av.textContent = 'Digite o WhatsApp com DDD.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { av.textContent = 'Digite um e-mail válido.'; return; }
+    estado.contato = { nome: nome, whatsapp: tel, email: email };
+    enviar(); estado.i++; render();
+  };
+}
+function nota() {
+  var max = 0, soma = 0;
+  Q.perguntas.forEach(function (p) { max += Math.max.apply(null, p.ops.map(function (o) { return o[3]; })); soma += estado.pontos[p.id] || 0; });
+  return Math.round(soma / max * 100);
+}
+function enviar() {
+  var n = nota(), utm = {};
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (params.get(k)) utm[k] = params.get(k); });
+  var lead = { produto: chave, origem: 'quiz', nota: n, qualificado: n >= CORTE, respostas: estado.labels, contato: estado.contato, landing_url: location.origin + location.pathname + '?p=' + chave, utm: utm };
+  estado.lead = lead;
+  if (window.fbq) fbq('track', 'Lead', { content_name: 'quiz-' + chave, content_category: n >= CORTE ? 'qualificado' : 'nao-qualificado' });
+  if (CRM_ENDPOINT) fetch(CRM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(crmPayload(lead)), keepalive: true }).catch(function () {});
+}
+function resultado() {
+  var n = nota(), quente = n >= CORTE;
+  var cor = quente ? 'var(--ok)' : 'var(--warn)';
+  var achados = Q.perguntas.map(function (p) { return estado.achados[p.id]; }).filter(Boolean).slice(0, 4);
+  var r = Q.reco({ qtd: estado.pontos.qtd, qtdLabel: estado.labels.qtd });
+  var primeiro = (estado.contato.nome.split(' ')[0] || '').replace(/^./, function (c) { return c.toUpperCase(); });
+  tela.innerHTML =
+    '<h1>' + esc(primeiro) + ', aqui está o seu diagnóstico.</h1>' +
+    '<div class="res-topo"><div class="anel" style="background:conic-gradient(' + cor + ' 0 ' + n + '%,#E6E8F0 ' + n + '% 100%)"><b>' + n + '</b></div><div><small>Nível de urgência</small><strong>' + (quente ? 'Vale resolver agora' : 'Dá para começar com calma') + '</strong></div></div>' +
+    (achados.length ? '<div class="achados">' + achados.map(function (a, k) { return '<div class="achado"><i style="background:' + cor + '">' + (k + 1) + '</i><div><b>' + esc(a) + '</b></div></div>'; }).join('') + '</div>' : '') +
+    '<div class="reco"><small>Recomendação</small><b>' + esc(r[0]) + '</b><p>' + esc(r[1]) + '</p></div>' +
+    '<button class="btn" id="checkout" type="button">Quero começar agora</button><div class="aviso" id="aviso2" role="alert"></div>';
+  document.getElementById('checkout').onclick = function () {
+    if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: chave });
+    if (CHECKOUT[chave]) location.href = CHECKOUT[chave];
+    else document.getElementById('aviso2').textContent = 'V1 de revisão: falta configurar o link do checkout.';
+  };
+}
+voltar.onclick = function () { if (estado.i > 0) { estado.i--; render(); } };
+render();
+
+/* Formato do CRM (o mesmo da LP da Black): data com as respostas, utmParams com UTMs, cookies do Meta e página. */
+function crmPayload(lead){
+  var q=new URLSearchParams(location.search), ck=function(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):'';};
+  var data={}; Object.keys(lead).forEach(function(k){ if(k==='utm'||k==='contato'||k==='respostas') return; data[k]=typeof lead[k]==='object'?JSON.stringify(lead[k]):String(lead[k]); });
+  if(lead.contato){ data.nome=lead.contato.nome; data.email=lead.contato.email; data.whatsapp=lead.contato.whatsapp; }
+  if(lead.respostas){ Object.keys(lead.respostas).forEach(function(k){ data['resp_'+k]=lead.respostas[k]; }); }
+  return { data:data, utmParams:{ utm_source:q.get('utm_source')||'', utm_medium:q.get('utm_medium')||'', utm_campaign:q.get('utm_campaign')||'', utm_content:q.get('utm_content')||'', utm_term:q.get('utm_term')||'', fbclid:q.get('fbclid')||'', gclid:q.get('gclid')||'', _fbc:ck('_fbc'), _fbp:ck('_fbp'), landing_url:location.href, referrer:document.referrer }, consentGiven:true };
+}
+</script>
+</body>
+</html>
