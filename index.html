@@ -202,7 +202,7 @@ const ORDEM = ['feito', 'fazendo', 'aguardando', 'travado', 'a-fazer'];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-let senhaAtual = null, ultimo = '', dadosAtuais = null, faseSel = 1, quemFiltro = null;
+let senhaAtual = null, ultimo = '', dadosAtuais = null, faseSel = (function () { const m = location.hash.match(/fase-([0-9]+)/); return m ? +m[1] : 1; })(), quemFiltro = null;
 
 async function abrir(senha) {
   const r = await fetch('dados.enc.json?t=' + Date.now(), {cache: 'no-store'});
@@ -291,7 +291,7 @@ function desenhar(d) {
 }
 
 document.addEventListener('click', e => { const b = e.target.closest('#ckTabs button[data-src]'); if (!b) return; document.querySelectorAll('#ckTabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('ckFrame').src = b.dataset.src; $('ckNova').href = b.dataset.src; });
-$('abasFase').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return; faseSel = +b.dataset.f; quemFiltro = null; desenhar(dadosAtuais); });
+$('abasFase').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return; faseSel = +b.dataset.f; quemFiltro = null; history.replaceState(null, '', faseSel ? '#fase-' + faseSel : '#todas'); desenhar(dadosAtuais); });
 $('quem').addEventListener('click', e => {
   const b = e.target.closest('button[data-p]'); if (!b) return;
   quemFiltro = quemFiltro === b.dataset.p ? null : b.dataset.p;
@@ -319,6 +319,7 @@ async function entrar(senha) {
 $('form').addEventListener('submit', e => { e.preventDefault(); if ($('senha').value) entrar($('senha').value); });
 $('sair').addEventListener('click', () => { try { sessionStorage.removeItem('painel'); } catch {} location.reload(); });
 setInterval(() => { if (senhaAtual && !document.hidden) carregar(senhaAtual, true).catch(() => {}); }, 60000);
+window.addEventListener('hashchange', () => { const m = location.hash.match(/fase-([0-9]+)/); faseSel = m ? +m[1] : (location.hash === '#todas' ? 0 : 1); if (dadosAtuais) desenhar(dadosAtuais); });
 document.addEventListener('visibilitychange', () => { if (senhaAtual && !document.hidden) carregar(senhaAtual, true).catch(() => {}); });
 try { const s = sessionStorage.getItem('painel'); if (s) entrar(s); } catch {}
 </script>
