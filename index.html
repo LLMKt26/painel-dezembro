@@ -92,6 +92,27 @@ button{font:inherit;cursor:pointer}
 .linhaT .s{grid-row:1/3;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;align-self:start;margin-top:1px}
 .linhaT .d{font-size:13px;color:var(--muted)}
 
+/* funil da fase 1 */
+.funis{display:grid;gap:14px;margin-bottom:22px}
+.funil{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:16px 18px}
+.funil > h3{font-size:17px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.funil > h3 small{font-family:'Inter';font-weight:500;font-size:12.5px;color:var(--muted)}
+.trilhos{display:grid;grid-template-columns:auto 1fr auto;gap:10px 12px;align-items:center}
+.trilho{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.rot{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.no{flex:1 1 150px;min-width:140px;background:var(--bg2);border:1px solid var(--linha);border-top:3px solid var(--c);border-radius:12px;padding:10px 12px}
+.no b{display:block;font-size:14px}
+.no .est{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 8px;margin:5px 0 6px;color:#04110F;background:var(--c)}
+.no p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.4}
+.no p.f{color:#FFE0A3;margin-top:4px}
+.seta{align-self:center;color:var(--cinza);font-weight:700}
+.saida{grid-row:1/3;grid-column:3;align-self:stretch;display:flex;align-items:center;gap:8px}
+.saida .no{min-width:170px;max-width:240px}
+.legf{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--muted);margin:-6px 0 14px}
+.legf span{display:inline-flex;align-items:center;gap:6px}
+.legf i{width:10px;height:10px;border-radius:3px}
+@media (max-width:980px){.trilhos{grid-template-columns:1fr}.saida{grid-row:auto;grid-column:auto}.rot{margin-top:4px}.seta{display:none}}
+
 /* decisões e registro */
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
 .duas h3{font-size:15px;margin-bottom:10px}
@@ -139,14 +160,11 @@ button{font:inherit;cursor:pointer}
     </div>
   </div>
 
-  <div class="abas" role="group" aria-label="Visão">
-    <button type="button" data-v="quadro" aria-pressed="true">Quadro por situação</button>
-    <button type="button" data-v="fase" aria-pressed="false">Por fase</button>
-    <button type="button" class="limpar" id="limpar" hidden>Ver todos</button>
-  </div>
+  <div class="abas" role="group" aria-label="Fase" id="abasFase"></div>
+  <div class="abas" style="margin-top:-6px"><button type="button" class="limpar" id="limpar" hidden>Ver todas as pessoas</button></div>
 
+  <div id="vFunil"></div>
   <div id="vQuadro" class="quadro"></div>
-  <div id="vFase" hidden></div>
 
   <div class="duas">
     <div class="cartao"><h3>Decisões em aberto</h3><ul class="lista" id="decisoes"></ul></div>
@@ -168,7 +186,7 @@ const ORDEM = ['feito', 'fazendo', 'aguardando', 'travado', 'a-fazer'];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-let senhaAtual = null, ultimo = '', dadosAtuais = null, visao = 'quadro', quemFiltro = null;
+let senhaAtual = null, ultimo = '', dadosAtuais = null, faseSel = 1, quemFiltro = null;
 
 async function abrir(senha) {
   const r = await fetch('dados.enc.json?t=' + Date.now(), {cache: 'no-store'});
@@ -201,12 +219,29 @@ function card(d, t) {
   return `<div class="tc" style="--c:${st.cor}"><div class="t">${esc(t.titulo)}</div><div class="meta"><span class="chip">${esc(faseNome(d, t.fase))}</span>${quem}</div>${corpo}</div>`;
 }
 
+const EST = no => no.noar && no.feito === true ? ['No ar', 'var(--teal)'] : no.noar ? ['No ar, provisório', 'var(--azul)'] : no.feito === true ? ['Pronto, fora do ar', 'var(--ambar)'] : no.feito ? ['Em parte', 'var(--ambar)'] : ['Falta fazer', 'var(--verm)'];
+function noHtml(no) { const [rot, cor] = EST(no); return '<div class="no" style="--c:' + cor + '"><b>' + esc(no.nome) + '</b><span class="est">' + rot + '</span>' + (no.tem ? '<p>' + esc(no.tem) + '</p>' : '') + (no.falta ? '<p class="f">Falta: ' + esc(no.falta) + '</p>' : '') + '</div>'; }
+function funis(d) {
+  if (!d.funis || faseSel !== 1) return '';
+  const seta = '<span class="seta" aria-hidden="true">›</span>';
+  const leg = [['No ar', 'var(--teal)'], ['No ar, provisório', 'var(--azul)'], ['Pronto, fora do ar', 'var(--ambar)'], ['Falta fazer', 'var(--verm)']].map(([t, c]) => '<span><i style="background:' + c + '"></i>' + t + '</span>').join('');
+  return '<div class="legf">' + leg + '</div><div class="funis">' + d.funis.map(f => { const e = f.etapas;
+    return '<section class="funil"><h3>' + esc(f.produto) + '<small>Não comprou e está aquecido: vai para o comercial</small></h3><div class="trilhos">' +
+      '<span class="rot">Com LP</span><div class="trilho">' + [e.anuncio, e.lp, e.form, e.checkout].map(noHtml).join(seta) + '</div>' +
+      '<div class="saida">' + seta + noHtml(e.comercial) + '</div>' +
+      '<span class="rot">Com quiz</span><div class="trilho">' + [e.anuncio, e.quiz, e.checkout].map(noHtml).join(seta) + '</div>' +
+      '</div></section>'; }).join('') + '</div>';
+}
+
 function desenhar(d) {
-  const T = d.tarefas, n = T.length, cont = s => T.filter(t => t.status === s).length;
+  const TODAS = d.tarefas, T = faseSel === 0 ? TODAS : TODAS.filter(t => t.fase === faseSel), n = T.length || 1, cont = s => T.filter(t => t.status === s).length;
+  $('abasFase').innerHTML = d.fases.map(f => { const l = TODAS.filter(t => t.fase === f.id); return '<button type="button" data-f="' + f.id + '" aria-pressed="' + (f.id === faseSel) + '">' + esc(f.nome) + ' · ' + l.filter(t => t.status === 'feito').length + '/' + l.length + '</button>'; }).join('') + '<button type="button" data-f="0" aria-pressed="' + (faseSel === 0) + '">Todas · ' + TODAS.filter(t => t.status === 'feito').length + '/' + TODAS.length + '</button>';
+  $('vFunil').innerHTML = funis(d);
   $('titulo').textContent = d.titulo; $('subtitulo').textContent = d.subtitulo;
   $('atualizado').textContent = 'Atualizado em ' + quando(d.atualizadoEm);
   $('pct').textContent = Math.round(cont('feito') / n * 100) + '%';
-  $('pctTxt').textContent = cont('feito') + ' de ' + n + ' tarefas concluídas';
+  const nomeF = faseSel === 0 ? 'no total' : 'na ' + (d.fases.find(f => f.id === faseSel) || {}).nome;
+  $('pctTxt').textContent = cont('feito') + ' de ' + T.length + ' tarefas concluídas ' + nomeF;
   $('barraGeral').innerHTML = barra(T);
   $('legenda').innerHTML = ORDEM.filter(s => cont(s)).map(s => `<span><i style="background:${ST[s].cor}"></i>${ST[s].rot}: <b style="color:var(--txt)">${cont(s)}</b></span>`).join('');
 
@@ -232,26 +267,14 @@ function desenhar(d) {
   $('vQuadro').style.setProperty('--cols', Math.min(mostrar.length, 5));
   $('vQuadro').innerHTML = mostrar.map(c => `<section class="col"><header><h2><i style="background:${c.cor}"></i><span>${c.titulo}<small>${c.sub}</small></span></h2><b>${c.itens.length}</b></header><div class="cards">${c.itens.length ? c.itens.map(t => card(d, t)).join('') : '<p class="vazio">Nada aqui.</p>'}</div></section>`).join('');
 
-  $('vFase').innerHTML = d.fases.map(f => {
-    const l = T.filter(t => t.fase === f.id);
-    return `<section class="fase"><header><h3>${esc(f.nome)}</h3><div class="res">${esc(f.resumo)}</div><div class="cont">${l.filter(t => t.status === 'feito').length}/${l.length}<small>concluídas</small></div><div class="barra">${barra(l)}</div></header>` +
-      l.map(t => { const st = ST[t.status] || ST['a-fazer']; return `<div class="linhaT"><span class="s" style="background:${st.cor};color:#04110F">${st.rot}</span><span>${esc(t.titulo)}</span><span class="d">${t.status === 'aguardando' ? 'Com ' + esc(t.aguarda) + (t.falta ? ': ' + esc(t.falta) : '') : esc(t.nota)}</span></div>`; }).join('') + '</section>';
-  }).join('');
-
   $('decisoes').innerHTML = d.decisoes.map(x => `<li>${x.resolvida ? '✓ ' : ''}${esc(x.texto)}${x.resolvida ? `<time>Fechada: ${esc(x.resposta)}</time>` : ''}</li>`).join('');
   $('registro').innerHTML = d.registro.slice(0, 8).map(r => `<li><time>${quando(r.quando)}</time>${esc(r.texto)}</li>`).join('');
 }
 
-document.querySelector('.abas').addEventListener('click', e => {
-  const b = e.target.closest('button[data-v]'); if (!b) return;
-  visao = b.dataset.v;
-  document.querySelectorAll('.abas button[data-v]').forEach(x => x.setAttribute('aria-pressed', x === b));
-  $('vQuadro').hidden = visao !== 'quadro'; $('vFase').hidden = visao !== 'fase';
-});
+$('abasFase').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return; faseSel = +b.dataset.f; quemFiltro = null; desenhar(dadosAtuais); });
 $('quem').addEventListener('click', e => {
   const b = e.target.closest('button[data-p]'); if (!b) return;
   quemFiltro = quemFiltro === b.dataset.p ? null : b.dataset.p;
-  if (visao !== 'quadro') document.querySelector('.abas button[data-v=quadro]').click();
   desenhar(dadosAtuais);
 });
 $('limpar').addEventListener('click', () => { quemFiltro = null; desenhar(dadosAtuais); });
