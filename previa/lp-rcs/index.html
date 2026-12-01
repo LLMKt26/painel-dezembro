@@ -420,10 +420,13 @@
   .flut.lida .linha b{display:block;font-size:15px;color:var(--navy)}
   .flut.lida .linha span{font-size:12.5px;color:var(--muted)}
   /* carrossel no bloco escuro */
-  .carr{display:flex;gap:4cqw;padding:2cqw 0 4cqw;transform:rotate(-3deg);width:120%;margin-left:-6%}
+  .carr-janela{width:124%;margin-left:-12%;overflow:hidden;transform:rotate(-3deg);padding:2cqw 0 9cqw;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .carr{display:flex;gap:4cqw;width:max-content;animation:vitrine 36s linear infinite}
+  @keyframes vitrine{to{transform:translateX(calc(-50% - 2cqw))}}
+  @media (prefers-reduced-motion:reduce){.carr{animation:none}}
   .carr .card-rcs{flex:0 0 46cqw;box-shadow:0 4cqw 8cqw -2cqw rgba(0,0,0,.6)}
-  .carr .card-rcs:nth-child(2){transform:translateY(5cqw)}
-  .carr .card-rcs .midia{aspect-ratio:4/3}
+  .carr .card-rcs:nth-child(even){transform:translateY(5cqw)}
+  .carr .card-rcs .midia-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
   .carr .card-rcs .midia strong{font-size:5.2cqw}
   .carr .card-rcs .tx b{font-size:4.6cqw}.carr .card-rcs .tx span{font-size:3.8cqw}
   .carr .card-rcs .bt span{height:11cqw;font-size:3.9cqw}
@@ -532,12 +535,21 @@
         <a class="btn" href="#comecar" data-cta="carrossel">Quero enviar RCS<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <p class="eco-nota"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>Bom para vitrine de produtos, planos e turmas.</p>
       </div>
-      <div class="eco-viz carrv" style="max-width:380px;padding:0" role="img" aria-label="Exemplo de carrossel RCS com três cards: plano mensal, plano anual e mentoria">
-        <div class="carr">
-          <div class="card-rcs"><div class="midia" style="background:radial-gradient(120% 120% at 80% 10%,#7C5CF0 0%,#5828CE 55%,#2A1170 100%)"><small>Plano</small><strong>Mensal</strong></div><div class="tx"><b>Comece hoje</b><span>Acesso completo, cancela quando quiser.</span></div><div class="bt"><span>Assinar</span></div></div>
-          <div class="card-rcs"><div class="midia" style="background:radial-gradient(120% 120% at 80% 10%,#2FE0C2 0%,#0C9C80 45%,#07443B 100%)"><small>Mais escolhido</small><strong>Anual</strong></div><div class="tx"><b>Economize no ano</b><span>O mesmo acesso, com desconto à vista.</span></div><div class="bt"><span>Assinar</span></div></div>
-          <div class="card-rcs"><div class="midia" style="background:radial-gradient(120% 120% at 80% 10%,#FFB547 0%,#E07A00 55%,#7A3A00 100%)"><small>Turma nova</small><strong>Mentoria</strong></div><div class="tx"><b>Vagas limitadas</b><span>Encontros ao vivo com o especialista.</span></div><div class="bt"><span>Quero entrar</span></div></div>
-        </div>
+      <div class="eco-viz carrv" style="max-width:380px;padding:0" role="img" aria-label="Exemplo de carrossel RCS com seis cards de suplementos: whey protein, creatina, pré-treino, colágeno, multivitamínico e barra de proteína">
+        <div class="carr-janela"><div class="carr">
+          <div class="card-rcs"><img class="midia-img" src="assets/sup-whey.webp" alt="Whey Protein" loading="lazy"><div class="tx"><b>Whey Protein</b><span>Concentrado, 1 kg, sabor baunilha.</span></div><div class="bt"><span>Comprar</span></div></div>
+          <div class="card-rcs"><img class="midia-img" src="assets/sup-creatina.webp" alt="Creatina" loading="lazy"><div class="tx"><b>Creatina</b><span>Monohidratada, 250 g.</span></div><div class="bt"><span>Comprar</span></div></div>
+          <div class="card-rcs"><img class="midia-img" src="assets/sup-pretreino.webp" alt="Pré-treino" loading="lazy"><div class="tx"><b>Pré-treino</b><span>300 g, sabor frutas vermelhas.</span></div><div class="bt"><span>Comprar</span></div></div>
+          <div class="card-rcs"><img class="midia-img" src="assets/sup-colageno.webp" alt="Colágeno" loading="lazy"><div class="tx"><b>Colágeno</b><span>300 g, sabor frutas vermelhas.</span></div><div class="bt"><span>Comprar</span></div></div>
+          <div class="card-rcs"><img class="midia-img" src="assets/sup-multi.webp" alt="Multivitamínico" loading="lazy"><div class="tx"><b>Multivitamínico</b><span>Frasco com 120 cápsulas.</span></div><div class="bt"><span>Comprar</span></div></div>
+          <div class="card-rcs"><img class="midia-img" src="assets/sup-barra.webp" alt="Barra de proteína" loading="lazy"><div class="tx"><b>Barra de proteína</b><span>Caixa com 12 unidades.</span></div><div class="bt"><span>Comprar</span></div></div>
+          <div class="card-rcs" aria-hidden="true"><img class="midia-img" src="assets/sup-whey.webp" alt="" loading="lazy"><div class="tx"><b>Whey Protein</b><span>Concentrado, 1 kg, sabor baunilha.</span></div><div class="bt"><span>Comprar</span></div></div>
+          <div class="card-rcs" aria-hidden="true"><img class="midia-img" src="assets/sup-creatina.webp" alt="" loading="lazy"><div class="tx"><b>Creatina</b><span>Monohidratada, 250 g.</span></div><div class="bt"><span>Comprar</span></div></div>
+          <div class="card-rcs" aria-hidden="true"><img class="midia-img" src="assets/sup-pretreino.webp" alt="" loading="lazy"><div class="tx"><b>Pré-treino</b><span>300 g, sabor frutas vermelhas.</span></div><div class="bt"><span>Comprar</span></div></div>
+          <div class="card-rcs" aria-hidden="true"><img class="midia-img" src="assets/sup-colageno.webp" alt="" loading="lazy"><div class="tx"><b>Colágeno</b><span>300 g, sabor frutas vermelhas.</span></div><div class="bt"><span>Comprar</span></div></div>
+          <div class="card-rcs" aria-hidden="true"><img class="midia-img" src="assets/sup-multi.webp" alt="" loading="lazy"><div class="tx"><b>Multivitamínico</b><span>Frasco com 120 cápsulas.</span></div><div class="bt"><span>Comprar</span></div></div>
+          <div class="card-rcs" aria-hidden="true"><img class="midia-img" src="assets/sup-barra.webp" alt="" loading="lazy"><div class="tx"><b>Barra de proteína</b><span>Caixa com 12 unidades.</span></div><div class="bt"><span>Comprar</span></div></div>
+        </div></div>
       </div>
     </div>
   </div>
