@@ -282,15 +282,12 @@
   .fecho{text-align:center;margin-top:44px}
   footer{padding:28px 0 96px;color:var(--muted);font-size:13.5px;text-align:center}
 
-  .fixa{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 16px;display:none;z-index:5}
-  .fixa .btn{width:100%;padding:14px}
 
   @media (max-width:860px){
     section{padding:52px 0}
     .hero .wrap,.duas,.compra{grid-template-columns:1fr;gap:32px}
     .passos{grid-template-columns:1fr}
     .hero .btn{width:100%}
-    .fixa.on{display:block}
     .cena{min-height:0;padding:30px 0 176px;border-radius:26px}
     .fone{margin:0 auto;width:248px}
     .flut{right:50%;transform:translateX(50%);top:auto;bottom:24px;width:min(290px,88%);padding:14px 16px}
@@ -435,8 +432,18 @@
   .cena.rcs .pilula.a{top:auto;bottom:58px}
   .cena.rcs .aviso-sms{top:58px}
   .aviso-sms i{color:#fff}
+  .cena.rcs{background:none;overflow:visible;padding:10px 0;min-height:0;display:grid;place-items:center}
+  .cena.rcs::before{display:none}
+  .cena.rcs .fone{animation:flutua 6s ease-in-out infinite;box-shadow:0 0 0 1px #6C6D77,inset 0 0 0 1.5px #000,0 60px 70px -40px rgba(20,20,45,.55),0 24px 40px -24px rgba(20,20,45,.35)}
+  @keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @media (prefers-reduced-motion:reduce){.cena.rcs .fone{animation:none}}
+  .card-rcs.g4 .midia-img{display:block;width:100%;aspect-ratio:478/430;object-fit:cover;object-position:50% 0}
+  .card-rcs.g4 .tx span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .hero h1{font-size:clamp(32px,3.9vw,46px)}
+  .card-rcs.g4 .tx b{font-size:13.5px}.card-rcs.g4 .tx span{font-size:11.5px}
+  .card-rcs.g4 .bt span{border-radius:10px !important;margin-bottom:8px}
   @media (max-width:860px){
-    .cena.rcs{padding-bottom:150px}
+    .cena.rcs{padding:0}
     .cena.rcs .flut{bottom:24px}
     .cena.rcs .aviso-sms{display:none}
     .eco-viz.carrv{max-width:330px}
@@ -458,29 +465,23 @@
   <div class="wrap">
     <div>
       <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>RCS LigueLead</span>
-      <h1>A sua marca com imagem e botão, <b>no celular do cliente.</b></h1>
-      <p class="lead">O RCS é a mensagem turbinada: imagem, texto e botão, com o nome e o logo da sua empresa verificados. Sem a pessoa baixar nada.</p>
+      <h1>Sua marca no celular do cliente, <b>por um canal exclusivo que não bane e nem bloqueia,</b> e que chega com imagem, texto e botão.</h1>
+      <p class="lead">O nome e a logo da sua empresa verificada pela Anatel e Google, chegando como um canal oficial da sua marca, sem depender de app.</p>
       <a class="btn" href="#comecar" data-cta="topo">Quero enviar RCS</a>
       <p class="sub">Habilitação na sua conta da LigueLead, sem custo.</p>
     </div>
-    <div class="cena rcs" role="img" aria-label="Ilustração: mensagem RCS da LigueLead com imagem, texto e botões no aplicativo de mensagens do celular, com confirmação de leitura">
+    <div class="cena rcs" role="img" aria-label="Mensagem RCS real enviada para o G4: imagem, texto e botão, com o nome e o logo verificados">
       <div class="fone"><div class="vidro msg">
         <div class="ilha"></div>
-        <div class="gm-top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg><span class="lg"><img src="icone-ll.png" alt=""></span><div><b>LigueLead <svg width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0B57D0"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Empresa verificada</small></div></div>
+        <div class="gm-top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg><span class="lg"><img src="assets/logo-g4.webp" alt=""></span><div><b>G4 <svg width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0B57D0"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Empresa verificada</small></div></div>
         <div class="gm-corpo">
-          <span class="gm-data">Hoje · 18:30</span>
-          <div class="card-rcs"><div class="midia"><small>Aula ao vivo</small><strong>Hoje, às 20h</strong></div><div class="tx"><b>A sua aula começa em uma hora</b><span>Toque para entrar na sala e garantir o bônus de quem chega no começo.</span></div><div class="bt"><span>Entrar na aula</span><span>Lembrar mais tarde</span></div></div>
-          <span class="gm-lida">Lida às 18:31 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <span class="gm-data">Hoje · 12:03</span>
+          <div class="card-rcs g4"><img class="midia-img" src="assets/rcs-g4.webp" alt="Arte do G4 Gestão e Estratégia"><div class="tx"><b>A maior oportunidade do ano!</b><span>G4 Gestão e Estratégia com condições nunca vistas! Fale com um especialista e garanta a sua condição.</span></div><div class="bt"><span>Falar agora</span></div></div>
+          <span class="gm-lida">Lida às 12:04 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
         </div>
         <div class="gm-campo"><span>Mensagem RCS</span><i><svg width="16" height="16" viewBox="0 0 24 24" fill="#0B57D0"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></i></div>
         <div class="home"></div>
       </div></div>
-      <div class="aviso-sms"><i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>Marca verificada</b><span>nome e logo da empresa</span></div></div>
-      <div class="flut lida">
-        <div class="topo"><span class="t2">Status</span><span class="ativo">Agora</span></div>
-        <div class="linha"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>Mensagem lida</b><span>confirmação de leitura</span></div></div>
-      </div>
-      <span class="pilula a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#077E70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sem baixar aplicativo</span>
     </div>
   </div>
 </section>
@@ -489,11 +490,11 @@
 <section class="alt">
   <div class="wrap">
     <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Como funciona</span>
-    <h2>Três passos para a sua marca <b>entrar no RCS.</b></h2>
+    <h2>Três passos para criar seu próprio <b>Sender de RCS.</b></h2>
     <div class="passos tres">
       <div class="passo"><div class="n">1</div><h3>Você solicita</h3><p>Pede a habilitação do RCS na sua conta da LigueLead.</p></div>
-      <div class="passo"><div class="n">2</div><h3>Google e Anatel aprovam</h3><p>A sua marca é verificada. Leva alguns dias.</p></div>
-      <div class="passo"><div class="n">3</div><h3>RCS ativo na sua conta</h3><p>Monte a mensagem com imagem e botão e envie pelo painel.</p></div>
+      <div class="passo"><div class="n">2</div><h3>Google e Anatel aprovam</h3><p>A sua marca é verificada pelos órgãos oficiais.</p></div>
+      <div class="passo"><div class="n">3</div><h3>RCS ativo na sua conta</h3><p>Monte a mensagem com imagem, texto e botão e envie pelo painel.</p></div>
     </div>
   </div>
 </section>
@@ -614,7 +615,6 @@
 </main>
 
 <footer><div class="wrap">LigueLead. Mensagem ilustrativa; a aparência varia conforme o aparelho.</div></footer>
-<div class="fixa" id="fixa"><a class="btn" href="#comecar" data-cta="barra">Quero enviar RCS</a></div>
 
 <script>
 /* ===== CONFIGURAÇÃO (pendente de confirmação) =====
@@ -625,7 +625,7 @@ var CHECKOUT = "../checkout/checkout-rcs.html";
 /* CRM_ENDPOINT: criar no CRM o formulário "fase1-dezembro" (ver dezembro-entregas/decisoes/INTEGRACAO-CRM-FASE1.md) e colar aqui: https://crm.thamerromero.com/api/v1/public/forms/fase1-dezembro/submit */
 var CRM_ENDPOINT = "";
 (function(){
-  var form = document.getElementById('form'), aviso = document.getElementById('aviso'), fixa = document.getElementById('fixa'), whats = document.getElementById('whats');
+  var form = document.getElementById('form'), aviso = document.getElementById('aviso'), whats = document.getElementById('whats');
   whats.addEventListener('input', function(){
     var d = whats.value.replace(/\D/g,'').slice(0,11), o = '';
     if (d.length > 0) o = '(' + d.slice(0,2);
@@ -633,9 +633,6 @@ var CRM_ENDPOINT = "";
     if (d.length >= 7) o += '-' + d.slice(d.length > 10 ? 7 : 6);
     whats.value = o;
   });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function(e){ fixa.classList.toggle('on', !e[0].isIntersecting); }, {threshold: .15}).observe(document.getElementById('comecar'));
-  }
   form.addEventListener('submit', function(ev){
     ev.preventDefault(); aviso.textContent = '';
     var nome = form.nome.value.trim(), tel = whats.value.replace(/\D/g,''), email = form.email.value.trim();
