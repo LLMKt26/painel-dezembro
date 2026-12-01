@@ -234,7 +234,7 @@ var Q = {
       if (r._p.noite >= 3) s.push(['2 de 7', 'dias da semana (o fim de semana) sem ninguém ligando para quem chega']);
       return { stats: s, jogo: frio ? { base: frio, ticket: r.ticket } : null };
     },
-    vs: [['O lead espera horas ou dias pela ligação', 'A ligação sai na hora em que o lead entra'], ['O time liga para todo mundo, quente ou frio', 'A IA conversa com todos e passa só quem está pronto'], ['Uma tentativa e o lead é esquecido', 'Tenta de novo sozinha, no intervalo que você define'], ['Fim de semana e noite sem contato', 'Liga 24 horas por dia, todos os dias']],
+    vs: [['O lead espera horas ou dias pela ligação', 'A ligação sai na hora em que o lead entra'], ['O time liga para todo mundo, quente ou frio', 'A IA conversa com todos e passa só quem está pronto'], ['Uma tentativa e o lead é esquecido', 'Tenta de novo sozinha, no intervalo que você define'], ['Fora do expediente do time, ninguém liga', 'Liga de segunda a sexta, das 08h às 22h']],
     oferta: ['Crie o seu agente de voz', 'Ele liga para os seus leads na hora, conversa, dá uma nota para cada um e passa para o seu time quem está pronto.']
   },
   'rcs': {
