@@ -282,15 +282,20 @@
   .fecho{text-align:center;margin-top:44px}
   footer{padding:28px 0 96px;color:var(--muted);font-size:13.5px;text-align:center}
 
-  .fixa{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 16px;display:none;z-index:5}
-  .fixa .btn{width:100%;padding:14px}
 
   @media (max-width:860px){
     section{padding:52px 0}
     .hero .wrap,.duas,.compra{grid-template-columns:1fr;gap:32px}
     .passos{grid-template-columns:1fr}
     .hero .btn{width:100%}
-    .fixa.on{display:block}
+    .hero .wrap:first-child{gap:0}
+    .hero .wrap:first-child > div:first-child{display:contents}
+    .hero .label{order:1;justify-self:start}
+    .hero h1{order:2}
+    .hero .cena{order:3;margin:24px 0 4px}
+    .hero p.lead{order:4}
+    .hero .btn{order:5}
+    .hero p.sub{order:6}
     .cena{min-height:0;padding:30px 0 176px;border-radius:26px}
     .fone{margin:0 auto;width:248px}
     .flut{right:50%;transform:translateX(50%);top:auto;bottom:24px;width:min(290px,88%);padding:14px 16px}
@@ -601,7 +606,6 @@
 </main>
 
 <footer><div class="wrap">ALÔ by LigueLead.</div></footer>
-<div class="fixa" id="fixa"><a class="btn" href="#comecar" data-cta="barra">Criar meu agente de voz</a></div>
 
 <script>
 /* ===== CONFIGURAÇÃO (pendente de confirmação) =====
@@ -612,7 +616,7 @@ var CHECKOUT = "../checkout/checkout-alo.html";
 /* CRM_ENDPOINT: criar no CRM o formulário "fase1-dezembro" (ver dezembro-entregas/decisoes/INTEGRACAO-CRM-FASE1.md) e colar aqui: https://crm.thamerromero.com/api/v1/public/forms/fase1-dezembro/submit */
 var CRM_ENDPOINT = "";
 (function(){
-  var form = document.getElementById('form'), aviso = document.getElementById('aviso'), fixa = document.getElementById('fixa'), whats = document.getElementById('whats');
+  var form = document.getElementById('form'), aviso = document.getElementById('aviso'), whats = document.getElementById('whats');
   whats.addEventListener('input', function(){
     var d = whats.value.replace(/\D/g,'').slice(0,11), o = '';
     if (d.length > 0) o = '(' + d.slice(0,2);
@@ -620,9 +624,6 @@ var CRM_ENDPOINT = "";
     if (d.length >= 7) o += '-' + d.slice(d.length > 10 ? 7 : 6);
     whats.value = o;
   });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function(e){ fixa.classList.toggle('on', !e[0].isIntersecting); }, {threshold: .15}).observe(document.getElementById('comecar'));
-  }
   form.addEventListener('submit', function(ev){
     ev.preventDefault(); aviso.textContent = '';
     var nome = form.nome.value.trim(), tel = whats.value.replace(/\D/g,''), email = form.email.value.trim();
