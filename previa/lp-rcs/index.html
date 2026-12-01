@@ -392,7 +392,7 @@
 
   /* ===== específico da LP de RCS ===== */
   .vidro.msg{background:#F7F8FC}
-  .gm-top{display:flex;align-items:center;gap:9px;padding:30px 14px 10px;background:#fff;border-bottom:1px solid #ECEEF4}
+  .gm-top{display:flex;align-items:center;gap:9px;padding:44px 14px 10px;background:#fff;border-bottom:1px solid #ECEEF4}
   .gm-top .lg{width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid #E1E4EC;display:grid;place-items:center;overflow:hidden;flex:none}
   .gm-top .lg img{width:24px;height:24px}
   .gm-top b{display:flex;align-items:center;gap:4px;font-size:14px;color:#1F1F1F}
@@ -437,13 +437,19 @@
   .cena.rcs .fone{animation:flutua 6s ease-in-out infinite;box-shadow:0 0 0 1px #6C6D77,inset 0 0 0 1.5px #000,0 60px 70px -40px rgba(20,20,45,.55),0 24px 40px -24px rgba(20,20,45,.35)}
   @keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
   @media (prefers-reduced-motion:reduce){.cena.rcs .fone{animation:none}}
-  .card-rcs.g4 .midia-img{display:block;width:100%;aspect-ratio:478/430;object-fit:cover;object-position:50% 0}
+  .card-rcs.g4 .midia-img{display:block;width:100%;height:auto;aspect-ratio:468/606}
+  .cena.rcs .gm-corpo{gap:6px;padding-top:6px}
+  .cena.rcs .gm-lida,.cena.rcs .gm-data{font-size:9.5px}
+  .card-rcs.g4 .tx{padding:8px 11px 2px}.card-rcs.g4 .bt{margin-top:6px}.card-rcs.g4 .bt span{height:30px}
+  .card-rcs.g4 .tx span{-webkit-line-clamp:2}
+  .cena.rcs .gm-campo,.cena.rcs .gm-lida{display:none}
   .card-rcs.g4 .tx span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .hero h1{font-size:clamp(32px,3.9vw,46px)}
   .card-rcs.g4 .tx b{font-size:13.5px}.card-rcs.g4 .tx span{font-size:11.5px}
   .card-rcs.g4 .bt span{border-radius:10px !important;margin-bottom:8px}
   @media (max-width:860px){
     .cena.rcs{padding:0}
+    .cena.rcs .fone{width:268px}
     .cena.rcs .flut{bottom:24px}
     .cena.rcs .aviso-sms{display:none}
     .eco-viz.carrv{max-width:330px}
