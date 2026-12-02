@@ -133,6 +133,7 @@ input[type=range]:focus-visible{outline:3px solid var(--ac2);outline-offset:6px}
 .qualif{display:flex;gap:10px;align-items:center;background:var(--ok-soft);color:#0C5A3C;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px;font-weight:600}
 @media (max-width:520px){.ops.g2{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr}.stat b{min-width:76px;font-size:26px}}
 @media (prefers-reduced-motion:reduce){.tela,.giro{animation:none}.barra i{transition:none}}
+.rod-legal{text-align:center;padding:24px 16px 32px;font-size:13px;color:var(--muted)}.rod-legal .foot-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin-bottom:6px}.rod-legal a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}.rod-legal p{margin:0;font-size:12px}
 </style>
 </head>
 <body><div style="background:#FFF7E0;color:#7A5A00;font:600 12.5px Inter,system-ui,sans-serif;text-align:center;padding:6px 12px;border-bottom:1px solid #F1E0A8">Prévia para revisão interna. Não é a página publicada.</div>
@@ -452,5 +453,6 @@ function crmPayload(lead){
   return { data:data, utmParams:{ utm_source:q.get('utm_source')||'', utm_medium:q.get('utm_medium')||'', utm_campaign:q.get('utm_campaign')||'', utm_content:q.get('utm_content')||'', utm_term:q.get('utm_term')||'', fbclid:q.get('fbclid')||'', gclid:q.get('gclid')||'', _fbc:ck('_fbc'), _fbp:ck('_fbp'), landing_url:location.href, referrer:document.referrer }, consentGiven:true };
 }
 </script>
+<footer class="rod-legal"><nav class="foot-links" aria-label="Documentos legais"><a href="https://liguelead.com.br/termos-de-uso/" target="_blank" rel="noopener">Termos de Uso</a><a href="https://liguelead.com.br/politica-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a></nav><p>© 2026 LigueLead · CNPJ 40.288.544/0001-15</p></footer>
 </body>
 </html>
