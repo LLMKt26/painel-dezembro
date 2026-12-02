@@ -67,6 +67,21 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--teal-l);ou
 .prod{display:flex;gap:12px;align-items:center;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .prod i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--teal-soft);display:grid;place-items:center;color:var(--teal-ink)}
 .prod b{display:block}.prod small{color:var(--muted)}
+/* falta pouco */
+.ofertas{display:grid;gap:12px}
+.oferta{display:grid;grid-template-columns:44px 1fr;gap:12px;border:2px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.oferta.add{border-color:var(--teal);background:var(--teal-soft)}
+.oferta > i{width:44px;height:44px;border-radius:12px;background:var(--teal-soft);display:grid;place-items:center;color:var(--teal-ink)}
+.oferta.add > i{background:#fff}
+.oferta b{display:block;font-size:15.5px}
+.oferta .pitch{color:var(--muted);font-size:13.5px;margin:2px 0 0}
+.oferta .cfg{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.oferta .cfg select{width:auto;padding:9px 11px;font-size:14px}
+.oferta .preco{font-weight:700;margin-left:auto;white-space:nowrap}
+.oferta .add-bt{margin-top:12px;width:100%;border:2px solid var(--teal);background:#fff;color:var(--teal-ink);font-weight:700;border-radius:10px;padding:10px}
+.oferta.add .add-bt{background:var(--teal);color:#fff}
+.extra{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+.extra .item b{font-weight:600;color:var(--txt)}
 /* pagamento */
 .abas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pix{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center;margin-top:18px;background:#F8FAFB;border:1px solid var(--line);border-radius:12px;padding:16px}
@@ -141,30 +156,41 @@ var PRODUTOS = {
       { id: 'qtd', tipo: 'volume', titulo: 'Quantidade de mensagens RCS', unidade: 'mensagens', um: 'mensagem', preco: 0.18, faixas: [1000, 5000, 10000, 20000, 50000, 100000], padrao: 5000, min: 556 } ],
     total: function (e) { return e.qtd * 0.18; },
     linhas: function (e) { return [['Habilitação da marca', 'Sem custo'], ['Mensagens', e.qtd.toLocaleString('pt-BR')], ['Valor por mensagem', 'R$ 0,18']]; },
-    proximos: [['Solicite o agente RCS', 'Nome, logo e descrição da sua marca, no painel.'], ['Google e Anatel aprovam', 'A verificação da marca leva alguns dias.'], ['Envie a primeira mensagem', 'Monte o card com imagem e botão e dispare pelo painel.']]
+    proximos: [['Solicite o agente RCS', 'Nome, logo e descrição da sua marca, no painel.'], ['Google e Anatel aprovam', 'A sua marca é verificada pelos órgãos oficiais.'], ['Envie a primeira mensagem', 'Monte a mensagem com imagem, texto e botão e envie pelo painel.']]
   }
 };
-var PASSOS = ['Escolha', 'Seus dados', 'Pagamento', 'Pronto'];
+var PASSOS = ['Escolha', 'Falta pouco', 'Seus dados', 'Pagamento'];
+/* Oferta do passo 2: chamada curta de cada produto quando ele aparece como complemento */
+var OFERTA = {
+  'numero-virtual': 'Um número só para a sua operação, sem comprar chip.',
+  'ligacao-ia': 'A IA liga para os seus leads, qualifica e passa para o seu time quem está pronto.',
+  'rcs': 'A sua marca no celular do cliente, com imagem, texto e botão.'
+};
 /* ================================================================================ */
 
 var q = new URLSearchParams(location.search);
 var chave = 'rcs';
-var estado = { passo: 0, escolha: {}, dados: {}, pag: 'pix' };
+var estado = { passo: 0, escolha: {}, dados: {}, pag: 'pix', extras: {} };
 var $ = function (id) { return document.getElementById(id); };
 var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 var brl = function (v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
 var V = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function ev(nome, extra) { if (window.fbq) fbq('track', nome, extra || {}); console.log('[evento]', nome, extra || ''); }
 
-function padroes() {
-  var P = PRODUTOS[chave]; estado.escolha = {};
-  P.escolhas.forEach(function (e) {
-    if (e.tipo === 'select') estado.escolha[e.id] = e.ops[0];
-    if (e.tipo === 'radio') estado.escolha[e.id] = (e.ops.find(function (o) { return o.selo && o.selo !== 'Condição de lançamento'; }) || e.ops[0]).id;
-    if (e.tipo === 'qtd') estado.escolha[e.id] = e.min;
-    if (e.tipo === 'volume') estado.escolha[e.id] = e.padrao;
+function padraoDe(k, menor) {
+  var o = {};
+  PRODUTOS[k].escolhas.forEach(function (e) {
+    if (e.tipo === 'select') o[e.id] = e.ops[0];
+    if (e.tipo === 'radio') o[e.id] = (e.ops.find(function (x) { return x.selo && x.selo !== 'Condição de lançamento'; }) || e.ops[0]).id;
+    if (e.tipo === 'qtd') o[e.id] = e.min;
+    if (e.tipo === 'volume') o[e.id] = menor ? e.faixas[0] : e.padrao;
   });
+  return o;
 }
+function padroes() { estado.escolha = padraoDe(chave); estado.extras = {}; }
+function outros() { return Object.keys(PRODUTOS).filter(function (k) { return k !== chave; }); }
+function totalGeral() { var s = PRODUTOS[chave].total(estado.escolha); Object.keys(estado.extras).forEach(function (k) { s += PRODUTOS[k].total(estado.extras[k]); }); return s; }
+function nomesPedido() { return [PRODUTOS[chave].nome].concat(Object.keys(estado.extras).map(function (k) { return PRODUTOS[k].nome; })); }
 function troca() { return;
   $('troca').innerHTML = 'Ver o protótipo de:' + Object.keys(PRODUTOS).map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === chave) + '">' + esc(PRODUTOS[k].nome) + '</button>'; }).join('');
 }
@@ -175,7 +201,8 @@ function resumo() {
   var P = PRODUTOS[chave], e = estado.escolha;
   $('resumo').innerHTML = '<h3>Resumo do pedido</h3><div class="prod"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + P.icone + '</svg></i><div><b>' + esc(P.nome) + '</b><small>' + esc(P.desc) + '</small></div></div>' +
     P.linhas(e).map(function (l) { return '<div class="item"><span>' + esc(l[0]) + '</span><span>' + esc(l[1]) + '</span></div>'; }).join('') +
-    '<div class="tot"><span>Total</span><b>' + brl(P.total(e)) + '</b></div>' +
+    Object.keys(estado.extras).map(function (k) { var X = PRODUTOS[k], xe = estado.extras[k]; return '<div class="extra"><div class="item"><b>+ ' + esc(X.nome) + '</b><span>' + brl(X.total(xe)) + '</span></div>' + X.linhas(xe).map(function (l) { return '<div class="item"><span>' + esc(l[0]) + '</span><span>' + esc(l[1]) + '</span></div>'; }).join('') + '</div>'; }).join('') +
+    '<div class="tot"><span>Total</span><b>' + brl(totalGeral()) + '</b></div>' +
     '<ul class="garantias"><li>' + V + 'Sua conta é criada junto com o pagamento</li><li>' + V + 'Pix ou cartão de crédito</li><li>' + V + 'Nota fiscal enviada por e-mail</li></ul>';
 }
 function telaEscolha() {
@@ -199,6 +226,28 @@ function telaEscolha() {
   var c = $('consultor'); if (c) c.onclick = function () { alert('No sistema real: abre conversa com o comercial e o lead entra no CRM como alto volume.'); };
   $('seguir').onclick = function () { ev('InitiateCheckout', { content_name: chave, value: PRODUTOS[chave].total(estado.escolha), currency: 'BRL' }); estado.passo = 1; render(); };
 }
+function telaFaltaPouco() {
+  var html = '<h1>Falta pouco</h1><p class="sub">Aproveite e complete a sua operação. Adicione ao pedido com um toque, ou siga só com o que já escolheu.</p><div class="ofertas">';
+  outros().forEach(function (k) {
+    var X = PRODUTOS[k], on = !!estado.extras[k], xe = estado.extras[k] || padraoDe(k, true);
+    var cfg = X.escolhas.map(function (c) {
+      if (c.tipo === 'select') return '<select data-x="' + k + '" data-c="' + c.id + '" aria-label="' + esc(c.titulo) + '">' + c.ops.map(function (o) { return '<option' + (o === xe[c.id] ? ' selected' : '') + '>' + (c.id === 'ddd' ? 'DDD ' : '') + o + '</option>'; }).join('') + '</select>';
+      if (c.tipo === 'radio' && c.ops.length > 1) return '<select data-x="' + k + '" data-c="' + c.id + '" aria-label="' + esc(c.titulo) + '">' + c.ops.map(function (o) { return '<option value="' + o.id + '"' + (o.id === xe[c.id] ? ' selected' : '') + '>Plano ' + esc(o.nome) + ' (' + esc(o.mostra) + (o.sufixo || '') + ')</option>'; }).join('') + '</select>';
+      if (c.tipo === 'volume') return '<select data-x="' + k + '" data-c="' + c.id + '" data-num="1" aria-label="' + esc(c.titulo) + '">' + c.faixas.map(function (f) { return '<option value="' + f + '"' + (f === xe[c.id] ? ' selected' : '') + '>' + f.toLocaleString('pt-BR') + ' ' + c.unidade + '</option>'; }).join('') + '</select>';
+      return '';
+    }).join('');
+    html += '<div class="oferta' + (on ? ' add' : '') + '"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + X.icone + '</svg></i><div><b>' + esc(X.nome) + '</b><p class="pitch">' + esc(OFERTA[k]) + '</p><div class="cfg">' + cfg + '<span class="preco">' + brl(X.total(xe)) + '</span></div>' +
+      '<button type="button" class="add-bt" data-add="' + k + '">' + (on ? V + ' Adicionado ao pedido (toque para tirar)' : 'Adicionar ao pedido') + '</button></div></div>';
+  });
+  html += '</div><button class="btn" id="seguir" type="button">Continuar</button><button class="btn sec" id="voltar" type="button">Voltar</button>';
+  $('tela').innerHTML = html;
+  var rascunho = {};
+  outros().forEach(function (k) { rascunho[k] = estado.extras[k] || padraoDe(k, true); });
+  $('tela').querySelectorAll('select[data-x]').forEach(function (s) { s.onchange = function () { var k = s.dataset.x; rascunho[k][s.dataset.c] = s.dataset.num ? +s.value : s.value; if (estado.extras[k]) estado.extras[k] = rascunho[k]; s.closest('.oferta').querySelector('.preco').textContent = brl(PRODUTOS[k].total(rascunho[k])); resumo(); }; });
+  $('tela').querySelectorAll('[data-add]').forEach(function (b) { b.onclick = function () { var k = b.dataset.add; if (estado.extras[k]) delete estado.extras[k]; else { estado.extras[k] = rascunho[k]; ev('AddToCart', { content_name: k, value: PRODUTOS[k].total(rascunho[k]), currency: 'BRL' }); } render(); }; });
+  $('voltar').onclick = function () { estado.passo = 0; render(); };
+  $('seguir').onclick = function () { estado.passo = 2; render(); };
+}
 function telaDados() {
   var d = estado.dados;
   $('tela').innerHTML = '<h1>Crie a sua conta</h1><p class="sub">Só o essencial agora. O resto você completa no primeiro acesso.</p>' +
@@ -211,18 +260,18 @@ function telaDados() {
     '<button class="btn" id="seguir" type="button">Ir para o pagamento</button><button class="btn sec" id="voltar" type="button">Voltar</button><div class="erro" id="erro" role="alert"></div>';
   var tel = $('tel'); tel.oninput = function () { var x = tel.value.replace(/\D/g, '').slice(0, 11), o = ''; if (x.length) o = '(' + x.slice(0, 2); if (x.length >= 3) o += ') ' + x.slice(2, x.length > 10 ? 7 : 6); if (x.length >= 7) o += '-' + x.slice(x.length > 10 ? 7 : 6); tel.value = o; };
   $('entrar').onclick = function () { alert('No sistema real: login rápido nesta mesma tela, sem sair do checkout.'); };
-  $('voltar').onclick = function () { estado.passo = 0; render(); };
+  $('voltar').onclick = function () { estado.passo = 1; render(); };
   $('seguir').onclick = function () {
     var n = $('nome').value.trim(), m = $('email').value.trim(), t = tel.value.replace(/\D/g, ''), doc = $('doc').value.replace(/\D/g, ''), s = $('senha').value;
     var er = n.split(' ').length < 2 ? 'Digite nome e sobrenome.' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m) ? 'Digite um e-mail válido.' : t.length < 10 ? 'Digite o WhatsApp com DDD.' : (doc.length !== 11 && doc.length !== 14) ? 'Digite um CPF ou CNPJ válido.' : s.length < 8 ? 'A senha precisa de 8 caracteres.' : '';
     if (er) { $('erro').textContent = er; return; }
     estado.dados = { nome: n, email: m, tel: tel.value, doc: $('doc').value };
     ev('Lead', { content_name: 'checkout-' + chave });
-    estado.passo = 2; render();
+    estado.passo = 3; render();
   };
 }
 function telaPagamento() {
-  var P = PRODUTOS[chave], tot = P.total(estado.escolha);
+  var P = PRODUTOS[chave], tot = totalGeral();
   var pix = '<div class="pix"><div class="qr" aria-label="QR Code do Pix (ilustrativo)"><svg width="150" height="150" viewBox="0 0 29 29" shape-rendering="crispEdges">' + qr() + '</svg></div><div><b>Pague com Pix: ' + brl(tot) + '</b><p class="dica">Abra o app do banco, escolha Pix e leia o QR Code. Ou copie o código.</p><div class="copia"><input readonly value="00020126580014br.gov.bcb.pix0136ligue-lead-prototipo..."><button type="button" id="copiar">Copiar</button></div><div class="espera"><i></i>Aguardando o pagamento. A tela muda sozinha.</div></div></div>';
   var cartao = '<label for="cn">Número do cartão</label><input id="cn" inputmode="numeric" placeholder="0000 0000 0000 0000"><div class="linha2"><div><label for="cv">Validade</label><input id="cv" placeholder="MM/AA"></div><div><label for="cc">CVV</label><input id="cc" inputmode="numeric" placeholder="123"></div></div><label for="cp">Parcelas</label><select id="cp"><option>1x de ' + brl(tot) + '</option><option>2x de ' + brl(tot / 2) + '</option><option>3x de ' + brl(tot / 3) + '</option></select>';
   $('tela').innerHTML = '<h1>Pagamento</h1><p class="sub">Conta de ' + esc(estado.dados.email) + '</p><div class="abas"><button type="button" class="op' + (estado.pag === 'pix' ? ' sel' : '') + '" data-pg="pix"><span class="r"></span><span><b>Pix</b><small>Aprovação na hora</small></span></button><button type="button" class="op' + (estado.pag === 'cartao' ? ' sel' : '') + '" data-pg="cartao"><span class="r"></span><span><b>Cartão de crédito</b><small>Em até 3x</small></span></button></div>' +
@@ -230,18 +279,18 @@ function telaPagamento() {
     '<button class="btn" id="pagar" type="button">' + (estado.pag === 'pix' ? 'Simular Pix pago' : 'Pagar ' + brl(tot)) + '</button><button class="btn sec" id="voltar" type="button">Voltar</button>';
   $('tela').querySelectorAll('[data-pg]').forEach(function (b) { b.onclick = function () { estado.pag = b.dataset.pg; ev('AddPaymentInfo', { content_name: chave, payment: estado.pag }); render(); }; });
   var cp = $('copiar'); if (cp) cp.onclick = function () { cp.textContent = 'Copiado'; };
-  $('voltar').onclick = function () { estado.passo = 1; render(); };
-  $('pagar').onclick = function () { ev('Purchase', { content_name: chave, value: tot, currency: 'BRL' }); estado.passo = 3; render(); };
+  $('voltar').onclick = function () { estado.passo = 2; render(); };
+  $('pagar').onclick = function () { ev('Purchase', { content_name: nomesPedido().join(' + '), value: tot, currency: 'BRL' }); estado.passo = 4; render(); };
 }
 function telaPronto() {
   var P = PRODUTOS[chave], pn = estado.dados.nome.split(' ')[0];
-  $('tela').innerHTML = '<div class="ok"><div class="sel2"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>Pagamento aprovado, ' + esc(pn) + '.</h1><p class="sub">A sua conta na LigueLead já está criada e o ' + esc(P.nome) + ' está liberado.</p></div>' +
+  $('tela').innerHTML = '<div class="ok"><div class="sel2"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>Pagamento aprovado, ' + esc(pn) + '.</h1><p class="sub">A sua conta na LigueLead já está criada' + (Object.keys(estado.extras).length ? '. Já estão liberados: ' + esc(nomesPedido().join(', ')) + '.' : ' e o ' + esc(P.nome) + ' está liberado.') + '</p></div>' +
     '<div class="prox">' + P.proximos.map(function (p, i) { return '<div><em>' + (i + 1) + '</em><span><b>' + esc(p[0]) + '</b>' + esc(p[1]) + '</span></div>'; }).join('') + '</div>' +
     '<button class="btn" type="button" id="ir">Ir para a plataforma</button><p class="dica" style="text-align:center;margin-top:10px">Enviamos o acesso para ' + esc(estado.dados.email) + '.</p>';
   $('ir').onclick = function () { alert('No sistema real: entra logado na área do cliente, já na tela do produto comprado.'); };
 }
 function qr() { var s = '', x = 7, y; for (y = 0; y < 29; y++) for (var c = 0; c < 29; c++) { x = (x * 1103515245 + 12345) & 0x7fffffff; var fin = (c < 7 && y < 7) || (c > 21 && y < 7) || (c < 7 && y > 21); var on = fin ? (c % 6 === 0 || y % 6 === 0 || (c > 21 ? (c - 22) % 6 === 0 : false) || ((c % 22 >= 2 && c % 22 <= 4) && (y % 22 >= 2 && y % 22 <= 4))) : (x >> 16) % 2 === 0; if (fin) { var cx = c > 21 ? c - 22 : c, cy = y > 21 ? y - 22 : y; on = cx === 0 || cx === 6 || cy === 0 || cy === 6 || (cx >= 2 && cx <= 4 && cy >= 2 && cy <= 4); } if (on) s += '<rect x="' + c + '" y="' + y + '" width="1" height="1"/>'; } return '<g fill="#1F2430">' + s + '</g>'; }
-function render() { troca(); passos(); resumo(); [telaEscolha, telaDados, telaPagamento, telaPronto][estado.passo](); window.scrollTo(0, 0); }
+function render() { troca(); passos(); resumo(); [telaEscolha, telaFaltaPouco, telaDados, telaPagamento, telaPronto][estado.passo](); window.scrollTo(0, 0); }
 padroes(); render();
 </script>
 </body>
