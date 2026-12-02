@@ -113,6 +113,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--teal-l);ou
   .pix{grid-template-columns:1fr;justify-items:center;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){.espera i{animation:none}}
+.rod-legal{text-align:center;padding:24px 16px 32px;font-size:13px;color:var(--muted)}.rod-legal .foot-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin-bottom:6px}.rod-legal a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}.rod-legal p{margin:0;font-size:12px}
 </style>
 </head>
 <body>
@@ -298,5 +299,6 @@ function qr() { var s = '', x = 7, y; for (y = 0; y < 29; y++) for (var c = 0; c
 function render() { troca(); passos(); resumo(); [telaEscolha, telaFaltaPouco, telaDados, telaPagamento, telaPronto][estado.passo](); window.scrollTo(0, 0); }
 padroes(); render();
 </script>
+<footer class="rod-legal"><nav class="foot-links" aria-label="Documentos legais"><a href="https://liguelead.com.br/termos-de-uso/" target="_blank" rel="noopener">Termos de Uso</a><a href="https://liguelead.com.br/politica-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a></nav><p>© 2026 LigueLead · CNPJ 40.288.544/0001-15</p></footer>
 </body>
 </html>
