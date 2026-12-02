@@ -51,6 +51,9 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--teal-l);ou
 .dica{font-size:12.5px;color:var(--muted);margin-top:4px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:10px;background:var(--teal);color:#fff;font-weight:700;font-size:16px;padding:15px;margin-top:22px}
 .btn:hover{background:#0FA387}
+.btn.outros{background:#fff;color:var(--teal-ink);border:2px solid var(--teal);margin-top:22px}
+.btn.outros:hover{background:var(--teal-soft)}
+.btn.outros + .btn{margin-top:10px}
 .btn.sec{background:#fff;color:var(--txt);border:1px solid var(--line);margin-top:10px;font-weight:600}
 .link{background:none;border:0;color:var(--teal-ink);font-weight:600;padding:0;text-decoration:underline}
 .erro{color:var(--erro);font-weight:600;font-size:13.5px;min-height:18px;margin-top:8px}
@@ -217,14 +220,16 @@ function telaEscolha() {
         '<label for="vol-' + c.id + '">Ou digite a quantidade</label><input id="vol-' + c.id + '" data-volin="' + c.id + '" type="number" inputmode="numeric" min="' + c.min + '" step="1" value="' + (outro ? e[c.id] : '') + '" placeholder="Ex.: ' + (c.faixas[1] * 3).toLocaleString('pt-BR') + '"><p class="dica">Mínimo de ' + c.min.toLocaleString('pt-BR') + ' ' + c.unidade + ' (compra mínima de R$ 100). ' + brl(c.preco) + ' por ' + c.um + '.</p>'; }
     if (c.tipo === 'qtd') html += '<div class="linha2"><select data-c="' + c.id + '">' + Array.from({ length: c.max }, function (_, i) { return '<option' + (i + 1 === e[c.id] ? ' selected' : '') + '>' + (i + 1) + '</option>'; }).join('') + '</select><p class="dica" style="align-self:center">Mais de 20 números? <button type="button" class="link" id="consultor">Fale com um consultor</button></p></div>';
   });
-  html += '<button class="btn" id="seguir" type="button">Continuar</button>';
+  html += '<button class="btn outros" id="outros" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Adicionar outros canais</button><button class="btn" id="seguir" type="button">Continuar</button>';
   $('tela').innerHTML = html;
   $('tela').querySelectorAll('.op').forEach(function (b) { b.onclick = function () { estado.escolha[b.dataset.c] = b.dataset.v; render(); }; });
   $('tela').querySelectorAll('[data-vol]').forEach(function (b) { b.onclick = function () { estado.escolha[b.dataset.vol] = +b.dataset.n; render(); }; });
   $('tela').querySelectorAll('[data-volin]').forEach(function (i) { i.oninput = function () { var c = PRODUTOS[chave].escolhas.find(function (x) { return x.id === i.dataset.volin; }); var n = Math.floor(+i.value || 0); if (n >= c.min) { estado.escolha[c.id] = n; $('tela').querySelectorAll('[data-vol]').forEach(function (b) { b.classList.toggle('sel', +b.dataset.n === n); }); resumo(); } }; });
   $('tela').querySelectorAll('select').forEach(function (s) { s.onchange = function () { estado.escolha[s.dataset.c] = s.dataset.c === 'qtd' ? +s.value : s.value; resumo(); }; });
   var c = $('consultor'); if (c) c.onclick = function () { alert('No sistema real: abre conversa com o comercial e o lead entra no CRM como alto volume.'); };
-  $('seguir').onclick = function () { ev('InitiateCheckout', { content_name: chave, value: PRODUTOS[chave].total(estado.escolha), currency: 'BRL' }); estado.passo = 1; render(); };
+  var inicia = function (p) { ev('InitiateCheckout', { content_name: chave, value: PRODUTOS[chave].total(estado.escolha), currency: 'BRL' }); estado.viuOfertas = p === 1; estado.passo = p; render(); };
+  $('outros').onclick = function () { inicia(1); };
+  $('seguir').onclick = function () { inicia(2); };
 }
 function telaFaltaPouco() {
   var html = '<h1>Falta pouco</h1><p class="sub">Aproveite e complete a sua operação. Adicione ao pedido com um toque, ou siga só com o que já escolheu.</p><div class="ofertas">';
@@ -260,7 +265,7 @@ function telaDados() {
     '<button class="btn" id="seguir" type="button">Ir para o pagamento</button><button class="btn sec" id="voltar" type="button">Voltar</button><div class="erro" id="erro" role="alert"></div>';
   var tel = $('tel'); tel.oninput = function () { var x = tel.value.replace(/\D/g, '').slice(0, 11), o = ''; if (x.length) o = '(' + x.slice(0, 2); if (x.length >= 3) o += ') ' + x.slice(2, x.length > 10 ? 7 : 6); if (x.length >= 7) o += '-' + x.slice(x.length > 10 ? 7 : 6); tel.value = o; };
   $('entrar').onclick = function () { alert('No sistema real: login rápido nesta mesma tela, sem sair do checkout.'); };
-  $('voltar').onclick = function () { estado.passo = 1; render(); };
+  $('voltar').onclick = function () { estado.passo = estado.viuOfertas ? 1 : 0; render(); };
   $('seguir').onclick = function () {
     var n = $('nome').value.trim(), m = $('email').value.trim(), t = tel.value.replace(/\D/g, ''), doc = $('doc').value.replace(/\D/g, ''), s = $('senha').value;
     var er = n.split(' ').length < 2 ? 'Digite nome e sobrenome.' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m) ? 'Digite um e-mail válido.' : t.length < 10 ? 'Digite o WhatsApp com DDD.' : (doc.length !== 11 && doc.length !== 14) ? 'Digite um CPF ou CNPJ válido.' : s.length < 8 ? 'A senha precisa de 8 caracteres.' : '';
