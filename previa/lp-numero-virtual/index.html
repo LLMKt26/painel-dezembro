@@ -309,6 +309,9 @@
   /* mockup sem fundo, flutuando */
   .hero .cena{background:none;box-shadow:none}
   .hero .cena::before{display:none}
+  .foot-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin:10px 0 6px}
+  .foot-links a{color:var(--navy,#262655);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .foot-meta{margin:0;font-size:12.5px}
 </style>
 </head>
 <body><div style="background:#FFF7E0;color:#7A5A00;font:600 12.5px Inter,system-ui,sans-serif;text-align:center;padding:6px 12px;border-bottom:1px solid #F1E0A8">Prévia para revisão interna. Não é a página publicada.</div>
@@ -326,8 +329,8 @@
   <div class="wrap">
     <div>
       <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Número Virtual LigueLead</span>
-      <h1>Outro número para o WhatsApp, <b>sem comprar chip.</b></h1>
-      <p class="lead">Você escolhe o DDD, o número é só seu e o código de verificação chega no painel da LigueLead. É copiar e colar.</p>
+      <h1>Outro número para o WhatsApp, <b>sem comprar chip físico, sem depender de celular.</b></h1>
+      <p class="lead">Você escolhe o DDD e o número é só seu. O código de verificação chega no painel da LigueLead. É copiar e colar.</p>
       <a class="btn" href="#contratar" data-cta="topo">Contratar meu número</a>
       <p class="sub">A partir de <b>R$ 20,94 por mês</b> no plano anual. Sem taxa de ativação.</p>
     </div>
@@ -357,7 +360,7 @@
         <div class="cx"><small><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5L20 3M16 7l3 3"/></svg>Código recebido</small>
           <div><strong>482 913</strong><em>Copiar</em></div></div>
       </div>
-      <span class="pilula a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#077E70" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sem chip, sem expor seu número</span>
+      <span class="pilula a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#077E70" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sem chip, sem expor seu número pessoal</span>
     </div>
   </div>
 </section>
@@ -503,7 +506,7 @@
 </section>
 </main>
 
-<footer><div class="wrap">LigueLead. WhatsApp é uma marca de terceiros, citada apenas para explicar o uso do número.</div></footer>
+<footer><div class="wrap">LigueLead. WhatsApp é uma marca de terceiros, citada apenas para explicar o uso do número.<nav class="foot-links" aria-label="Documentos legais"><a href="https://liguelead.com.br/termos-de-uso/" target="_blank" rel="noopener">Termos de Uso</a><a href="https://liguelead.com.br/politica-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a></nav><p class="foot-meta">© 2026 LigueLead · CNPJ 40.288.544/0001-15</p></div></footer>
 
 <div class="fixa" id="fixa"><a class="btn" href="#contratar" data-cta="barra">Contratar meu número</a></div>
 
