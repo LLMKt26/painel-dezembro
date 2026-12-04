@@ -134,6 +134,26 @@ input[type=range]:focus-visible{outline:3px solid var(--ac2);outline-offset:6px}
 @media (max-width:520px){.ops.g2{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr}.stat b{min-width:76px;font-size:26px}}
 @media (prefers-reduced-motion:reduce){.tela,.giro{animation:none}.barra i{transition:none}}
 .rod-legal{text-align:center;padding:24px 16px 32px;font-size:13px;color:var(--muted)}.rod-legal .foot-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin-bottom:6px}.rod-legal a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}.rod-legal p{margin:0;font-size:12px}
+.stat.bom b{color:var(--ok)}
+.cmp{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;font-size:14px;line-height:1.35}
+.cmp-cab,.cmp-lin{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.1fr}
+.cmp-cab span{padding:14px 12px;font-weight:700;display:flex;align-items:center;gap:7px}
+.cmp-cab .eles{background:var(--red-soft);color:#B42328}
+.cmp-cab .nos{background:var(--ac);color:#fff}
+.cmp-lin{border-top:1px solid var(--line)}
+.cmp-lin span{padding:12px}
+.cmp-lin .rot{font-weight:700;display:flex;gap:8px;align-items:center}
+.cmp-lin .rot svg{flex:none;color:var(--ac-ink)}
+.cmp-lin .eles{background:#FFF8F8;color:#8A2A2E}
+.cmp-lin .nos{background:var(--ac-soft);font-weight:600}
+@media (max-width:640px){
+  .cmp{font-size:12.5px}
+  .cmp-cab,.cmp-lin{grid-template-columns:1fr 1fr 1fr}
+  .cmp-cab span:first-child{display:none}
+  .cmp-cab span{padding:10px 8px;font-size:12px;flex-direction:column;align-items:flex-start;gap:4px}
+  .cmp-lin .rot{grid-column:1/-1;padding:10px 10px 4px;background:var(--card);font-size:13px}
+  .cmp-lin span{padding:6px 8px 10px}
+}
 </style>
 </head>
 <body><div style="background:#FFF7E0;color:#7A5A00;font:600 12.5px Inter,system-ui,sans-serif;text-align:center;padding:6px 12px;border-bottom:1px solid #F1E0A8">Prévia para revisão interna. Não é a página publicada.</div>
@@ -281,39 +301,52 @@ var Q = {
   },
   'numero-virtual': {
     cor: ['#1BCCAE', '#5BDEC5', '#E8FAF6'], produto: 'Número Virtual LigueLead', tag: 'Diagnóstico de números',
-    h1: 'Quanto você perde quando <em>um número de WhatsApp cai?</em>',
-    sub: 'Em 6 perguntas, você descobre quantas conversas ficam paradas toda vez que um número para.',
-    lista: [['zap', 'Quantos números a sua operação usa'], ['relogio', 'Quanto tempo você fica sem atender'], ['tres', 'Quantas conversas ficam paradas']],
-    bolhas: [['zap', 'Número banido', 'top:24px;left:7%'], ['relogio', 'Esperando chip chegar', 'top:94px;right:6%'], ['x', 'Clientes sem resposta', 'bottom:22px;left:12%']],
+    h1: 'Quanto custa manter <em>os seus números de WhatsApp?</em>',
+    sub: 'Em 6 perguntas, você descobre quanto tempo e dinheiro economiza trocando chip físico e número temporário pelo Número Virtual.',
+    lista: [['dinheiro', 'Quanto você gasta por número'], ['relogio', 'Quanto tempo fica sem poder disparar'], ['tres', 'Quanto economiza com o Número Virtual']],
+    bolhas: [['chip', 'Comprando chip', 'top:24px;left:7%'], ['relogio', 'Esperando o chip chegar', 'top:94px;right:6%'], ['x', 'Sem poder disparar', 'bottom:22px;left:12%']],
     perguntas: [
-      { id: 'uso', tipo: 'cards', g2: 1, q: 'Para que você usa números de WhatsApp?', ops: [
+      { id: 'uso', tipo: 'cards', multi: 1, g2: 1, q: 'Para que você usa números de WhatsApp?', sub: 'Pode marcar mais de uma opção.', ops: [
         ['maleta', 'Vendas', 'Time comercial', 3], ['fone', 'Atendimento', 'Suporte e pós-venda', 3], ['predio', 'Filiais', 'Um número por unidade', 3], ['celular', 'Cadastro em apps', 'Receber códigos', 2] ] },
       { id: 'numeros', tipo: 'regua', q: 'Quantos números de WhatsApp a sua operação usa?', uni: 'números', valores: [1, 2, 3, 5, 10, 20, 50, 100], ini: 2,
         pts: function (v) { return v >= 5 ? 3 : v >= 2 ? 2 : 1; },
-        eco: function (v) { return 'São <b>' + faixa(v, 100) + (v === 1 ? ' número' : ' números') + '</b> que não podem parar.'; } },
-      { id: 'conversas', tipo: 'regua', q: 'Quantas conversas passam por cada número, por dia?', uni: 'conversas por dia', valores: [10, 20, 30, 50, 100, 200, 500, 1000], ini: 3,
-        pts: function (v) { return v >= 100 ? 3 : v >= 30 ? 2 : 1; },
-        eco: function (v) { return 'Cada número recebe <b>' + faixa(v, 1000) + ' conversas por dia</b>.'; } },
+        eco: function (v) { return 'São <b>' + faixa(v, 100) + (v === 1 ? ' número' : ' números') + '</b> para manter funcionando.'; } },
+      { id: 'hoje', tipo: 'cards', q: 'Como você consegue números novos hoje?', ops: [
+        ['chip', 'Compro chip físico', 'E coloco num celular', 3, 'Cada número novo depende de comprar chip e ter um celular disponível para habilitar o número e conseguir usar.'],
+        ['repete', 'Uso número temporário', 'Desses sites de SMS', 3, 'O número temporário é compartilhado e vence: se o app pedir o código de novo, você perde o acesso.'],
+        ['pessoa', 'Uso o meu número pessoal', '', 3, 'O seu número pessoal está exposto no trabalho.'], ['interroga', 'Ainda não resolvi', '', 2] ] },
+      { id: 'custo', tipo: 'regua', moeda: 1, q: 'Quanto você gasta por mês com cada número?', sub: 'Some chip, plano ou recarga. Se não souber, use uma média.', uni: 'por número, por mês',
+        valores: [10, 15, 20, 30, 40, 50, 80, 100], ini: 3,
+        pts: function (v) { return v >= 40 ? 3 : v >= 20 ? 2 : 1; },
+        eco: function (v) { return 'São <b>' + brl(v * (st.v.numeros || 1)) + ' por mês</b> para manter ' + ((st.v.numeros || 1) === 1 ? 'o seu número.' : 'os seus ' + num(st.v.numeros) + ' números.'); } },
       { id: 'perdas', tipo: 'cards', q: 'Quantas vezes você perdeu um número no último ano?', sub: 'Banimento, bloqueio, chip perdido ou celular roubado.', ops: [
         ['check', 'Nenhuma', '', 0], ['um', 'Uma vez', '', 2, 'Perdeu um número no último ano.'], ['tres', 'Duas ou três vezes', '', 3, 'Perdeu dois ou três números no último ano.'], ['alerta', 'Quatro ou mais', '', 3, 'Perdeu quatro ou mais números no último ano.'] ] },
-      { id: 'parado', tipo: 'cards', q: 'Quando um número cai, quanto tempo você fica sem atender por ele?', ops: [
-        ['relogio', 'Algumas horas', '', 2, 'Cada número que cai fica horas sem atender.'], ['relogio', 'Um dia', 'Até conseguir outro chip', 3, 'Cada número que cai fica um dia sem atender.'],
-        ['alerta', 'Vários dias', '', 3, 'Cada número que cai fica dias sem atender.'], ['check', 'Troco na hora', 'Tenho número reserva', 0] ] },
-      { id: 'hoje', tipo: 'cards', q: 'Como você resolve números novos hoje?', ops: [
-        ['chip', 'Compro chip físico', '', 3, 'Cada número novo depende de comprar chip e ter onde encaixar.'], ['pessoa', 'Uso o meu número pessoal', '', 3, 'O seu número pessoal está exposto no trabalho.'],
-        ['repete', 'Uso outro serviço de número', '', 1], ['interroga', 'Ainda não resolvi', '', 2] ] }
+      { id: 'parado', tipo: 'cards', q: 'Quando um número cai, quanto tempo você fica sem poder disparar novas mensagens?', ops: [
+        ['relogio', 'Algumas horas', '', 2, 'Cada número que cai fica horas sem disparar.'], ['relogio', 'Um dia', 'Até conseguir outro chip', 3, 'Cada número que cai fica um dia sem disparar.'],
+        ['alerta', 'Vários dias', '', 3, 'Cada número que cai fica dias sem disparar.'], ['check', 'Troco na hora', 'Tenho número reserva', 0] ] }
     ],
     calc: function (r) {
-      var H = { 0: 0, 2: 4, 3: r.respostas.parado === 'Vários dias' ? 72 : 24 }[r._p.parado] || 0;
+      var N = r.numeros || 1, PRECO = 20.94;
+      var hoje = N * r.custo * 12, nv = N * PRECO * 12, eco = hoje - nv;
+      var dias = { 'Algumas horas': 0.25, 'Um dia': 1, 'Vários dias': 3 }[r.respostas.parado] || 0;
       var vezes = { 'Nenhuma': 0, 'Uma vez': 1, 'Duas ou três vezes': 2.5, 'Quatro ou mais': 4 }[r.respostas.perdas] || 0;
-      var porQueda = Math.round(r.conversas * H / 24), s = [];
-      if (porQueda) s.push([num(porQueda), 'conversas ficam sem resposta a cada número que cai']);
-      if (porQueda && vezes) s.push([num(porQueda * vezes), 'conversas paradas por ano, no ritmo do último ano']);
-      s.push([num(r.numeros), (r.numeros === 1 ? 'número' : 'números') + ' sem um reserva pronto para entrar']);
-      return { stats: s };
+      var parados = dias * vezes, s = [];
+      s.push([brl(hoje), 'por ano é o que você gasta hoje para manter ' + (N === 1 ? 'o seu número' : 'os seus ' + num(N) + ' números')]);
+      s.push([brl(nv), 'por ano com ' + (N === 1 ? 'um Número Virtual' : num(N) + ' Números Virtuais') + ', no plano anual (R$ 20,94 por mês cada)', 'bom']);
+      if (eco > 0) s.push([brl(eco), 'por ano a menos com o Número Virtual', 'bom']);
+      if (parados) s.push([parados < 1 ? Math.round(parados * 24) + ' h' : num(parados) + (parados < 2 ? ' dia' : ' dias'), 'por ano sem poder disparar, no ritmo do último ano']);
+      if (r.respostas.hoje === 'Compro chip físico') s.push([num(N), (N === 1 ? 'celular ligado' : 'celulares ligados') + ' só para manter os chips funcionando']);
+      return { titulo: 'Quanto você economiza', stats: s };
     },
-    vs: [['Número caiu, espera o chip chegar', 'Contrata outro pelo site e volta a atender'], ['O código só chega no aparelho do chip', 'O código chega no painel, é copiar e colar'], ['Número pessoal exposto no trabalho', 'Um número só para a empresa'], ['Um chip por aparelho', 'Todos os números num painel só']],
-    oferta: ['Tenha o seu Número Virtual', 'Escolha o DDD e receba o código de verificação direto no painel, sem chip. Volte a atender no mesmo dia.']
+    tabela: { cols: ['Número temporário', 'Chip físico', 'Número Virtual'], linhas: [
+      ['pessoa', 'De quem é', 'Compartilhado com outras pessoas', 'Seu, preso a um chip', 'Só seu, não é compartilhado'],
+      ['relogio', 'Quanto dura', 'Vence em minutos ou horas', 'Enquanto o chip estiver ativo', 'Seu enquanto a assinatura durar'],
+      ['repete', 'Código de novo', 'O app pede de novo e você perde o acesso', 'Chega no celular onde o chip está', 'Chega no mesmo número, no seu painel'],
+      ['celular', 'Precisa de celular', 'Não, mas o código fica à vista de qualquer um', 'Sim, um aparelho por chip', 'Não, o código chega no painel'],
+      ['mais', 'Número novo', 'Pega outro, sem garantia', 'Comprar o chip e esperar chegar', 'Contrata pelo site, na hora'],
+      ['lupa', 'DDD', 'Não escolhe', 'Do lugar onde comprou', 'Você escolhe, em todo o Brasil'],
+      ['dinheiro', 'Custo', 'Grátis ou por código', 'Chip mais plano ou recarga', 'R$ 20,94 por mês, no plano anual'] ] },
+    oferta: ['Tenha o seu Número Virtual', 'Escolha o DDD e receba o código de verificação direto no painel, sem chip. Volte a disparar no mesmo dia.']
   }
 };
 
@@ -349,6 +382,17 @@ function responder(p, valor, label, pts, achado, eco) {
 }
 function pergunta(p) {
   var h = insightHtml() + '<h1>' + p.q + '</h1>' + (p.sub ? '<p class="sub">' + p.sub + '</p>' : '<div style="height:12px"></div>');
+  if (p.tipo === 'cards' && p.multi) {
+    var marcados = (st.v[p.id] || []).slice();
+    h += '<div class="ops' + (p.g2 ? ' g2' : '') + '">' + p.ops.map(function (o, k) { return '<button type="button" aria-pressed="' + (marcados.indexOf(o[1]) >= 0) + '" class="op' + (marcados.indexOf(o[1]) >= 0 ? ' sel' : '') + '" data-k="' + k + '"><span class="ic">' + svg(o[0], 22) + '</span><span><b>' + esc(o[1]) + '</b>' + (o[2] ? '<small>' + esc(o[2]) + '</small>' : '') + '</span></button>'; }).join('') + '</div>' +
+      '<button class="btn" id="ok" type="button">Continuar</button>';
+    trocar(h);
+    var okm = document.getElementById('ok'), pintam = function () { okm.disabled = !marcados.length; okm.style.opacity = marcados.length ? 1 : .5; };
+    tela.querySelectorAll('.op').forEach(function (b) { b.onclick = function () { var o = p.ops[+b.dataset.k], j = marcados.indexOf(o[1]); if (j >= 0) marcados.splice(j, 1); else marcados.push(o[1]); b.classList.toggle('sel', j < 0); b.setAttribute('aria-pressed', j < 0); pintam(); }; });
+    pintam();
+    okm.onclick = function () { if (!marcados.length) return; var pts = 0; p.ops.forEach(function (o) { if (marcados.indexOf(o[1]) >= 0) pts = Math.max(pts, o[3]); }); responder(p, marcados.slice(), marcados.join(', '), pts, '', ''); st.i++; render(); };
+    return;
+  }
   if (p.tipo === 'cards') {
     h += '<div class="ops' + (p.g2 ? ' g2' : '') + '">' + p.ops.map(function (o, k) { return '<button type="button" class="op' + (st.label[p.id] === o[1] ? ' sel' : '') + '" data-k="' + k + '"><span class="ic">' + svg(o[0], 22) + '</span><span><b>' + esc(o[1]) + '</b>' + (o[2] ? '<small>' + esc(o[2]) + '</small>' : '') + '</span></button>'; }).join('') + '</div>';
     trocar(h);
@@ -430,11 +474,13 @@ function resultado() {
   var h = '<span class="tag">' + svg('lupa', 15, 2.4) + 'Seu diagnóstico</span><h1>' + esc(pn) + ', este é o retrato da sua operação.</h1><div style="height:8px"></div>' +
     '<div class="res-cab"><div class="gauge"><svg viewBox="0 0 200 110"><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#E6E8F0" stroke-width="16" stroke-linecap="round"/><path d="M20 100a80 80 0 0 1 ' + (gx - 20).toFixed(1) + ' ' + (gy - 100).toFixed(1) + '" fill="none" stroke="' + nivel[1] + '" stroke-width="16" stroke-linecap="round"/><circle cx="' + gx.toFixed(1) + '" cy="' + gy.toFixed(1) + '" r="9" fill="#fff" stroke="' + nivel[1] + '" stroke-width="4"/></svg><b>' + n + '</b><small>de 100</small></div>' +
     '<span class="risco" style="color:' + nivel[1] + ';background:' + nivel[2] + '">' + nivel[0] + ' na operação</span></div>' +
-    '<div class="sec-t">O tamanho do problema</div><div class="stats">' + c.stats.map(function (s) { return '<div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('') + '</div>';
+    '<div class="sec-t">' + (c.titulo || 'O tamanho do problema') + '</div><div class="stats">' + c.stats.map(function (s) { return '<div class="stat' + (s[2] ? ' ' + s[2] : '') + '"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('') + '</div>';
   if (c.jogo) h += '<div class="sec-t">Quanto está em jogo</div><div class="jogo"><small>Se <b id="jp">2%</b> desses leads que esperam virassem venda</small><div class="val" id="jv"></div><input type="range" id="jr" min="1" max="10" step="1" value="2" aria-label="Porcentagem de leads que virariam venda"><p class="nota">Arraste para simular. Conta feita só com as suas respostas: leads que esperam por mês, vezes a porcentagem, vezes o seu ticket médio.</p></div>';
   if (dores.length) h += '<div class="sec-t">O que mais pesa hoje</div><div class="dores">' + dores.map(function (d) { return '<div class="dor"><i>!</i><span>' + esc(d) + '</span></div>'; }).join('') + '</div>';
-  h += '<div class="sec-t">Como fica com o ' + esc(C.produto) + '</div><div class="vs"><div class="hoje"><h4>' + svg('x', 16, 3) + 'Hoje</h4><ul>' + C.vs.map(function (v) { return '<li>' + svg('x', 14, 3) + esc(v[0]) + '</li>'; }).join('') + '</ul></div><div class="com"><h4>' + svg('check', 16, 3) + 'Com a solução</h4><ul>' + C.vs.map(function (v) { return '<li>' + svg('check', 14, 3) + esc(v[1]) + '</li>'; }).join('') + '</ul></div></div>' +
-    '<div class="oferta"><h3>' + esc(C.oferta[0]) + '</h3><p>' + esc(C.oferta[1]) + '</p><button class="btn" id="ck" type="button">Quero resolver isso agora</button>' +
+  if (C.tabela) h += '<div class="sec-t">' + esc(C.tabela.cols[0]) + ', ' + esc(C.tabela.cols[1]).toLowerCase() + ' ou ' + esc(C.tabela.cols[2]) + '</div><div class="cmp" role="table" aria-label="Comparação"><div class="cmp-cab" role="row"><span role="columnheader"></span>' + C.tabela.cols.map(function (c, k) { return '<span role="columnheader" class="' + (k === 2 ? 'nos' : 'eles') + '">' + (k === 2 ? svg('check', 15, 3) : svg('x', 15, 3)) + esc(c) + '</span>'; }).join('') + '</div>' +
+    C.tabela.linhas.map(function (l) { return '<div class="cmp-lin" role="row"><span class="rot" role="rowheader">' + svg(l[0], 16) + esc(l[1]) + '</span><span role="cell" class="eles">' + esc(l[2]) + '</span><span role="cell" class="eles">' + esc(l[3]) + '</span><span role="cell" class="nos">' + esc(l[4]) + '</span></div>'; }).join('') + '</div>';
+  else h += '<div class="sec-t">Como fica com o ' + esc(C.produto) + '</div><div class="vs"><div class="hoje"><h4>' + svg('x', 16, 3) + 'Hoje</h4><ul>' + C.vs.map(function (v) { return '<li>' + svg('x', 14, 3) + esc(v[0]) + '</li>'; }).join('') + '</ul></div><div class="com"><h4>' + svg('check', 16, 3) + 'Com a solução</h4><ul>' + C.vs.map(function (v) { return '<li>' + svg('check', 14, 3) + esc(v[1]) + '</li>'; }).join('') + '</ul></div></div>';
+  h += '<div class="oferta"><h3>' + esc(C.oferta[0]) + '</h3><p>' + esc(C.oferta[1]) + '</p><button class="btn" id="ck" type="button">Quero resolver isso agora</button>' +
     (quente ? '<div class="qualif">' + svg('fone', 18) + 'Pelo seu diagnóstico, um especialista vai falar com você no WhatsApp para ajudar no primeiro passo.</div>' : '') + '<div class="aviso" id="aviso2" role="alert"></div></div>';
   trocar(h);
   if (c.jogo) { var jr = document.getElementById('jr'), up = function () { var p = +jr.value; document.getElementById('jp').textContent = p + '%'; document.getElementById('jv').textContent = brl(c.jogo.base * p / 100 * c.jogo.ticket) + ' por mês'; jr.style.setProperty('--p', ((p - 1) / 9 * 100) + '%'); }; jr.oninput = up; up(); }
