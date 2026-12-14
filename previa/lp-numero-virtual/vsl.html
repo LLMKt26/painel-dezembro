@@ -339,6 +339,26 @@
   @media (max-width:860px){.cobertura .wrap{grid-template-columns:1fr;gap:28px}.cobertura .btn{width:100%}.mapa-lista{position:relative;right:auto;bottom:auto;margin:-40px auto 0;max-width:320px}}
   @media (prefers-reduced-motion:reduce){.pino{animation:none}}
   .foot-aviso{margin:10px auto 0;font-size:11.5px;line-height:1.5;max-width:720px;opacity:.85}
+  /* quiz no padrão da Black November: uma pergunta por vez, contato no fim */
+  .qtopo{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .qbarra{height:6px;border-radius:9px;background:var(--line);margin:10px 0 20px;overflow:hidden}
+  .qbarra i{display:block;height:100%;width:0;background:var(--teal);border-radius:9px;transition:width .25s}
+  .qperg{font-size:22px;font-weight:700;color:var(--navy);line-height:1.25}
+  .qdica{color:var(--muted);font-size:15px;margin:6px 0 16px}
+  .qopts{display:grid;gap:10px}
+  .qopt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+  .qopt:hover,.qopt.sel{border-color:var(--teal);background:var(--teal-soft)}
+  .qopt svg{flex:none;width:18px;height:18px;color:var(--teal-ink)}
+  .qvolta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;background:none;border:0;font:inherit;font-size:14.5px;color:var(--muted);cursor:pointer;padding:4px 0}
+  .qaceite{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13.5px;color:var(--muted);line-height:1.45;cursor:pointer}
+  .qaceite input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--purple)}
+  .qaceite a{color:var(--navy)}
+  .qseg{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+  .ok-crm{text-align:center;padding:12px 4px}
+  .ok-crm i{width:56px;height:56px;border-radius:50%;background:var(--teal-soft,#E8FAF6);color:var(--teal-ink,#077E70);display:grid;place-items:center;margin:0 auto 14px}
+  .ok-crm i svg{width:28px;height:28px}
+  .ok-crm h3{margin:0 0 8px}
+  .ok-crm p{color:var(--muted);margin:0}
 
   /* variante com VSL: vídeo no lugar da ilustração do topo */
   .vsl{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:radial-gradient(120% 120% at 80% 0%,#1E3B3F 0%,#0B0B0F 70%);box-shadow:0 30px 60px -28px rgba(20,20,45,.55)}
@@ -495,22 +515,7 @@
         </ul>
       </div>
       <form id="form" novalidate>
-        <h3>Falta pouco para ter o seu número</h3>
-        <p style="color:var(--muted);font-size:15px">Preencha e siga para o pagamento.</p>
-        <label for="nome">Nome</label>
-        <input id="nome" name="nome" type="text" autocomplete="name" required>
-        <label for="whats">WhatsApp</label>
-        <input id="whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required>
-        <label for="email">E-mail</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
-        <label for="qtd">Quantos números você precisa?</label>
-        <select id="qtd" name="quantidade" required>
-          <option value="1">1 número</option>
-          <option value="2-5">De 2 a 5 números</option>
-          <option value="6-20">De 6 a 20 números</option>
-          <option value="21+">Mais de 20 números</option>
-        </select>
-        <button class="btn" type="submit">Ir para o pagamento</button>
+        <div id="quiz" aria-live="polite"></div>
         <div id="aviso" role="alert"></div>
       </form>
     </div>
@@ -549,36 +554,104 @@ var CHECKOUT = { anual: "../checkout/checkout-numero-virtual.html", mensal: "../
 var CRM_ENDPOINT = "";
 
 (function(){
-  var form = document.getElementById('form'), aviso = document.getElementById('aviso'), fixa = document.getElementById('fixa');
-  var whats = document.getElementById('whats');
-  whats.addEventListener('input', function(){
-    var d = whats.value.replace(/\D/g,'').slice(0,11), o = '';
-    if (d.length > 0) o = '(' + d.slice(0,2);
-    if (d.length >= 3) o += ') ' + d.slice(2, d.length > 10 ? 7 : 6);
-    if (d.length >= 7) o += '-' + d.slice(d.length > 10 ? 7 : 6);
-    whats.value = o;
-  });
-  // barra fixa no celular some quando a seção de compra está na tela
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function(e){ fixa.classList.toggle('on', !e[0].isIntersecting); }, {threshold: .15}).observe(document.getElementById('contratar'));
+  /* ===== Quiz no padrão da Black November: as perguntas primeiro (1 toque cada), o contato no fim ===== */
+  var PRODUTO = 'numero-virtual', BOTAO = 'Quero o meu número', TITULO = 'Falta pouco para ter o seu número';
+  /* valores exatos que o CRM usa nos campos da Black (vende_pela_internet, area_atuacao, volume_leads, dor) */
+  var CRM_VENDE={"Sim":"Sim","Ainda Não":"Ainda não","Não":"Não vendo","Outro":"Ainda não"};
+  var CRM_VOLUME={"Menos de 1k":"Abaixo de 3k","1k a 3k":"Abaixo de 3k"};
+  var CRM_AREA={"Infoproduto":"Infoproduto","Agencia de Marketing":"Agência de Marketing","E-Commerce":"E-commerce","Produto fisico":"Produto físico","Software/Plataforma":"Software / Plataforma","Varejo":"Varejo","Serviços":"Serviços","Igaming":"iGaming","Politica":"Política / Governo / Licitações","Outros":"Outros"};
+  var CRM_DOR={"Comparecimento":"Comparecimento nas lives","Recuperação de vendas":"Recuperação de vendas","Prospecção":"Prospecção / reativar base","Outros":"Outro objetivo"};
+  /* ICP: quem a campanha quer achar. Marca o evento LeadICP no pixel. */
+  var AREAS_ICP=["Infoproduto","Agencia de Marketing","E-Commerce","Igaming"];
+  var PERGUNTAS=[
+    {k:"vende",q:"Você já vende pela internet?",h:"Escolha a opção que melhor descreve hoje.",o:[["Sim","Sim, já vendo na internet"],["Ainda Não","Já vendo, mas não na internet"],["Não","Ainda não vendo"],["Outro","Outro"]]},
+    {k:"area",q:"Qual é a sua área de atuação?",h:"O segmento principal do seu negócio.",o:[["Infoproduto","Infoproduto"],["Agencia de Marketing","Agência de Marketing"],["E-Commerce","E-commerce"],["Produto fisico","Produto físico"],["Software/Plataforma","Software / Plataforma"],["Varejo","Varejo"],["Serviços","Serviços"],["Igaming","iGaming"],["Politica","Política / Governo / Licitações"],["Outros","Outros"]]},
+    {k:"volume",q:"Quantos leads você capta por campanha?",h:"Pense na média de leads de um lançamento ou campanha sua.",o:[["Menos de 1k","Menos de 1 mil"],["1k a 3k","De 1 mil a 3 mil"],["3k a 5k","De 3 mil a 5 mil"],["5k a 15k","De 5 mil a 15 mil"],["15k a 50k","De 15 mil a 50 mil"],["50k a 100k","De 50 mil a 100 mil"]]},
+    {k:"dor",q:"O que você mais precisa resolver hoje?",h:"Onde está o maior gargalo hoje.",o:[["Comparecimento","Comparecimento nas lives"],["Recuperação de vendas","Recuperação de vendas"],["Prospecção","Prospecção / reativar base"],["Outros","Outro objetivo"]]}
+  ];
+  PERGUNTAS.push({k:"quantidade",q:"Quantos números você precisa?",h:"Conte os números que a sua operação usa hoje.",o:[["1","1 número"],["2-5","De 2 a 5 números"],["6-20","De 6 a 20 números"],["21+","Mais de 20 números"]]});
+  var SETA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+  var VOLTA='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
+  var CONTATO=PERGUNTAS.length, passo=0, resp={}, contato={}, enviando=false;
+  var form=document.getElementById('form'), quiz=document.getElementById('quiz'), aviso=document.getElementById('aviso');
+  var fixa=document.getElementById('fixa');
+  /* barra fixa no celular some quando a seção de compra está na tela */
+  if(fixa&&'IntersectionObserver' in window){new IntersectionObserver(function(e){fixa.classList.toggle('on',!e[0].isIntersecting);},{threshold:.15}).observe(document.getElementById('contratar'));}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function mascara(v){var d=normTel(v);if(!d)return'';if(d.length<3)return'('+d;if(d.length<7)return'('+d.slice(0,2)+') '+d.slice(2);if(d.length<11)return'('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);return'('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);}
+  function topo(){
+    var rot=passo===CONTATO?'Último passo':'Pergunta '+(passo+1)+' de '+PERGUNTAS.length;
+    return '<div class="qtopo"><span>'+rot+'</span></div><div class="qbarra"><i style="width:'+Math.round((passo+1)/(PERGUNTAS.length+1)*100)+'%"></i></div>';
   }
-  form.addEventListener('submit', function(ev){
-    ev.preventDefault(); aviso.textContent = '';
-    var nome = form.nome.value.trim(), tel = whats.value.replace(/\D/g,''), email = form.email.value.trim();
-    if (nome.length < 2) { aviso.textContent = 'Digite o seu nome.'; form.nome.focus(); return; }
-    if (tel.length < 10) { aviso.textContent = 'Digite o WhatsApp com DDD.'; whats.focus(); return; }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { aviso.textContent = 'Digite um e-mail válido.'; form.email.focus(); return; }
-    var plano = document.querySelector('input[name=plano]:checked').value;
-    var destino = CHECKOUT[plano];
-    var q = new URLSearchParams(location.search), utm = {};
-    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ if (q.get(k)) utm[k] = q.get(k); });
-    var lead = { nome: nome, whatsapp: tel, email: email, quantidade: form.quantidade.value, plano: plano, produto: 'numero-virtual', landing_url: location.origin + location.pathname, utm: utm };
-    if (window.fbq) fbq('track', 'Lead', {content_name: 'numero-virtual', content_category: plano});
-    var ir = function(){ if (destino) { if (window.fbq) fbq('track','InitiateCheckout',{content_name:'numero-virtual'}); location.href = destino; return; } else aviso.textContent = 'V1 de revisão: falta configurar o link do checkout.'; };
-    if (CRM_ENDPOINT) {
-      fetch(CRM_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(crmPayload(lead)), keepalive: true}).then(ir, ir);
-    } else ir();
+  function mostra(){
+    aviso.textContent='';
+    var h=topo();
+    if(passo===CONTATO){
+      h+='<h3>'+TITULO+'</h3><p style="color:var(--muted);font-size:15px">Preencha e um especialista da LigueLead fala com você no WhatsApp.</p>'+
+        '<label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" required>'+
+        '<label for="whats">WhatsApp</label><input id="whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required>'+
+        '<label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required>'+
+        '<div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden"><label>Não preencha este campo<input id="qHp" type="text" tabindex="-1" autocomplete="off"></label></div>'+
+        '<label class="qaceite"><input id="qAceite" type="checkbox"><span>Concordo em receber o contato da LigueLead e com o tratamento dos meus dados conforme a <a href="https://liguelead.com.br/politica-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>'+
+        '<button class="btn" type="submit">'+BOTAO+'</button><div class="qseg">Seus dados não são compartilhados com ninguém.</div>'+
+        '<button type="button" class="qvolta" id="qVolta">'+VOLTA+'Voltar</button>';
+      quiz.innerHTML=h;
+      var w=document.getElementById('whats');
+      w.addEventListener('input',function(){w.value=mascara(w.value);});
+      if(contato.nome)document.getElementById('nome').value=contato.nome;
+      if(contato.wpp)w.value=contato.wpp;
+      if(contato.email)document.getElementById('email').value=contato.email;
+    } else {
+      var P=PERGUNTAS[passo];
+      h+='<div class="qperg">'+P.q+'</div><div class="qdica">'+P.h+'</div><div class="qopts">';
+      P.o.forEach(function(o){h+='<button type="button" class="qopt'+(resp[P.k]===o[0]?' sel':'')+'" data-v="'+esc(o[0])+'"><span>'+o[1]+'</span>'+SETA+'</button>';});
+      h+='</div>'+(passo>0?'<button type="button" class="qvolta" id="qVolta">'+VOLTA+'Voltar</button>':'');
+      quiz.innerHTML=h;
+      [].forEach.call(quiz.querySelectorAll('.qopt'),function(b){b.addEventListener('click',function(){
+        resp[P.k]=b.getAttribute('data-v');
+        if(window.clarity){try{clarity('event','quiz_'+P.k);}catch(_){}}
+        passo++;mostra();naTela();
+      });});
+    }
+    var v=document.getElementById('qVolta');
+    if(v)v.addEventListener('click',function(){guarda();passo--;mostra();naTela();});
+  }
+  function guarda(){var n=document.getElementById('nome');if(n){contato.nome=n.value;contato.wpp=document.getElementById('whats').value;contato.email=document.getElementById('email').value;}}
+  /* no celular a altura do card muda a cada pergunta: mantém o topo dele na tela */
+  function naTela(){var r=form.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*0.5){window.scrollTo({top:window.scrollY+r.top-12,behavior:'smooth'});}}
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();aviso.textContent='';
+    if(passo!==CONTATO||enviando)return;
+    var nome=document.getElementById('nome').value.trim(),w=document.getElementById('whats'),tel=normTel(w.value),email=document.getElementById('email').value.trim();
+    if(nome.length<2){aviso.textContent='Digite o seu nome.';document.getElementById('nome').focus();return;}
+    if(!telOk(tel)){aviso.textContent='Confira o WhatsApp: DDD + número com 9 dígitos, como (11) 99999-9999.';w.focus();return;}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){aviso.textContent='Digite um e-mail válido.';document.getElementById('email').focus();return;}
+    if(!document.getElementById('qAceite').checked){aviso.textContent='Para enviar, marque o aceite de contato e da Política de Privacidade.';return;}
+    if(!CRM_ENDPOINT){aviso.textContent='Falta configurar o envio para o CRM.';return;}
+    var area=CRM_AREA[resp.area]||resp.area||'', icp=AREAS_ICP.indexOf(resp.area)>-1;
+    var data={nome:nome,email:email,whatsapp:tel,produto:PRODUTO,
+      vende_pela_internet:CRM_VENDE[resp.vende]||resp.vende||'',area_atuacao:area,
+      volume_leads:CRM_VOLUME[resp.volume]||resp.volume||'',dor:CRM_DOR[resp.dor]||resp.dor||'',landing_url:location.origin+location.pathname};
+    data.quantidade=resp.quantidade||'';var pl=document.querySelector('input[name=plano]:checked');if(pl)data.plano=pl.value;
+    var corpo=crmPayload(data);corpo.consentGiven=true;corpo._website_url=(document.getElementById('qHp')||{}).value||'';
+    var eventId='lead_'+Date.now()+'_'+Math.floor(Math.random()*1e6); /* mesmo id no navegador e no servidor: o Meta não conta duas vezes */
+    var btn=form.querySelector('button[type=submit]');
+    btn.disabled=true;btn.textContent='Enviando...';enviando=true;
+    fetch(CRM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)})
+      .then(function(r){if(!r.ok)throw r.status;return r.json().catch(function(){return {};});})
+      .then(function(){
+        if(window.fbq){
+          fbq('track','Lead',{content_name:PRODUTO,content_category:area},{eventID:eventId});
+          if(icp)fbq('trackCustom','LeadICP',{content_name:PRODUTO,content_category:area},{eventID:eventId+'_icp'});
+        }
+        if(window.gtag)gtag('event','generate_lead',{produto:PRODUTO,area:area,icp:icp});
+        if(window.clarity){try{clarity('event','lead_enviado');if(icp)clarity('event','lead_icp');}catch(_){}}
+        var pn=nome.split(' ')[0];
+        form.innerHTML='<div class="ok-crm" role="status"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><h3>Pronto, '+esc(pn)+'!</h3><p>Recebemos os seus dados. Um especialista da LigueLead vai falar com você no WhatsApp.</p></div>';
+      })
+      .catch(function(){enviando=false;btn.disabled=false;btn.textContent=BOTAO;aviso.textContent='Não deu para enviar agora. Tente de novo em instantes.';});
   });
+  mostra();
 })();
 
 /* Formato do CRM (o mesmo da LP da Black): data com as respostas, utmParams com UTMs, cookies do Meta e página. */
@@ -587,7 +660,7 @@ function crmPayload(lead){
   var data={}; Object.keys(lead).forEach(function(k){ if(k==='utm'||k==='contato'||k==='respostas') return; data[k]=typeof lead[k]==='object'?JSON.stringify(lead[k]):String(lead[k]); });
   if(lead.contato){ data.nome=lead.contato.nome; data.email=lead.contato.email; data.whatsapp=lead.contato.whatsapp; }
   if(lead.respostas){ Object.keys(lead.respostas).forEach(function(k){ data['resp_'+k]=lead.respostas[k]; }); }
-  return { data:data, utmParams:{ utm_source:q.get('utm_source')||'', utm_medium:q.get('utm_medium')||'', utm_campaign:q.get('utm_campaign')||'', utm_content:q.get('utm_content')||'', utm_term:q.get('utm_term')||'', fbclid:q.get('fbclid')||'', gclid:q.get('gclid')||'', _fbc:ck('_fbc'), _fbp:ck('_fbp'), landing_url:location.href, referrer:document.referrer }, consentGiven:true };
+  return { data:data, utmParams:{ utm_source:q.get('utm_source')||'', utm_medium:q.get('utm_medium')||'', utm_campaign:q.get('utm_campaign')||'', utm_content:q.get('utm_content')||'', utm_term:q.get('utm_term')||'', utm_id:q.get('utm_id')||'', fbclid:q.get('fbclid')||'', gclid:q.get('gclid')||'', _fbc:ck('_fbc'), _fbp:ck('_fbp'), landing_url:location.href, referrer:document.referrer }, consentGiven:true };
 }
 </script>
 <script>
