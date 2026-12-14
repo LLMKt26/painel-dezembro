@@ -194,9 +194,12 @@ function desenhar(d) {
 
   $('sFeitos').textContent = 'Já está pronto nesta fase (' + feitos.length + ')';
   $('feitos').innerHTML = feitos.length ? feitos.map(t => '<li><span>' + esc(t.titulo) + '</span><small>' + esc(t.nota || '') + '</small></li>').join('') : '<li><span>Nada ainda.</span></li>';
-  $('atalhos').innerHTML = (d.links || []).map(l => '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + '</a>').join('') +
-    (d.funis || []).map(f => '<a href="' + esc(f.etapas.lp.link) + '" target="_blank" rel="noopener">LP: ' + esc(f.produto) + '</a>').join('');
-  $('dLinks').hidden = fase.id !== 1;
+  const linksFase = fase.id === 1 ? [] : (fase.links || []);
+  $('atalhos').innerHTML = fase.id === 1 ? (d.links || []).map(l => '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + '</a>').join('') +
+    (d.funis || []).map(f => '<a href="' + esc(f.etapas.lp.link) + '" target="_blank" rel="noopener">LP: ' + esc(f.produto) + '</a>').join('')
+    : linksFase.map(l => '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + '</a>').join('');
+  $('dLinks').hidden = fase.id !== 1 && !linksFase.length;
+  if (linksFase.length) $('dLinks').open = true;
   $('dCk').hidden = fase.id !== 1 || !(d.checkouts || []).length;
   if (!$('ckTabs').dataset.ok && (d.checkouts || []).length) {
     $('ckTabs').innerHTML = d.checkouts.map((c, i) => '<button type="button" data-src="' + esc(c[1]) + '" aria-pressed="' + (i === 0) + '">' + esc(c[0]) + '</button>').join('');
