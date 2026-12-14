@@ -306,13 +306,6 @@
     th,td{padding:12px 10px;font-size:14.5px}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-  /* variante com VSL */
-  .vsl{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:radial-gradient(120% 120% at 80% 0%,#1E3B3F 0%,#0B0B0F 70%);box-shadow:0 30px 60px -28px rgba(20,20,45,.55)}
-  .vsl iframe,.vsl video{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .vsl .pos{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:20px}
-  .vsl .play{width:84px;height:84px;border-radius:50%;background:var(--teal);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(27,204,174,.18)}
-  .vsl .pos small{font-size:14px;color:#A3A7B3}
   /* mockup sem fundo, flutuando */
   .hero .cena{background:none;box-shadow:none}
   .hero .cena::before{display:none}
@@ -346,6 +339,14 @@
   @media (max-width:860px){.cobertura .wrap{grid-template-columns:1fr;gap:28px}.cobertura .btn{width:100%}.mapa-lista{position:relative;right:auto;bottom:auto;margin:-40px auto 0;max-width:320px}}
   @media (prefers-reduced-motion:reduce){.pino{animation:none}}
   .foot-aviso{margin:10px auto 0;font-size:11.5px;line-height:1.5;max-width:720px;opacity:.85}
+
+  /* variante com VSL: vídeo no lugar da ilustração do topo */
+  .vsl{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:radial-gradient(120% 120% at 80% 0%,#1E3B3F 0%,#0B0B0F 70%);box-shadow:0 30px 60px -28px rgba(20,20,45,.55)}
+  .vsl iframe,.vsl video{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vsl .pos{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:20px}
+  .vsl .play{width:84px;height:84px;border-radius:50%;background:var(--teal);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(27,204,174,.18)}
+  .vsl .pos small{font-size:14px;color:#A3A7B3}
+  @media (max-width:860px){.hero .vsl{order:3;margin:24px 0 4px;border-radius:18px}}
 </style>
 </head>
 <body><div style="background:#FFF7E0;color:#7A5A00;font:600 12.5px Inter,system-ui,sans-serif;text-align:center;padding:6px 12px;border-bottom:1px solid #F1E0A8">Prévia para revisão interna. Não é a página publicada.</div>
@@ -589,11 +590,17 @@ function crmPayload(lead){
   return { data:data, utmParams:{ utm_source:q.get('utm_source')||'', utm_medium:q.get('utm_medium')||'', utm_campaign:q.get('utm_campaign')||'', utm_content:q.get('utm_content')||'', utm_term:q.get('utm_term')||'', fbclid:q.get('fbclid')||'', gclid:q.get('gclid')||'', _fbc:ck('_fbc'), _fbp:ck('_fbp'), landing_url:location.href, referrer:document.referrer }, consentGiven:true };
 }
 </script>
-
 <script>
 /* VSL_URL: link do vídeo (YouTube, Vimeo ou .mp4). Vazio = mostra a capa "Vídeo em gravação". */
 var VSL_URL = "";
-(function(){ if(!VSL_URL) return; var b=document.getElementById("vsl"); var yt=VSL_URL.match(/(?:youtu.be/|v=)([w-]{11})/); if(/.mp4(?|$)/.test(VSL_URL)) b.innerHTML="<video controls playsinline preload=\"metadata\" src=\""+VSL_URL+"\"></video>"; else b.innerHTML="<iframe allow=\"autoplay; fullscreen\" allowfullscreen src=\""+(yt?"https://www.youtube.com/embed/"+yt[1]+"?rel=0":VSL_URL)+"\"></iframe>"; })();
+(function(){
+  if (!VSL_URL) return;
+  var b = document.getElementById("vsl");
+  var yt = VSL_URL.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+  var vm = VSL_URL.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (/\.mp4(\?|$)/i.test(VSL_URL)) b.innerHTML = '<video controls playsinline preload="metadata" src="' + VSL_URL + '"></video>';
+  else b.innerHTML = '<iframe allow="autoplay; fullscreen; picture-in-picture" allowfullscreen src="' + (yt ? "https://www.youtube.com/embed/" + yt[1] + "?rel=0&modestbranding=1" : vm ? "https://player.vimeo.com/video/" + vm[1] : VSL_URL) + '"></iframe>';
+})();
 </script>
 </body>
 </html>

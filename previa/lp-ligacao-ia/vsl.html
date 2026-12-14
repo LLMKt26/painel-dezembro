@@ -271,6 +271,25 @@
   form .btn{width:100%;margin-top:22px}
   #aviso{margin-top:12px;font-size:14.5px;font-weight:500;color:#B3261E;min-height:20px}
 
+  /* dobra do dado */
+  .dado{background:var(--navy);color:#E6E7F2}
+  .dado h2{color:#fff}.dado h2 b{color:var(--teal)}
+  .dado .sub-sec{color:#C5C7DB}
+  .dado .label{background:rgba(255,255,255,.1);color:#fff}
+  .dados{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+  .dd{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:24px}
+  .dd b{display:block;font-size:56px;line-height:1;color:var(--teal);margin-bottom:12px}
+  .dd span{font-size:16px;line-height:1.45;color:#E6E7F2}
+  .fonte{margin-top:20px;font-size:13px;color:#A9ACC6}
+  /* receber ligação */
+  .demo{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:var(--teal-soft);border:1px solid #CFF3EB;border-radius:22px;padding:28px}
+  .demo h3{font-size:24px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .demo-copy p{margin:0 0 18px}
+  .demo-form{margin:0}
+  .demo-ok{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+  #demoAviso{margin-top:8px;font-size:14.5px;font-weight:500;min-height:20px}
+  @media (max-width:860px){.dados{grid-template-columns:1fr}.dd b{font-size:46px}.demo{grid-template-columns:1fr;padding:22px}.demo .btn{width:100%}}
+
   /* dobra 5 */
   .faq{max-width:780px;margin:32px auto 0}
   details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 22px;margin-bottom:12px}
@@ -282,15 +301,20 @@
   .fecho{text-align:center;margin-top:44px}
   footer{padding:28px 0 96px;color:var(--muted);font-size:13.5px;text-align:center}
 
-  .fixa{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 16px;display:none;z-index:5}
-  .fixa .btn{width:100%;padding:14px}
 
   @media (max-width:860px){
     section{padding:52px 0}
     .hero .wrap,.duas,.compra{grid-template-columns:1fr;gap:32px}
     .passos{grid-template-columns:1fr}
     .hero .btn{width:100%}
-    .fixa.on{display:block}
+    .hero .wrap:first-child{gap:0}
+    .hero .wrap:first-child > div:first-child{display:contents}
+    .hero .label{order:1;justify-self:start}
+    .hero h1{order:2}
+    .hero .cena{order:3;margin:24px 0 4px}
+    .hero p.lead{order:4}
+    .hero .btn{order:5}
+    .hero p.sub{order:6}
     .cena{min-height:0;padding:30px 0 176px;border-radius:26px}
     .fone{margin:0 auto;width:248px}
     .flut{right:50%;transform:translateX(50%);top:auto;bottom:24px;width:min(290px,88%);padding:14px 16px}
@@ -392,13 +416,19 @@
     .ui.alo main{zoom:1.85;padding:2cqw 2.2cqw}
     .ui.alo .kpis,.ui.alo .cols{grid-template-columns:1fr 1fr}
   }
-
-  /* variante com VSL */
-  .vsl{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:radial-gradient(120% 120% at 80% 0%,#1E3B3F 0%,#0B0B0F 70%);box-shadow:0 30px 60px -28px rgba(20,20,45,.55)}
-  .vsl iframe,.vsl video{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .vsl .pos{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:20px}
-  .vsl .play{width:84px;height:84px;border-radius:50%;background:var(--teal);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(27,204,174,.18)}
-  .vsl .pos small{font-size:14px;color:#A3A7B3}
+  /* clientes */
+  .clientes{overflow:hidden}
+  .cl-faixa{margin-top:32px;overflow:hidden;padding:4px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .cl-trilho{display:flex;gap:14px;width:max-content;align-items:center;animation:clientes 70s linear infinite}
+  .cl-faixa:hover .cl-trilho{animation-play-state:paused}
+  @keyframes clientes{to{transform:translateX(calc(-50% - 7px))}}
+  @media (prefers-reduced-motion:reduce){.cl-trilho{animation:none}}
+  .cl-p{display:flex;align-items:center;gap:12px;padding:8px 20px 8px 8px;background:var(--card);border:1px solid var(--line);border-radius:99px;white-space:nowrap}
+  .cl-p img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+  .cl-p b{display:block;font-size:15px;color:var(--navy);line-height:1.15}
+  .cl-p small{display:block;font-size:12px;color:var(--teal-ink);margin-top:2px}
+  .cl-e{height:68px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .cl-e img{display:block;height:100%;width:auto}
   /* mockup sem fundo, flutuando */
   .hero .cena{background:none;box-shadow:none}
   .hero .cena::before{display:none}
@@ -406,6 +436,16 @@
   .foot-links a{color:var(--navy,#262655);font-weight:600;text-decoration:underline;text-underline-offset:3px}
   .foot-meta{margin:0;font-size:12.5px}
   .foot-aviso{margin:10px auto 0;font-size:11.5px;line-height:1.5;max-width:720px;opacity:.85}
+  .cl-trilho{will-change:transform;backface-visibility:hidden}
+  .cl-trilho>*{flex:none}
+
+  /* variante com VSL: vídeo no lugar da ilustração do topo */
+  .vsl{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:radial-gradient(120% 120% at 80% 0%,#1E3B3F 0%,#0B0B0F 70%);box-shadow:0 30px 60px -28px rgba(20,20,45,.55)}
+  .vsl iframe,.vsl video{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vsl .pos{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:20px}
+  .vsl .play{width:84px;height:84px;border-radius:50%;background:var(--teal);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(27,204,174,.18)}
+  .vsl .pos small{font-size:14px;color:#A3A7B3}
+  @media (max-width:860px){.hero .vsl{order:3;margin:24px 0 4px;border-radius:18px}}
 </style>
 </head>
 <body><div style="background:#FFF7E0;color:#7A5A00;font:600 12.5px Inter,system-ui,sans-serif;text-align:center;padding:6px 12px;border-bottom:1px solid #F1E0A8">Prévia para revisão interna. Não é a página publicada.</div>
@@ -423,12 +463,12 @@
   <div class="wrap">
     <div>
       <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ALÔ, ligação com IA</span>
-      <h1>Seu time só atende quem <b>já quer comprar.</b></h1>
+      <h1>Venda mais qualificando seus leads, <b>antes mesmo de passar para o seu time comercial.</b></h1>
       <p class="lead">A ALÔ liga para os seus leads com voz de IA, conversa, qualifica e passa para o seu time quem está pronto.</p>
       <a class="btn" href="#comecar" data-cta="topo">Quero meu agente de voz</a>
       <p class="sub">Você configura em minutos, sem programador.</p>
     </div>
-    <div class="vsl" id="vsl"><div class="pos"><span class="play"><svg width="34" height="34" viewBox="0 0 24 24" fill="#04332C"><path d="M8 5v14l11-7z"/></svg></span><b>Assista antes de contratar</b><small>Vídeo em gravação</small></div></div>
+    <div class="vsl" id="vsl"><div class="pos"><span class="play"><svg width="34" height="34" viewBox="0 0 24 24" fill="#04332C"><path d="M8 5v14l11-7z"/></svg></span><b>Assista antes de criar sua conta</b><small>Vídeo em gravação</small></div></div>
   </div>
   <div class="wrap">
     <div class="fatos">
@@ -444,7 +484,7 @@
 <section class="alt">
   <div class="wrap">
     <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Como funciona</span>
-    <h2>Do contato ao lead pronto <b>em 4 passos.</b></h2>
+    <h2>Do contato ao lead pronto <b>em 4 passos simples.</b></h2>
     <div class="mac" role="img" aria-label="Painel da ALÔ na tela de campanha, com as ligações separadas em aguardando, em andamento, atendido e não atendido">
       <div class="tampa"><div class="tela"><div class="ui alo" aria-hidden="true">
         <aside><div class="lg"><b>A</b>ALÔ</div><span>Dashboard</span><span>Contatos</span><span>Tags</span><span>Agentes</span><span>Skills</span><span class="on">Campanhas</span><span>Integrações</span><span>Usuários</span><span>Saldo</span></aside>
@@ -464,10 +504,25 @@
     <p class="legenda">Painel da ALÔ, na tela de campanha. Nomes e números ilustrativos.</p>
     <div class="passos quatro">
       <div class="passo"><div class="n">1</div><h3>Suba seus contatos</h3><p>Importe a lista e organize por tags.</p></div>
-      <div class="passo"><div class="n">2</div><h3>Crie o agente</h3><p>Escolha a voz e escreva o roteiro. Um assistente de IA ajuda.</p></div>
+      <div class="passo"><div class="n">2</div><h3>Crie o agente</h3><p>Escolha a voz e crie o roteiro com a ajuda de uma assistente de IA especializada.</p></div>
       <div class="passo"><div class="n">3</div><h3>Lance a campanha</h3><p>Defina tentativas, intervalo e horário permitido.</p></div>
       <div class="passo"><div class="n">4</div><h3>Acompanhe ao vivo</h3><p>Gravação, transcrição e nota de cada lead no painel.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- DOBRA: tempo de resposta (dado de pesquisa) -->
+<section class="dado">
+  <div class="wrap">
+    <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tempo de resposta</span>
+    <h2>Quem liga primeiro <b>vende mais.</b></h2>
+    <p class="sub-sec">Um estudo da Harvard Business Review mediu quanto tempo as empresas levam para responder um lead que chega pelo site. A diferença está na primeira hora.</p>
+    <div class="dados">
+      <div class="dd"><b>7x</b><span>mais chance de qualificar o lead para quem faz contato em até 1 hora, contra quem espera uma hora a mais</span></div>
+      <div class="dd"><b>60x</b><span>mais chance de qualificar o lead do que quem espera 24 horas ou mais para responder</span></div>
+      <div class="dd"><b>23%</b><span>das empresas avaliadas nunca responderam o lead</span></div>
+    </div>
+    <p class="fonte">Fonte: James B. Oldroyd, Kristina McElheran e David Elkington, "The Short Life of Online Sales Leads", Harvard Business Review, 2011.</p>
   </div>
 </section>
 
@@ -483,11 +538,13 @@
       <div class="lin" role="row"><div class="rot" role="rowheader"><svg class="ri" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9M10 18V5M16 18v-7M22 18H2"/></svg><span>Capacidade</span></div><div class="ruim" role="cell"><svg class="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Uma ligação por vez</span></div><div class="bom" role="cell"><svg class="v" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Muitas ligações ao mesmo tempo</span></div></div>
       <div class="lin" role="row"><div class="rot" role="rowheader"><svg class="ri" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg><span>Retorno ao lead</span></div><div class="ruim" role="cell"><svg class="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Esquece de retornar e a cadência morre</span></div><div class="bom" role="cell"><svg class="v" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tenta de novo sozinha, no intervalo e frequência que você decidir</span></div></div>
       <div class="lin" role="row"><div class="rot" role="rowheader"><svg class="ri" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Registro</span></div><div class="ruim" role="cell"><svg class="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Anota pela metade, anota em qualquer lugar, menos no CRM</span></div><div class="bom" role="cell"><svg class="v" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Grava, transcreve e dá nota para cada conversa</span></div></div>
+      <div class="lin" role="row"><div class="rot" role="rowheader"><svg class="ri" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg><span>Influência</span></div><div class="ruim" role="cell"><svg class="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Oscilação de humor e problemas pessoais influenciam a produtividade no dia a dia. Se frustra com feedback e não sabe lidar com rejeição.</span></div><div class="bom" role="cell"><svg class="v" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Segue o roteiro à risca, contorna objeções sem frustração e analisa em tempo real, com decisões racionais baseadas em dados.</span></div></div>
+      <div class="lin" role="row"><div class="rot" role="rowheader"><svg class="ri" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-.8-1.5-1.3-2.8-1.3-1.6 0-2.8.8-2.8 2s1.1 1.7 2.8 2.1 2.8.9 2.8 2.1-1.2 2-2.8 2c-1.4 0-2.5-.6-3-1.5M12 6v1.9M12 16.1V18"/></svg><span>Custo vs. investimento</span></div><div class="ruim" role="cell"><svg class="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Salário mais tributos e impostos CLT, 13º, férias, hora extra, comissão e benefícios.</span></div><div class="bom" role="cell"><svg class="v" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Não paga salário, sem 13º, sem férias, sem hora extra, sem comissão e sem benefícios. Só alegria.</span></div></div>
     </div>
     <div class="comp-m">
-      <div class="cm ruim"><h3><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></i>Só com atendente</h3><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Trabalha 8 horas por dia, folga e tira férias</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Uma ligação por vez</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Esquece de retornar e a cadência morre</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Anota pela metade, anota em qualquer lugar, menos no CRM</span></li></ul></div>
+      <div class="cm ruim"><h3><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></i>Só com atendente</h3><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Trabalha 8 horas por dia, folga e tira férias</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Uma ligação por vez</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Esquece de retornar e a cadência morre</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Anota pela metade, anota em qualquer lugar, menos no CRM</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Oscilação de humor e problemas pessoais influenciam a produtividade no dia a dia. Se frustra com feedback e não sabe lidar com rejeição.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Salário mais tributos e impostos CLT, 13º, férias, hora extra, comissão e benefícios.</span></li></ul></div>
       <span class="vs">VS</span>
-      <div class="cm bom"><h3><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Com a ALÔ<em>Recomendado</em></h3><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Todos os dias, das 08h às 22h. Sem corpo mole, sem causa trabalhista, sem reclamação, sem desculpa!</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Muitas ligações ao mesmo tempo</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tenta de novo sozinha, no intervalo e frequência que você decidir</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Grava, transcreve e dá nota para cada conversa</span></li></ul></div>
+      <div class="cm bom"><h3><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Com a ALÔ<em>Recomendado</em></h3><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Todos os dias, das 08h às 22h. Sem corpo mole, sem causa trabalhista, sem reclamação, sem desculpa!</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Muitas ligações ao mesmo tempo</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tenta de novo sozinha, no intervalo e frequência que você decidir</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Grava, transcreve e dá nota para cada conversa</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Segue o roteiro à risca, contorna objeções sem frustração e analisa em tempo real, com decisões racionais baseadas em dados.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Não paga salário, sem 13º, sem férias, sem hora extra, sem comissão e sem benefícios. Só alegria.</span></li></ul></div>
     </div>
   </div>
 
@@ -521,16 +578,25 @@
       <div class="uso"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#077E70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 13h2M12 13h2M16 13h0M8 17h2M12 17h2"/></svg></span><h3>Contabilidade</h3><em>Prioriza quem está perto de fechar</em><ul><li>Liga para quem baixou um material</li><li>Agenda reunião com o contador</li></ul></div>
       <div class="uso"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#077E70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.9-2.5 2s1 1.8 2.5 2.2 2.5 1 2.5 2.3-1 2-2.5 2c-1.2 0-2.2-.6-2.7-1.6M12 6v1.5M12 16.5V18"/></svg></span><h3>Empresa de cobrança</h3><em>Volume com registro de tudo</em><ul><li>Oferece parcelamento e confirma promessa</li><li>Transfere quando a pessoa aceita negociar</li></ul></div>
       <div class="uso"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#077E70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.3 5.2L20 9l-4.2 3.8L17 18.5 12 15.6 7 18.5l1.2-5.7L4 9l5.7-.8z"/></svg></span><h3>Clínica de estética</h3><em>Reativa a base sem depender da recepção</em><ul><li>Oferece manutenção para quem já fez</li><li>Agenda a avaliação no primeiro contato</li></ul></div>
-      <div class="uso"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#077E70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11h-5v-6H9v6z"/></svg></span><h3>O seu negócio</h3><em>Se você tem uma lista, tem uso</em><ul><li>Confirmação, cobrança, pesquisa e oferta</li><li>Você escreve o roteiro, a ALÔ liga</li></ul></div>
+      <div class="uso"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#077E70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11h-5v-6H9v6z"/></svg></span><h3>O seu negócio</h3><em>Se você tem uma lista, a ALÔ liga</em><ul><li>Qualificação, lembrete, confirmação, pesquisa, oferta, recuperação e cobrança</li><li>Você cria o roteiro, a ALÔ faz o resto</li></ul></div>
     </div>
   </div>
 </section>
 
 <!-- DOBRA 5: começar -->
+<!-- CLIENTES: pessoa e empresa intercaladas -->
+<section class="clientes">
+  <div class="wrap" style="text-align:center">
+    <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Clientes</span>
+    <h2>Se liga em quem <b>faz LigueLead.</b></h2>
+  </div>
+  <div class="cl-faixa"><div class="cl-trilho"><div class="cl-p"><img src="assets/clientes/p-felipe-neto.webp" alt="Felipe Neto" width="112" height="112" decoding="async"><div><b>Felipe Neto</b><small>YouTube</small></div></div><div class="cl-e"><img src="assets/clientes/e-01.webp" alt="iFood" width="96" height="96" decoding="async"></div><div class="cl-p"><img src="assets/clientes/p-bianca-andrade.webp" alt="Bianca Andrade" width="112" height="112" decoding="async"><div><b>Bianca Andrade</b><small>Mkt de Influência</small></div></div><div class="cl-e"><img src="assets/clientes/e-02.webp" alt="Locaweb" width="96" height="96" decoding="async"></div><div class="cl-p"><img src="assets/clientes/p-filippe-holzer.webp" alt="Filippe Holzer" width="112" height="112" decoding="async"><div><b>Filippe Holzer</b><small>Estratégias Digitais</small></div></div><div class="cl-e"><img src="assets/clientes/e-03.webp" alt="V4 Company" width="96" height="96" decoding="async"></div><div class="cl-p"><img src="assets/clientes/p-duda-vieira.webp" alt="Duda Vieira" width="112" height="112" decoding="async"><div><b>Duda Vieira</b><small>Empreendedorismo Feminino</small></div></div><div class="cl-e"><img src="assets/clientes/e-04.webp" alt="Bold" width="183" height="96" decoding="async"></div><div class="cl-p"><img src="assets/clientes/p-cris-franklin.webp" alt="Cris Franklin" width="112" height="112" decoding="async"><div><b>Cris Franklin</b><small>Marketing Digital</small></div></div><div class="cl-e"><img src="assets/clientes/e-05.webp" alt="Cogna" width="96" height="96" decoding="async"></div><div class="cl-p"><img src="assets/clientes/p-pablo-marcal.webp" alt="Pablo Marçal" width="112" height="112" decoding="async"><div><b>Pablo Marçal</b><small>Desenvolvimento Pessoal</small></div></div><div class="cl-e"><img src="assets/clientes/e-06.webp" alt="Anhanguera" width="96" height="96" decoding="async"></div><div class="cl-p"><img src="assets/clientes/p-daniel-penin.webp" alt="Daniel Penin" width="112" height="112" decoding="async"><div><b>Daniel Penin</b><small>Ecommerce</small></div></div><div class="cl-e"><img src="assets/clientes/e-08.webp" alt="G4 Educação" width="154" height="96" decoding="async"></div><div class="cl-p"><img src="assets/clientes/p-thiago-panda.webp" alt="Thiago Panda" width="112" height="112" decoding="async"><div><b>Thiago Panda</b><small>Mentor de Personal Trainer</small></div></div><div class="cl-e"><img src="assets/clientes/e-09.webp" alt="Sólides" width="96" height="96" decoding="async"></div><div class="cl-p"><img src="assets/clientes/p-marcos-marques.webp" alt="Marcos Marques" width="112" height="112" decoding="async"><div><b>Marcos Marques</b><small>Empreendedorismo</small></div></div><div class="cl-e"><img src="assets/clientes/e-11.webp" alt="Exame" width="96" height="96" decoding="async"></div><div class="cl-p"><img src="assets/clientes/p-henrique-marinho.webp" alt="Henrique Marinho" width="112" height="112" decoding="async"><div><b>Henrique Marinho</b><small>High Ticket</small></div></div><div class="cl-e"><img src="assets/clientes/e-12.webp" alt="Febracis" width="144" height="96" decoding="async"></div><div class="cl-p"><img src="assets/clientes/p-cadu-neiva.webp" alt="Cadu Neiva" width="112" height="112" decoding="async"><div><b>Cadu Neiva</b><small>Tráfego Pago</small></div></div><div class="cl-e"><img src="assets/clientes/e-13.webp" alt="Espaçolaser" width="96" height="96" decoding="async"></div><div class="cl-p"><img src="assets/clientes/p-wendell-carvalho.webp" alt="Wendell Carvalho" width="112" height="112" decoding="async"><div><b>Wendell Carvalho</b><small>Desenvolvimento Pessoal</small></div></div><div class="cl-e"><img src="assets/clientes/e-15.webp" alt="Fluency Academy" width="144" height="96" decoding="async"></div><div class="cl-p"><img src="assets/clientes/p-erico-rocha.webp" alt="Erico Rocha" width="112" height="112" decoding="async"><div><b>Erico Rocha</b><small>Lançamentos</small></div></div><div class="cl-e"><img src="assets/clientes/e-17.webp" alt="VTurb" width="171" height="96" decoding="async"></div><div class="cl-p"><img src="assets/clientes/p-thiago-nigro.webp" alt="Thiago Nigro" width="112" height="112" decoding="async"><div><b>Thiago Nigro</b><small>Finanças</small></div></div><div class="cl-e"><img src="assets/clientes/e-18.webp" alt="Finclass" width="183" height="96" decoding="async"></div><div class="cl-p" aria-hidden="true"><img src="assets/clientes/p-felipe-neto.webp" alt="" width="112" height="112" decoding="async"><div><b>Felipe Neto</b><small>YouTube</small></div></div><div class="cl-e" aria-hidden="true"><img src="assets/clientes/e-01.webp" alt="" width="96" height="96" decoding="async"></div><div class="cl-p" aria-hidden="true"><img src="assets/clientes/p-bianca-andrade.webp" alt="" width="112" height="112" decoding="async"><div><b>Bianca Andrade</b><small>Mkt de Influência</small></div></div><div class="cl-e" aria-hidden="true"><img src="assets/clientes/e-02.webp" alt="" width="96" height="96" decoding="async"></div><div class="cl-p" aria-hidden="true"><img src="assets/clientes/p-filippe-holzer.webp" alt="" width="112" height="112" decoding="async"><div><b>Filippe Holzer</b><small>Estratégias Digitais</small></div></div><div class="cl-e" aria-hidden="true"><img src="assets/clientes/e-03.webp" alt="" width="96" height="96" decoding="async"></div><div class="cl-p" aria-hidden="true"><img src="assets/clientes/p-duda-vieira.webp" alt="" width="112" height="112" decoding="async"><div><b>Duda Vieira</b><small>Empreendedorismo Feminino</small></div></div><div class="cl-e" aria-hidden="true"><img src="assets/clientes/e-04.webp" alt="" width="183" height="96" decoding="async"></div><div class="cl-p" aria-hidden="true"><img src="assets/clientes/p-cris-franklin.webp" alt="" width="112" height="112" decoding="async"><div><b>Cris Franklin</b><small>Marketing Digital</small></div></div><div class="cl-e" aria-hidden="true"><img src="assets/clientes/e-05.webp" alt="" width="96" height="96" decoding="async"></div><div class="cl-p" aria-hidden="true"><img src="assets/clientes/p-pablo-marcal.webp" alt="" width="112" height="112" decoding="async"><div><b>Pablo Marçal</b><small>Desenvolvimento Pessoal</small></div></div><div class="cl-e" aria-hidden="true"><img src="assets/clientes/e-06.webp" alt="" width="96" height="96" decoding="async"></div><div class="cl-p" aria-hidden="true"><img src="assets/clientes/p-daniel-penin.webp" alt="" width="112" height="112" decoding="async"><div><b>Daniel Penin</b><small>Ecommerce</small></div></div><div class="cl-e" aria-hidden="true"><img src="assets/clientes/e-08.webp" alt="" width="154" height="96" decoding="async"></div><div class="cl-p" aria-hidden="true"><img src="assets/clientes/p-thiago-panda.webp" alt="" width="112" height="112" decoding="async"><div><b>Thiago Panda</b><small>Mentor de Personal Trainer</small></div></div><div class="cl-e" aria-hidden="true"><img src="assets/clientes/e-09.webp" alt="" width="96" height="96" decoding="async"></div><div class="cl-p" aria-hidden="true"><img src="assets/clientes/p-marcos-marques.webp" alt="" width="112" height="112" decoding="async"><div><b>Marcos Marques</b><small>Empreendedorismo</small></div></div><div class="cl-e" aria-hidden="true"><img src="assets/clientes/e-11.webp" alt="" width="96" height="96" decoding="async"></div><div class="cl-p" aria-hidden="true"><img src="assets/clientes/p-henrique-marinho.webp" alt="" width="112" height="112" decoding="async"><div><b>Henrique Marinho</b><small>High Ticket</small></div></div><div class="cl-e" aria-hidden="true"><img src="assets/clientes/e-12.webp" alt="" width="144" height="96" decoding="async"></div><div class="cl-p" aria-hidden="true"><img src="assets/clientes/p-cadu-neiva.webp" alt="" width="112" height="112" decoding="async"><div><b>Cadu Neiva</b><small>Tráfego Pago</small></div></div><div class="cl-e" aria-hidden="true"><img src="assets/clientes/e-13.webp" alt="" width="96" height="96" decoding="async"></div><div class="cl-p" aria-hidden="true"><img src="assets/clientes/p-wendell-carvalho.webp" alt="" width="112" height="112" decoding="async"><div><b>Wendell Carvalho</b><small>Desenvolvimento Pessoal</small></div></div><div class="cl-e" aria-hidden="true"><img src="assets/clientes/e-15.webp" alt="" width="144" height="96" decoding="async"></div><div class="cl-p" aria-hidden="true"><img src="assets/clientes/p-erico-rocha.webp" alt="" width="112" height="112" decoding="async"><div><b>Erico Rocha</b><small>Lançamentos</small></div></div><div class="cl-e" aria-hidden="true"><img src="assets/clientes/e-17.webp" alt="" width="171" height="96" decoding="async"></div><div class="cl-p" aria-hidden="true"><img src="assets/clientes/p-thiago-nigro.webp" alt="" width="112" height="112" decoding="async"><div><b>Thiago Nigro</b><small>Finanças</small></div></div><div class="cl-e" aria-hidden="true"><img src="assets/clientes/e-18.webp" alt="" width="183" height="96" decoding="async"></div></div></div>
+</section>
+
 <section id="comecar">
   <div class="wrap">
     <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Comece agora</span>
-    <h2>Crie a sua conta e <b>ponha o agente para ligar.</b></h2>
+    <h2>Crie a sua conta agora, ative seu agente e <b>comece a ligar ainda hoje.</b></h2>
     <div class="compra">
       <form id="form" novalidate>
         <h3>Falta pouco para a primeira ligação</h3>
@@ -574,7 +640,6 @@
 </main>
 
 <footer><div class="wrap">ALÔ by LigueLead.<nav class="foot-links" aria-label="Documentos legais"><a href="https://liguelead.com.br/termos-de-uso/" target="_blank" rel="noopener">Termos de Uso</a><a href="https://liguelead.com.br/politica-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a></nav><p class="foot-meta">© 2026 LigueLead · CNPJ 40.288.544/0001-15</p><p class="foot-aviso">Este site não faz parte do site do Facebook ou da Meta Platforms, Inc. Além disso, este site não é endossado pelo Facebook ou pela Meta de nenhuma maneira. Facebook e Instagram são marcas registradas da Meta Platforms, Inc.</p></div></footer>
-<div class="fixa" id="fixa"><a class="btn" href="#comecar" data-cta="barra">Quero meu agente de voz</a></div>
 
 <script>
 /* ===== CONFIGURAÇÃO (pendente de confirmação) =====
@@ -584,8 +649,10 @@
 var CHECKOUT = "../checkout/checkout-alo.html";
 /* CRM_ENDPOINT: criar no CRM o formulário "fase1-dezembro" (ver dezembro-entregas/decisoes/INTEGRACAO-CRM-FASE1.md) e colar aqui: https://crm.thamerromero.com/api/v1/public/forms/fase1-dezembro/submit */
 var CRM_ENDPOINT = "";
+/* LIGACAO_ENDPOINT: endereço que recebe { nome, telefone, origem, utm } e manda a Marcela (agente de IA da ALÔ) ligar na hora. A definir com o time de tech. Vazio = só mostra um aviso. */
+var LIGACAO_ENDPOINT = "";
 (function(){
-  var form = document.getElementById('form'), aviso = document.getElementById('aviso'), fixa = document.getElementById('fixa'), whats = document.getElementById('whats');
+  var form = document.getElementById('form'), aviso = document.getElementById('aviso'), whats = document.getElementById('whats');
   whats.addEventListener('input', function(){
     var d = whats.value.replace(/\D/g,'').slice(0,11), o = '';
     if (d.length > 0) o = '(' + d.slice(0,2);
@@ -593,9 +660,6 @@ var CRM_ENDPOINT = "";
     if (d.length >= 7) o += '-' + d.slice(d.length > 10 ? 7 : 6);
     whats.value = o;
   });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function(e){ fixa.classList.toggle('on', !e[0].isIntersecting); }, {threshold: .15}).observe(document.getElementById('comecar'));
-  }
   form.addEventListener('submit', function(ev){
     ev.preventDefault(); aviso.textContent = '';
     var nome = form.nome.value.trim(), tel = whats.value.replace(/\D/g,''), email = form.email.value.trim();
@@ -621,11 +685,17 @@ function crmPayload(lead){
 }
 </script>
 
-
 <script>
 /* VSL_URL: link do vídeo (YouTube, Vimeo ou .mp4). Vazio = mostra a capa "Vídeo em gravação". */
 var VSL_URL = "";
-(function(){ if(!VSL_URL) return; var b=document.getElementById("vsl"); var yt=VSL_URL.match(/(?:youtu.be/|v=)([w-]{11})/); if(/.mp4(?|$)/.test(VSL_URL)) b.innerHTML="<video controls playsinline preload=\"metadata\" src=\""+VSL_URL+"\"></video>"; else b.innerHTML="<iframe allow=\"autoplay; fullscreen\" allowfullscreen src=\""+(yt?"https://www.youtube.com/embed/"+yt[1]+"?rel=0":VSL_URL)+"\"></iframe>"; })();
+(function(){
+  if (!VSL_URL) return;
+  var b = document.getElementById("vsl");
+  var yt = VSL_URL.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+  var vm = VSL_URL.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (/\.mp4(\?|$)/i.test(VSL_URL)) b.innerHTML = '<video controls playsinline preload="metadata" src="' + VSL_URL + '"></video>';
+  else b.innerHTML = '<iframe allow="autoplay; fullscreen; picture-in-picture" allowfullscreen src="' + (yt ? "https://www.youtube.com/embed/" + yt[1] + "?rel=0&modestbranding=1" : vm ? "https://player.vimeo.com/video/" + vm[1] : VSL_URL) + '"></iframe>';
+})();
 </script>
 </body>
 </html>
