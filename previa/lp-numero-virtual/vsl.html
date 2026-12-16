@@ -367,6 +367,10 @@
   .vsl .play{width:84px;height:84px;border-radius:50%;background:var(--teal);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(27,204,174,.18)}
   .vsl .pos small{font-size:14px;color:#A3A7B3}
   @media (max-width:860px){.hero .vsl{order:3;margin:24px 0 4px;border-radius:18px}}
+  .qramo{margin-top:16px}
+  .qramo label{display:block;font-weight:600;color:var(--navy);margin-bottom:6px}
+  .qramo-aviso{color:#C0392B;font-size:14px;margin-top:8px;min-height:0}
+  .qramo-aviso:empty{display:none}
 </style>
 </head>
 <body><div style="background:#FFF7E0;color:#7A5A00;font:600 12.5px Inter,system-ui,sans-serif;text-align:center;padding:6px 12px;border-bottom:1px solid #F1E0A8">Prévia para revisão interna. Não é a página publicada.</div>
@@ -563,6 +567,22 @@ var CRM_ENDPOINT = "";
   var CRM_DOR={"Comparecimento":"Comparecimento nas lives","Recuperação de vendas":"Recuperação de vendas","Prospecção":"Prospecção / reativar base","Outros":"Outro objetivo"};
   /* ICP: quem a campanha quer achar. Marca o evento LeadICP no pixel. */
   var AREAS_ICP=["Infoproduto","Agencia de Marketing","E-Commerce","Igaming"];
+/* ramo de atuação quando a área é Outros */
+  function semAcento(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+  var RAMO_VAGO=["outro","outros","outra","outras","nada","nenhum","nenhuma","nao sei","sei la","nao tenho","nao","sim","teste","test","testando","qualquer","qualquer coisa","qualquer um","diversos","diversas","varios","varias","geral","tudo","todos","empresa","minha empresa","negocio","meu negocio","trabalho","comercio","vendas","venda","servico","servicos","ok","asdf","qwerty","abc","abcd","xxx","na","n/a","nd","-","..."];
+  function ramoOk(t){
+    var s=semAcento(t).replace(/\s+/g,' ').trim();
+    var letras=(s.match(/[a-z]/g)||[]).length;
+    if(letras<4)return false;
+    if(!/[aeiouy]/.test(s))return false;
+    if(/(.)\1\1/.test(s.replace(/\s/g,'')))return false;
+    if(/[bcdfghjklmnpqrstvwxz]{5,}/.test(s))return false;
+    if(((s.match(/[aeiouy]/g)||[]).length/letras)<0.25)return false;
+    if(/qwe|wer|ert|asd|sdf|dfg|fgh|ghj|hjk|jkl|zxc|xcv|cvb|vbn|bnm|poi|lkj|mnb/.test(s.replace(/\s/g,'')))return false;
+    if(RAMO_VAGO.indexOf(s.replace(/[.!?,;:]+$/,''))>-1)return false;
+    return true;
+  }
+  var RAMO_ERRO='Conte qual é o seu negócio, por exemplo: clínica odontológica, escola de idiomas, imobiliária.';
   var PERGUNTAS=[
     {k:"vende",q:"Você já vende pela internet?",h:"Escolha a opção que melhor descreve hoje.",o:[["Sim","Sim, já vendo na internet"],["Ainda Não","Já vendo, mas não na internet"],["Não","Ainda não vendo"],["Outro","Outro"]]},
     {k:"area",q:"Qual é a sua área de atuação?",h:"O segmento principal do seu negócio.",o:[["Infoproduto","Infoproduto"],["Agencia de Marketing","Agência de Marketing"],["E-Commerce","E-commerce"],["Produto fisico","Produto físico"],["Software/Plataforma","Software / Plataforma"],["Varejo","Varejo"],["Serviços","Serviços"],["Igaming","iGaming"],["Politica","Política / Governo / Licitações"],["Outros","Outros"]]},
@@ -605,14 +625,21 @@ var CRM_ENDPOINT = "";
       var P=PERGUNTAS[passo];
       h+='<div class="qperg">'+P.q+'</div><div class="qdica">'+P.h+'</div><div class="qopts">';
       P.o.forEach(function(o){h+='<button type="button" class="qopt'+(resp[P.k]===o[0]?' sel':'')+'" data-v="'+esc(o[0])+'"><span>'+o[1]+'</span>'+SETA+'</button>';});
-      h+='</div>'+(passo>0?'<button type="button" class="qvolta" id="qVolta">'+VOLTA+'Voltar</button>':'');
+      h+='</div>';
+      if(P.k==='area'&&resp.area==='Outros'){h+='<div class="qramo"><label for="qRamo">Qual é o seu ramo de atuação?</label><input id="qRamo" type="text" maxlength="80" autocomplete="off" placeholder="Ex.: clínica odontológica, escola de idiomas" value="'+esc(resp.area_outro||'')+'"><div class="qramo-aviso" id="qRamoAviso" role="alert"></div><button type="button" class="btn" id="qRamoOk" style="width:100%;margin-top:12px">Continuar</button></div>';}
+      h+=(passo>0?'<button type="button" class="qvolta" id="qVolta">'+VOLTA+'Voltar</button>':'');
       quiz.innerHTML=h;
       [].forEach.call(quiz.querySelectorAll('.qopt'),function(b){b.addEventListener('click',function(){
         resp[P.k]=b.getAttribute('data-v');
+        if(P.k==='area'){if(resp.area==='Outros'){mostra();var ci=document.getElementById('qRamo');if(ci)ci.focus();return;}delete resp.area_outro;}
         if(window.clarity){try{clarity('event','quiz_'+P.k);}catch(_){}}
         passo++;mostra();naTela();
       });});
     }
+    var rOk=document.getElementById('qRamoOk');
+    if(rOk){var rIn=document.getElementById('qRamo'),rAv=document.getElementById('qRamoAviso');
+      var segue=function(){var t=rIn.value.replace(/\s+/g,' ').trim();if(!ramoOk(t)){rAv.textContent=RAMO_ERRO;rIn.focus();return;}resp.area_outro=t;if(window.clarity){try{clarity('event','quiz_area_outro');}catch(_){}}passo++;mostra();naTela();};
+      rOk.addEventListener('click',segue);rIn.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();segue();}});rIn.addEventListener('input',function(){rAv.textContent='';});}
     var v=document.getElementById('qVolta');
     if(v)v.addEventListener('click',function(){guarda();passo--;mostra();naTela();});
   }
@@ -627,11 +654,12 @@ var CRM_ENDPOINT = "";
     if(!telOk(tel)){aviso.textContent='Confira o WhatsApp: DDD + número com 9 dígitos, como (11) 99999-9999.';w.focus();return;}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){aviso.textContent='Digite um e-mail válido.';document.getElementById('email').focus();return;}
     if(!document.getElementById('qAceite').checked){aviso.textContent='Para enviar, marque o aceite de contato e da Política de Privacidade.';return;}
+    if(resp.area==='Outros'&&!ramoOk(resp.area_outro)){aviso.textContent=RAMO_ERRO;return;}
     if(!CRM_ENDPOINT){aviso.textContent='Falta configurar o envio para o CRM.';return;}
     var area=CRM_AREA[resp.area]||resp.area||'', icp=AREAS_ICP.indexOf(resp.area)>-1;
     var data={nome:nome,email:email,whatsapp:tel,produto:PRODUTO,
       vende_pela_internet:CRM_VENDE[resp.vende]||resp.vende||'',area_atuacao:area,
-      volume_leads:CRM_VOLUME[resp.volume]||resp.volume||'',dor:CRM_DOR[resp.dor]||resp.dor||'',landing_url:location.origin+location.pathname};
+      volume_leads:CRM_VOLUME[resp.volume]||resp.volume||'',dor:CRM_DOR[resp.dor]||resp.dor||'',ramo_atuacao:resp.area==='Outros'?(resp.area_outro||''):'',landing_url:location.origin+location.pathname};
     data.quantidade=resp.quantidade||'';var pl=document.querySelector('input[name=plano]:checked');if(pl)data.plano=pl.value;
     var corpo=crmPayload(data);corpo.consentGiven=true;corpo._website_url=(document.getElementById('qHp')||{}).value||'';
     var eventId='lead_'+Date.now()+'_'+Math.floor(Math.random()*1e6); /* mesmo id no navegador e no servidor: o Meta não conta duas vezes */
