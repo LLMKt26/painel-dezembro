@@ -566,7 +566,7 @@ var CRM_ENDPOINT = "";
   var CRM_AREA={"Infoproduto":"Infoproduto","Agencia de Marketing":"Agência de Marketing","E-Commerce":"E-commerce","Produto fisico":"Produto físico","Software/Plataforma":"Software / Plataforma","Varejo":"Varejo","Serviços":"Serviços","Igaming":"iGaming","Politica":"Política / Governo / Licitações","Outros":"Outros"};
   var CRM_DOR={"Comparecimento":"Comparecimento nas lives","Recuperação de vendas":"Recuperação de vendas","Prospecção":"Prospecção / reativar base","Outros":"Outro objetivo"};
   /* ICP: quem a campanha quer achar. Marca o evento LeadICP no pixel. */
-  var AREAS_ICP=["Infoproduto","Agencia de Marketing","E-Commerce","Igaming"];
+  var AREAS_ICP=["Infoproduto","Agencia de Marketing","E-Commerce"];
 /* ramo de atuação quando a área é Outros */
   function semAcento(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
   var RAMO_VAGO=["outro","outros","outra","outras","nada","nenhum","nenhuma","nao sei","sei la","nao tenho","nao","sim","teste","test","testando","qualquer","qualquer coisa","qualquer um","diversos","diversas","varios","varias","geral","tudo","todos","empresa","minha empresa","negocio","meu negocio","trabalho","comercio","vendas","venda","servico","servicos","ok","asdf","qwerty","abc","abcd","xxx","na","n/a","nd","-","..."];
@@ -585,7 +585,7 @@ var CRM_ENDPOINT = "";
   var RAMO_ERRO='Conte qual é o seu negócio, por exemplo: clínica odontológica, escola de idiomas, imobiliária.';
   var PERGUNTAS=[
     {k:"vende",q:"Você já vende pela internet?",h:"Escolha a opção que melhor descreve hoje.",o:[["Sim","Sim, já vendo na internet"],["Ainda Não","Já vendo, mas não na internet"],["Não","Ainda não vendo"],["Outro","Outro"]]},
-    {k:"area",q:"Qual é a sua área de atuação?",h:"O segmento principal do seu negócio.",o:[["Infoproduto","Infoproduto"],["Agencia de Marketing","Agência de Marketing"],["E-Commerce","E-commerce"],["Produto fisico","Produto físico"],["Software/Plataforma","Software / Plataforma"],["Varejo","Varejo"],["Serviços","Serviços"],["Igaming","iGaming"],["Politica","Política / Governo / Licitações"],["Outros","Outros"]]},
+    {k:"area",q:"Qual é a sua área de atuação?",h:"O segmento principal do seu negócio.",o:[["Infoproduto","Infoproduto"],["Agencia de Marketing","Agência de Marketing"],["E-Commerce","E-commerce"],["Produto fisico","Produto físico"],["Software/Plataforma","Software / Plataforma"],["Varejo","Varejo"],["Serviços","Serviços"],["Politica","Política / Governo / Licitações"],["Outros","Outros"]]},
     {k:"volume",q:"Quantos leads você capta por campanha?",h:"Pense na média de leads de um lançamento ou campanha sua.",o:[["Menos de 1k","Menos de 1 mil"],["1k a 3k","De 1 mil a 3 mil"],["3k a 5k","De 3 mil a 5 mil"],["5k a 15k","De 5 mil a 15 mil"],["15k a 50k","De 15 mil a 50 mil"],["50k a 100k","De 50 mil a 100 mil"]]},
     {k:"dor",q:"O que você mais precisa resolver hoje?",h:"Onde está o maior gargalo hoje.",o:[["Comparecimento","Comparecimento nas lives"],["Recuperação de vendas","Recuperação de vendas"],["Prospecção","Prospecção / reativar base"],["Outros","Outro objetivo"]]}
   ];
